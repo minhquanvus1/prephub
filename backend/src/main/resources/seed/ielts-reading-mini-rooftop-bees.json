@@ -1,0 +1,238 @@
+{
+  "slug": "ielts-reading-mini-rooftop-bees",
+  "title": "IELTS Reading Mini Test 2 — Bees on the Rooftops",
+  "examType": "IELTS",
+  "skill": "READING",
+  "durationMinutes": 20,
+  "description": "Academic Reading practice: one passage about urban beekeeping, 10 questions (True/False/Not Given, multiple choice, sentence completion). Original content.",
+  "tags": [
+    "academic",
+    "mini-test",
+    "environment"
+  ],
+  "sections": [
+    {
+      "title": "Passage 1",
+      "instructions": "You should spend about 20 minutes on Questions 1–10, which are based on the passage below.",
+      "passageHtml": "<h2>Bees on the Rooftops</h2>\n<p><b>A</b> Over the past two decades, beehives have appeared on the roofs of hotels, offices and apartment blocks in cities across Europe and North America. What began as a hobby for a small number of enthusiasts has become something of a fashion, with some companies installing hives partly to signal their environmental credentials. In London alone, the number of registered hives roughly doubled in ten years.</p>\n<p><b>B</b> Supporters argue that cities can be surprisingly good places for bees. Parks, private gardens, railway embankments and tree-lined streets offer a wide variety of flowering plants, and many of these flower at different times of year. Farmland, by contrast, is often dominated by a single crop that blooms for only a few weeks. Urban areas are also usually a few degrees warmer than the surrounding countryside, which allows bees to forage earlier in spring.</p>\n<p><b>C</b> However, ecologists have begun to question whether the boom is entirely positive. Honeybees are only one of hundreds of bee species, most of which are wild and solitary. A study in one European capital found that where hive density was highest, wild bees visited flowers less often, suggesting that honeybees were competing with them for the same nectar and pollen. The researchers concluded that adding more hives did not necessarily help pollinators as a group.</p>\n<p><b>D</b> There are also concerns about bee health. When colonies are kept close together, diseases and parasites can spread from one hive to another more easily. Some city beekeepers are inexperienced and may not recognise early signs of infection. Several cities have responded by offering short training courses, and a few now require new beekeepers to complete one before registering a hive.</p>\n<p><b>E</b> Many experts now suggest that the most useful thing city dwellers can do for bees is not to keep them, but to feed them. Planting a range of native flowers, leaving some areas of grass uncut and avoiding pesticides on balconies and in gardens can benefit both honeybees and wild species. As one researcher put it, “A city with more flowers will support more bees; a city with more hives may simply have more hungry bees.”</p>",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+          "questions": [
+            {
+              "number": 1,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Some businesses keep bees partly to show that they care about the environment.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "TRUE"
+              ],
+              "explanationHtml": "Paragraph A: <i>installing hives partly to signal their environmental credentials</i>."
+            },
+            {
+              "number": 2,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The number of registered hives in London increased by about four times in ten years.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "FALSE"
+              ],
+              "explanationHtml": "Paragraph A says it <i>roughly doubled</i>, not quadrupled."
+            },
+            {
+              "number": 3,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "City honey is more expensive than honey produced in the countryside.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "NOT GIVEN"
+              ],
+              "explanationHtml": "The passage never compares the price of honey."
+            },
+            {
+              "number": 4,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Higher temperatures in cities allow bees to start collecting food earlier in the year.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "TRUE"
+              ],
+              "explanationHtml": "Paragraph B: <i>a few degrees warmer … allows bees to forage earlier in spring</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–7. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "number": 5,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "According to paragraph B, farmland can be less suitable for bees because",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "it is usually colder than cities."
+                },
+                {
+                  "key": "B",
+                  "text": "crops are often sprayed with chemicals."
+                },
+                {
+                  "key": "C",
+                  "text": "a single crop flowers for only a short period."
+                },
+                {
+                  "key": "D",
+                  "text": "there are too many beekeepers in rural areas."
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "Paragraph B: farmland is <i>dominated by a single crop that blooms for only a few weeks</i>."
+            },
+            {
+              "number": 6,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The study described in paragraph C found that",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "wild bees avoided areas with many hives."
+                },
+                {
+                  "key": "B",
+                  "text": "wild bees visited flowers less where there were more hives."
+                },
+                {
+                  "key": "C",
+                  "text": "honeybees produced less honey in crowded areas."
+                },
+                {
+                  "key": "D",
+                  "text": "solitary bees were more common in cities than in the countryside."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "Paragraph C: <i>where hive density was highest, wild bees visited flowers less often</i>."
+            },
+            {
+              "number": 7,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "What have some cities done in response to concerns about bee health?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "banned beekeeping on rooftops"
+                },
+                {
+                  "key": "B",
+                  "text": "limited the number of hives per building"
+                },
+                {
+                  "key": "C",
+                  "text": "introduced training for new beekeepers"
+                },
+                {
+                  "key": "D",
+                  "text": "paid vets to inspect hives"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "Paragraph D: cities offer <i>short training courses</i>, and some require one."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 8–10. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "questions": [
+            {
+              "number": 8,
+              "type": "FILL_BLANK",
+              "promptHtml": "Most bee species are wild and ________, unlike honeybees.",
+              "correctAnswer": [
+                "solitary"
+              ],
+              "explanationHtml": "Paragraph C: <i>most of which are wild and solitary</i>."
+            },
+            {
+              "number": 9,
+              "type": "FILL_BLANK",
+              "promptHtml": "When hives are close together, diseases and ________ can pass between colonies more easily.",
+              "correctAnswer": [
+                "parasites"
+              ],
+              "explanationHtml": "Paragraph D: <i>diseases and parasites can spread</i>."
+            },
+            {
+              "number": 10,
+              "type": "FILL_BLANK",
+              "promptHtml": "Experts recommend planting ________ and not using pesticides.",
+              "correctAnswer": [
+                "native flowers",
+                "a range of native flowers"
+              ],
+              "explanationHtml": "Paragraph E: <i>Planting a range of native flowers</i>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

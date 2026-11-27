@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prephub-config
+data:
+  # App traffic goes through PgBouncer (transaction mode => no server-side prepared statements).
+  DB_URL: jdbc:postgresql://pgbouncer:5432/prephub?prepareThreshold=0
+  # Flyway migrations need a real session, so they connect to Postgres directly.
+  FLYWAY_URL: jdbc:postgresql://postgres:5432/prephub
+  DB_POOL_SIZE: "20"
+  DB_USER: prephub
+  REDIS_HOST: redis
+  MEDIA_BASE_URL: https://media.goielts.com/prephub-media   # your CDN / bucket URL
+  PUBLIC_BASE_URL: https://goielts.com
+  JWT_SECURE_COOKIE: "true"
+  SEED_ENABLED: "true"                                      # set "false" once you have real content

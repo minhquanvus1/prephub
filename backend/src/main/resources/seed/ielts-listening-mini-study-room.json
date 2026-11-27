@@ -1,0 +1,116 @@
+{
+  "slug": "ielts-listening-mini-study-room",
+  "title": "IELTS Listening Mini Test 1 — Booking a Study Room",
+  "examType": "IELTS",
+  "skill": "LISTENING",
+  "durationMinutes": 10,
+  "description": "A short Listening practice in the style of IELTS Part 1: a phone call to a university library. Form completion and multiple choice. Original sample content; the app reads the recording aloud with your device's voice.",
+  "tags": [
+    "part-1",
+    "mini-test",
+    "campus"
+  ],
+  "sections": [
+    {
+      "title": "Part 1",
+      "instructions": "You will hear a student calling a university library to book a study room. In Full test mode the recording plays once, so read the questions first.",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "questions": [
+            {
+              "number": 1,
+              "type": "FILL_BLANK",
+              "promptHtml": "Student's family name: ________",
+              "correctAnswer": [
+                "Okafor"
+              ],
+              "explanationHtml": "He spells it: <i>O, K, A, F, O, R</i>."
+            },
+            {
+              "number": 2,
+              "type": "FILL_BLANK",
+              "promptHtml": "Day of booking: ________",
+              "correctAnswer": [
+                "Thursday"
+              ],
+              "explanationHtml": "<i>Thursday, if possible.</i>"
+            },
+            {
+              "number": 3,
+              "type": "FILL_BLANK",
+              "promptHtml": "Number of people in the group: ________",
+              "correctAnswer": [
+                "5",
+                "five"
+              ],
+              "explanationHtml": "<i>There'll be five of us.</i>"
+            },
+            {
+              "number": 4,
+              "type": "FILL_BLANK",
+              "promptHtml": "Room number: ________",
+              "correctAnswer": [
+                "12",
+                "twelve"
+              ],
+              "explanationHtml": "<i>I'd suggest Room 12 on the third floor.</i>"
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–6. Choose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "number": 5,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "What time does the booking start?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "In the morning"
+                },
+                {
+                  "key": "B",
+                  "text": "At 2 pm"
+                },
+                {
+                  "key": "C",
+                  "text": "At 3 pm"
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "The morning is full; the afternoon is free <i>from two o'clock</i>. Three is the number of hours, not the start time."
+            },
+            {
+              "number": 6,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "What must the students bring?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A laptop cable"
+                },
+                {
+                  "key": "B",
+                  "text": "Whiteboard markers"
+                },
+                {
+                  "key": "C",
+                  "text": "Their student cards"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "<i>Please bring your student card</i> to scan at the door. Markers are collected from the help desk."
+            }
+          ]
+        }
+      ],
+      "audioScript": "Librarian: Good morning, Riverside University Library, how can I help?\nDaniel: Hi, I'd like to book a group study room for next week.\nLibrarian: Of course. Can I take your name?\nDaniel: It's Daniel Okafor. That's O, K, A, F, O, R.\nLibrarian: Thank you, Daniel. And which day would you like?\nDaniel: Thursday, if possible.\nLibrarian: Let me check. Thursday morning is fully booked, but the afternoon is free from two o'clock.\nDaniel: Two is fine.\nLibrarian: How many people will be in the group?\nDaniel: There'll be five of us.\nLibrarian: Then I'd suggest Room 12 on the third floor. It has a large screen you can connect a laptop to.\nDaniel: Perfect, we're preparing a presentation.\nLibrarian: How long would you like it for?\nDaniel: Three hours, please.\nLibrarian: That's no problem. Will you need anything else?\nDaniel: Could we borrow a whiteboard marker set?\nLibrarian: Yes, you can collect those from the help desk on the ground floor. Please bring your student card, because you'll need to scan it at the door.\nDaniel: Great, thanks very much."
+    }
+  ]
+}

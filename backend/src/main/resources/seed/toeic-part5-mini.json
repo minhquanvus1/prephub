@@ -1,0 +1,52 @@
+{
+  "slug": "toeic-reading-part5-mini-1",
+  "title": "TOEIC Reading Part 5 — Mini Test 1",
+  "examType": "TOEIC",
+  "skill": "READING",
+  "durationMinutes": 8,
+  "description": "10 incomplete-sentence questions in the style of TOEIC Reading Part 5: grammar and vocabulary. Original sample content.",
+  "tags": ["part-5", "grammar", "mini-test"],
+  "sections": [
+    {
+      "title": "Part 5: Incomplete Sentences",
+      "instructions": "A word or phrase is missing in each sentence. Choose the best answer to complete the sentence.",
+      "groups": [
+        {
+          "instructions": "Questions 1–10",
+          "questions": [
+            {"number": 1, "type": "SINGLE_CHOICE", "promptHtml": "The marketing team will ------- the results of the customer survey at Friday's meeting.",
+             "options": [{"key": "A", "text": "present"}, {"key": "B", "text": "presenting"}, {"key": "C", "text": "presentation"}, {"key": "D", "text": "presented"}],
+             "correctAnswer": ["A"], "explanationHtml": "After the modal <i>will</i> we need the base form of the verb: <b>present</b>."},
+            {"number": 2, "type": "SINGLE_CHOICE", "promptHtml": "All employees must submit their travel expense reports ------- the end of the month.",
+             "options": [{"key": "A", "text": "by"}, {"key": "B", "text": "until"}, {"key": "C", "text": "since"}, {"key": "D", "text": "during"}],
+             "correctAnswer": ["A"], "explanationHtml": "<b>By</b> marks a deadline. <i>Until</i> describes an action continuing up to a time."},
+            {"number": 3, "type": "SINGLE_CHOICE", "promptHtml": "Ms. Tanaka was ------- promoted after only two years with the company.",
+             "options": [{"key": "A", "text": "quick"}, {"key": "B", "text": "quickly"}, {"key": "C", "text": "quicker"}, {"key": "D", "text": "quickness"}],
+             "correctAnswer": ["B"], "explanationHtml": "An adverb modifies the verb <i>promoted</i>: <b>quickly</b>."},
+            {"number": 4, "type": "SINGLE_CHOICE", "promptHtml": "The new software is designed to make scheduling meetings ------- for managers.",
+             "options": [{"key": "A", "text": "ease"}, {"key": "B", "text": "easily"}, {"key": "C", "text": "easier"}, {"key": "D", "text": "easiest"}],
+             "correctAnswer": ["C"], "explanationHtml": "<i>make + object + adjective</i>; the comparison with the old way calls for <b>easier</b>."},
+            {"number": 5, "type": "SINGLE_CHOICE", "promptHtml": "------- the heavy rain, the outdoor concert started on time.",
+             "options": [{"key": "A", "text": "Although"}, {"key": "B", "text": "Despite"}, {"key": "C", "text": "Because"}, {"key": "D", "text": "Unless"}],
+             "correctAnswer": ["B"], "explanationHtml": "A noun phrase follows, so we need a preposition of contrast: <b>Despite</b>. <i>Although</i> needs a clause."},
+            {"number": 6, "type": "SINGLE_CHOICE", "promptHtml": "Customers who wish to return an item ------- present the original receipt.",
+             "options": [{"key": "A", "text": "must"}, {"key": "B", "text": "has"}, {"key": "C", "text": "having"}, {"key": "D", "text": "to"}],
+             "correctAnswer": ["A"], "explanationHtml": "The sentence needs a main verb before <i>present</i>; the modal <b>must</b> fits."},
+            {"number": 7, "type": "SINGLE_CHOICE", "promptHtml": "The hotel's conference rooms can accommodate ------- 200 guests.",
+             "options": [{"key": "A", "text": "up to"}, {"key": "B", "text": "over than"}, {"key": "C", "text": "as much"}, {"key": "D", "text": "along"}],
+             "correctAnswer": ["A"], "explanationHtml": "<b>Up to</b> + number gives a maximum. <i>Over than</i> is not correct English."},
+            {"number": 8, "type": "SINGLE_CHOICE", "promptHtml": "Please read the safety instructions ------- before operating the machine.",
+             "options": [{"key": "A", "text": "careful"}, {"key": "B", "text": "carefully"}, {"key": "C", "text": "care"}, {"key": "D", "text": "caring"}],
+             "correctAnswer": ["B"], "explanationHtml": "An adverb describes how to read: <b>carefully</b>."},
+            {"number": 9, "type": "SINGLE_CHOICE", "promptHtml": "The company's profits rose sharply last quarter, ------- analysts had predicted.",
+             "options": [{"key": "A", "text": "as"}, {"key": "B", "text": "so"}, {"key": "C", "text": "what"}, {"key": "D", "text": "while"}],
+             "correctAnswer": ["A"], "explanationHtml": "<b>As</b> means <i>in the way that</i>: profits rose, as predicted."},
+            {"number": 10, "type": "SINGLE_CHOICE", "promptHtml": "Applicants ------- résumés arrive after the deadline will not be considered.",
+             "options": [{"key": "A", "text": "who"}, {"key": "B", "text": "whom"}, {"key": "C", "text": "whose"}, {"key": "D", "text": "which"}],
+             "correctAnswer": ["C"], "explanationHtml": "Possession (the applicants' résumés) needs <b>whose</b>."}
+          ]
+        }
+      ]
+    }
+  ]
+}

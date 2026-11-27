@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend   # the frontend nginx config proxies to this name
+spec:
+  selector: { app: backend }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      containers:
+        - name: backend
+          image: prephub-backend:latest   # overridden per overlay
+          ports: [{ containerPort: 8080 }]
+          lifecycle:
+            # Give the load balancer time to stop sending traffic before Spring starts its graceful shutdown.
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 10"] }
+          envFrom:
+            - configMapRef: { name: prephub-config }
+            - secretRef: { name: prephub-secrets }
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          resources:
+            requests: { cpu: "1", memory: 768Mi }
+            limits: { memory: 1536Mi }
+      terminationGracePeriodSeconds: 45
+      # Spread pods across nodes so one node failure doesn't take out most of the API.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: backend }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: backend }
+  minReplicas: 3
+  maxReplicas: 30
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 65 } }
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{ type: Percent, value: 100, periodSeconds: 30 }]   # can double every 30 s
+    scaleDown:
+      stabilizationWindowSeconds: 300

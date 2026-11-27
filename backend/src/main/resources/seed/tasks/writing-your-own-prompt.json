@@ -1,0 +1,14 @@
+{
+  "slug": "writing-your-own-prompt",
+  "title": "Writing — your own prompt",
+  "skill": "WRITING",
+  "part": "Task 2",
+  "durationMinutes": 40,
+  "minWords": 250,
+  "description": "Paste any Task 2 essay question (from a book, a forecast or your teacher) and get band feedback on your essay.",
+  "prompt": {
+    "kind": "custom",
+    "text": "Paste the IELTS Writing Task 2 question you want to practise."
+  },
+  "modelAnswer": null
+}

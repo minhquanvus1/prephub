@@ -1,0 +1,22 @@
+{
+  "slug": "ielts-speaking-part1-mobile-phones",
+  "title": "IELTS Speaking Part 1 — Mobile phones",
+  "skill": "SPEAKING",
+  "part": "Part 1",
+  "durationMinutes": 5,
+  "minWords": 0,
+  "description": "Part 1 interview on “mobile phones”: 4 short questions. The examiner voice reads each question; answer in 2–4 sentences.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's talk about mobile phones.",
+    "category": "Technology",
+    "questions": [
+      "How often do you use your mobile phone?",
+      "What do you mostly use it for?",
+      "Do you think you spend too much time on your phone?",
+      "What was your first phone like?"
+    ],
+    "answerSeconds": 35
+  },
+  "modelAnswer": "Answer directly in the first sentence, then add a reason and a short example. Aim for 2–4 sentences (about 20–30 seconds) per question. Don't memorise answers: examiners notice. Useful starters: “To be honest…”, “I'd say…”, “It depends — on weekdays… but at weekends…”."
+}

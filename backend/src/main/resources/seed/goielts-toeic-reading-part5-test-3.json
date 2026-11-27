@@ -1,0 +1,836 @@
+{
+ "slug": "goielts-toeic-reading-part5-test-3",
+ "title": "TOEIC Reading Part 5 — Full Set 3 (30 questions)",
+ "examType": "TOEIC",
+ "skill": "READING",
+ "durationMinutes": 12,
+ "description": "30 incomplete-sentence questions in the style of TOEIC Reading Part 5: word forms, prepositions, conjunctions, verb tenses and business vocabulary. Original GoIELTS content.",
+ "tags": [
+  "part-5",
+  "full-set",
+  "business"
+ ],
+ "sections": [
+  {
+   "title": "Part 5",
+   "instructions": "Choose the word or phrase that best completes each sentence.",
+   "groups": [
+    {
+     "instructions": "Questions 1–30",
+     "questions": [
+      {
+       "number": 1,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The new printer is ______ faster than the one we used last year.",
+       "options": [
+        {
+         "key": "A",
+         "text": "much"
+        },
+        {
+         "key": "B",
+         "text": "many"
+        },
+        {
+         "key": "C",
+         "text": "more"
+        },
+        {
+         "key": "D",
+         "text": "very"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Use <i>much</i> to intensify a comparative (faster)."
+      },
+      {
+       "number": 2,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Ms. Tanaka asked that all reports ______ submitted by Friday.",
+       "options": [
+        {
+         "key": "A",
+         "text": "are"
+        },
+        {
+         "key": "B",
+         "text": "be"
+        },
+        {
+         "key": "C",
+         "text": "were"
+        },
+        {
+         "key": "D",
+         "text": "being"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "After <i>asked that</i> (subjunctive), use the base form <i>be</i>."
+      },
+      {
+       "number": 3,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Our customer service team is available ______ 8 a.m. to 6 p.m.",
+       "options": [
+        {
+         "key": "A",
+         "text": "since"
+        },
+        {
+         "key": "B",
+         "text": "between"
+        },
+        {
+         "key": "C",
+         "text": "from"
+        },
+        {
+         "key": "D",
+         "text": "at"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>from … to …</i>"
+      },
+      {
+       "number": 4,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The conference room has been ______ for the board meeting.",
+       "options": [
+        {
+         "key": "A",
+         "text": "reserved"
+        },
+        {
+         "key": "B",
+         "text": "reserve"
+        },
+        {
+         "key": "C",
+         "text": "reserving"
+        },
+        {
+         "key": "D",
+         "text": "reservation"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Passive present perfect: <i>has been reserved</i>."
+      },
+      {
+       "number": 5,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Applicants must have at least three years of ______ experience.",
+       "options": [
+        {
+         "key": "A",
+         "text": "relevance"
+        },
+        {
+         "key": "B",
+         "text": "relevant"
+        },
+        {
+         "key": "C",
+         "text": "relevantly"
+        },
+        {
+         "key": "D",
+         "text": "relevancy"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "An adjective modifies the noun <i>experience</i>."
+      },
+      {
+       "number": 6,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Please contact the front desk ______ you need extra towels.",
+       "options": [
+        {
+         "key": "A",
+         "text": "unless"
+        },
+        {
+         "key": "B",
+         "text": "although"
+        },
+        {
+         "key": "C",
+         "text": "if"
+        },
+        {
+         "key": "D",
+         "text": "whether"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Condition: <i>if you need</i>."
+      },
+      {
+       "number": 7,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The marketing budget was increased ______ the success of last quarter's campaign.",
+       "options": [
+        {
+         "key": "A",
+         "text": "because"
+        },
+        {
+         "key": "B",
+         "text": "due to"
+        },
+        {
+         "key": "C",
+         "text": "so that"
+        },
+        {
+         "key": "D",
+         "text": "in order"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>due to</i> + noun phrase."
+      },
+      {
+       "number": 8,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Mr. Patel will be out of the office ______ the end of the month.",
+       "options": [
+        {
+         "key": "A",
+         "text": "until"
+        },
+        {
+         "key": "B",
+         "text": "by"
+        },
+        {
+         "key": "C",
+         "text": "during"
+        },
+        {
+         "key": "D",
+         "text": "within"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Continuous absence up to a point: <i>until</i>."
+      },
+      {
+       "number": 9,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "All employees are required to wear their identification badges ______.",
+       "options": [
+        {
+         "key": "A",
+         "text": "visible"
+        },
+        {
+         "key": "B",
+         "text": "visibly"
+        },
+        {
+         "key": "C",
+         "text": "visibility"
+        },
+        {
+         "key": "D",
+         "text": "more visible"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Adverb modifies <i>wear</i>."
+      },
+      {
+       "number": 10,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The shipment arrived later than ______ expected.",
+       "options": [
+        {
+         "key": "A",
+         "text": "originally"
+        },
+        {
+         "key": "B",
+         "text": "original"
+        },
+        {
+         "key": "C",
+         "text": "origin"
+        },
+        {
+         "key": "D",
+         "text": "originate"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Adverb before the past participle <i>expected</i>."
+      },
+      {
+       "number": 11,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Neither the manager ______ her assistant was available for comment.",
+       "options": [
+        {
+         "key": "A",
+         "text": "or"
+        },
+        {
+         "key": "B",
+         "text": "and"
+        },
+        {
+         "key": "C",
+         "text": "nor"
+        },
+        {
+         "key": "D",
+         "text": "but"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>neither … nor</i>."
+      },
+      {
+       "number": 12,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The company plans to ______ its operations into Southeast Asia next year.",
+       "options": [
+        {
+         "key": "A",
+         "text": "expand"
+        },
+        {
+         "key": "B",
+         "text": "expansion"
+        },
+        {
+         "key": "C",
+         "text": "expansive"
+        },
+        {
+         "key": "D",
+         "text": "expanding"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "After <i>to</i>, use the base verb."
+      },
+      {
+       "number": 13,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Customers who ______ online receive a 10 percent discount.",
+       "options": [
+        {
+         "key": "A",
+         "text": "order"
+        },
+        {
+         "key": "B",
+         "text": "orders"
+        },
+        {
+         "key": "C",
+         "text": "ordering"
+        },
+        {
+         "key": "D",
+         "text": "ordered to"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Plural subject <i>who</i> (customers) → <i>order</i>."
+      },
+      {
+       "number": 14,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The training session was so ______ that several employees asked for a second one.",
+       "options": [
+        {
+         "key": "A",
+         "text": "inform"
+        },
+        {
+         "key": "B",
+         "text": "informative"
+        },
+        {
+         "key": "C",
+         "text": "information"
+        },
+        {
+         "key": "D",
+         "text": "informed"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>so + adjective + that</i>."
+      },
+      {
+       "number": 15,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Ms. Rossi has worked for the firm ______ fifteen years.",
+       "options": [
+        {
+         "key": "A",
+         "text": "since"
+        },
+        {
+         "key": "B",
+         "text": "for"
+        },
+        {
+         "key": "C",
+         "text": "during"
+        },
+        {
+         "key": "D",
+         "text": "from"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Duration: <i>for fifteen years</i>."
+      },
+      {
+       "number": 16,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Please review the attached document and send ______ comments by Thursday.",
+       "options": [
+        {
+         "key": "A",
+         "text": "you"
+        },
+        {
+         "key": "B",
+         "text": "your"
+        },
+        {
+         "key": "C",
+         "text": "yours"
+        },
+        {
+         "key": "D",
+         "text": "yourself"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Possessive adjective before a noun."
+      },
+      {
+       "number": 17,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The new software is designed to make data entry ______ efficient.",
+       "options": [
+        {
+         "key": "A",
+         "text": "more"
+        },
+        {
+         "key": "B",
+         "text": "most"
+        },
+        {
+         "key": "C",
+         "text": "much"
+        },
+        {
+         "key": "D",
+         "text": "many"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>make … more efficient</i> (comparative)."
+      },
+      {
+       "number": 18,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Visitors must sign in at reception ______ entering the laboratory.",
+       "options": [
+        {
+         "key": "A",
+         "text": "before"
+        },
+        {
+         "key": "B",
+         "text": "until"
+        },
+        {
+         "key": "C",
+         "text": "while"
+        },
+        {
+         "key": "D",
+         "text": "during"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>before entering</i>."
+      },
+      {
+       "number": 19,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The CEO's speech was well ______ by the shareholders.",
+       "options": [
+        {
+         "key": "A",
+         "text": "receive"
+        },
+        {
+         "key": "B",
+         "text": "received"
+        },
+        {
+         "key": "C",
+         "text": "receiving"
+        },
+        {
+         "key": "D",
+         "text": "reception"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Passive: <i>was well received</i>."
+      },
+      {
+       "number": 20,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "We regret ______ you that the event has been postponed.",
+       "options": [
+        {
+         "key": "A",
+         "text": "to inform"
+        },
+        {
+         "key": "B",
+         "text": "informing"
+        },
+        {
+         "key": "C",
+         "text": "inform"
+        },
+        {
+         "key": "D",
+         "text": "informed"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>regret to inform</i> = announce bad news."
+      },
+      {
+       "number": 21,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The hotel offers free shuttle service to ______ from the airport.",
+       "options": [
+        {
+         "key": "A",
+         "text": "and"
+        },
+        {
+         "key": "B",
+         "text": "or"
+        },
+        {
+         "key": "C",
+         "text": "but"
+        },
+        {
+         "key": "D",
+         "text": "nor"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>to and from</i>."
+      },
+      {
+       "number": 22,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Sales figures for the third quarter were ______ higher than forecast.",
+       "options": [
+        {
+         "key": "A",
+         "text": "significant"
+        },
+        {
+         "key": "B",
+         "text": "significance"
+        },
+        {
+         "key": "C",
+         "text": "significantly"
+        },
+        {
+         "key": "D",
+         "text": "signify"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Adverb modifying <i>higher</i>."
+      },
+      {
+       "number": 23,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Each department is responsible for ______ its own supplies.",
+       "options": [
+        {
+         "key": "A",
+         "text": "order"
+        },
+        {
+         "key": "B",
+         "text": "ordering"
+        },
+        {
+         "key": "C",
+         "text": "ordered"
+        },
+        {
+         "key": "D",
+         "text": "to order"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Preposition + gerund."
+      },
+      {
+       "number": 24,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The board will vote on the proposal ______ next week's meeting.",
+       "options": [
+        {
+         "key": "A",
+         "text": "at"
+        },
+        {
+         "key": "B",
+         "text": "on"
+        },
+        {
+         "key": "C",
+         "text": "in"
+        },
+        {
+         "key": "D",
+         "text": "to"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>at the meeting</i>."
+      },
+      {
+       "number": 25,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Mr. Chen is the employee ______ designed the new logo.",
+       "options": [
+        {
+         "key": "A",
+         "text": "which"
+        },
+        {
+         "key": "B",
+         "text": "whom"
+        },
+        {
+         "key": "C",
+         "text": "who"
+        },
+        {
+         "key": "D",
+         "text": "whose"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Subject relative pronoun for a person: <i>who</i>."
+      },
+      {
+       "number": 26,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Please keep your receipt as ______ of purchase.",
+       "options": [
+        {
+         "key": "A",
+         "text": "prove"
+        },
+        {
+         "key": "B",
+         "text": "proof"
+        },
+        {
+         "key": "C",
+         "text": "proven"
+        },
+        {
+         "key": "D",
+         "text": "proving"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Noun: <i>proof of purchase</i>."
+      },
+      {
+       "number": 27,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The report must be completed ______ the director leaves on Friday.",
+       "options": [
+        {
+         "key": "A",
+         "text": "before"
+        },
+        {
+         "key": "B",
+         "text": "after"
+        },
+        {
+         "key": "C",
+         "text": "because"
+        },
+        {
+         "key": "D",
+         "text": "despite"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Deadline sense: <i>before</i>."
+      },
+      {
+       "number": 28,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Despite the heavy rain, the outdoor concert went ahead as ______.",
+       "options": [
+        {
+         "key": "A",
+         "text": "schedule"
+        },
+        {
+         "key": "B",
+         "text": "scheduled"
+        },
+        {
+         "key": "C",
+         "text": "scheduling"
+        },
+        {
+         "key": "D",
+         "text": "schedules"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Fixed phrase: <i>as scheduled</i>."
+      },
+      {
+       "number": 29,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The firm has hired several new engineers, ______ of whom have experience in robotics.",
+       "options": [
+        {
+         "key": "A",
+         "text": "all"
+        },
+        {
+         "key": "B",
+         "text": "every"
+        },
+        {
+         "key": "C",
+         "text": "each one"
+        },
+        {
+         "key": "D",
+         "text": "whole"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>all of whom</i>."
+      },
+      {
+       "number": 30,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Interested candidates should submit ______ applications through the company website.",
+       "options": [
+        {
+         "key": "A",
+         "text": "they"
+        },
+        {
+         "key": "B",
+         "text": "them"
+        },
+        {
+         "key": "C",
+         "text": "their"
+        },
+        {
+         "key": "D",
+         "text": "theirs"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Possessive adjective: <i>their applications</i>."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

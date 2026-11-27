@@ -1,0 +1,25 @@
+# Assumes the ingress-nginx controller. Add cert-manager annotations + tls for HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prephub
+  annotations:
+    # Per client IP. Generous: one learner autosaves every ~10 s; this mainly stops scripts and floods.
+    nginx.ingress.kubernetes.io/limit-rps: "20"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+    nginx.ingress.kubernetes.io/proxy-body-size: 1m
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: goielts.com
+      http:
+        paths:
+          - path: /sitemap.xml
+            pathType: Exact
+            backend: { service: { name: backend, port: { number: 8080 } } }
+          - path: /api
+            pathType: Prefix
+            backend: { service: { name: backend, port: { number: 8080 } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: frontend, port: { number: 80 } } }

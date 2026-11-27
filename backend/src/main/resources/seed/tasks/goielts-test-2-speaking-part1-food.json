@@ -1,0 +1,22 @@
+{
+  "slug": "goielts-test-2-speaking-part1-food",
+  "title": "Test 2 · Speaking Part 1 — Food and Cooking",
+  "skill": "SPEAKING",
+  "part": "Part 1",
+  "durationMinutes": 5,
+  "minWords": 0,
+  "description": "GoIELTS Full Test 2, Speaking Part 1 interview on “food and cooking”: 4 short questions.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's talk about food and cooking.",
+    "category": "Hobbies & Daily life",
+    "questions": [
+      "What's your favourite kind of food?",
+      "How often do you cook at home?",
+      "Did you eat different food when you were a child?",
+      "Is there any food you would like to learn to cook?"
+    ],
+    "answerSeconds": 35
+  },
+  "modelAnswer": "Answer directly, then add a reason or a short example. Use a range of food vocabulary (spicy, home-cooked, takeaway, recipe) and a past tense for the childhood question."
+}

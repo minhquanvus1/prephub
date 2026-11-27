@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# Private, per-user pages
+Disallow: /attempts/
+Disallow: /me
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://goielts.com/sitemap.xml

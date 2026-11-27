@@ -1,0 +1,242 @@
+{
+  "slug": "toeic-reading-part5-mini-2",
+  "title": "TOEIC Reading Part 5 — Mini Test 2",
+  "examType": "TOEIC",
+  "skill": "READING",
+  "durationMinutes": 6,
+  "description": "Eight more incomplete-sentence questions: word forms, prepositions and connectors. Original sample content.",
+  "tags": [
+    "part-5",
+    "vocabulary",
+    "mini-test"
+  ],
+  "sections": [
+    {
+      "title": "Part 5: Incomplete Sentences",
+      "instructions": "A word or phrase is missing in each sentence. Choose the best answer to complete the sentence.",
+      "groups": [
+        {
+          "instructions": "Questions 1–8",
+          "questions": [
+            {
+              "number": 1,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The new branch office is ------- located near the central train station.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "convenience"
+                },
+                {
+                  "key": "B",
+                  "text": "convenient"
+                },
+                {
+                  "key": "C",
+                  "text": "conveniently"
+                },
+                {
+                  "key": "D",
+                  "text": "conveniences"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "An adverb describes the participle <i>located</i>: <b>conveniently</b>."
+            },
+            {
+              "number": 2,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Mr. Park will be out of the office ------- Monday to Wednesday.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "from"
+                },
+                {
+                  "key": "B",
+                  "text": "at"
+                },
+                {
+                  "key": "C",
+                  "text": "on"
+                },
+                {
+                  "key": "D",
+                  "text": "by"
+                }
+              ],
+              "correctAnswer": [
+                "A"
+              ],
+              "explanationHtml": "<b>From</b> … to … gives a range of days."
+            },
+            {
+              "number": 3,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Please contact the help desk ------- you have trouble logging in.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "if"
+                },
+                {
+                  "key": "B",
+                  "text": "unless"
+                },
+                {
+                  "key": "C",
+                  "text": "although"
+                },
+                {
+                  "key": "D",
+                  "text": "whereas"
+                }
+              ],
+              "correctAnswer": [
+                "A"
+              ],
+              "explanationHtml": "A condition: contact the desk <b>if</b> you have trouble."
+            },
+            {
+              "number": 4,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The survey results were more ------- than the team expected.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "encourage"
+                },
+                {
+                  "key": "B",
+                  "text": "encouraging"
+                },
+                {
+                  "key": "C",
+                  "text": "encouraged"
+                },
+                {
+                  "key": "D",
+                  "text": "encouragement"
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "Results cause the feeling, so the <i>-ing</i> adjective: <b>encouraging</b>."
+            },
+            {
+              "number": 5,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Neither the manager ------- her assistant was available for comment.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "or"
+                },
+                {
+                  "key": "B",
+                  "text": "and"
+                },
+                {
+                  "key": "C",
+                  "text": "nor"
+                },
+                {
+                  "key": "D",
+                  "text": "but"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "<i>Neither</i> pairs with <b>nor</b>."
+            },
+            {
+              "number": 6,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The contract must be signed ------- two copies.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "on"
+                },
+                {
+                  "key": "B",
+                  "text": "in"
+                },
+                {
+                  "key": "C",
+                  "text": "at"
+                },
+                {
+                  "key": "D",
+                  "text": "to"
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "We sign a document <b>in</b> duplicate / in two copies."
+            },
+            {
+              "number": 7,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Ms. Alvarez has worked at the firm ------- 2019.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "for"
+                },
+                {
+                  "key": "B",
+                  "text": "since"
+                },
+                {
+                  "key": "C",
+                  "text": "during"
+                },
+                {
+                  "key": "D",
+                  "text": "ago"
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "A starting point in time with the present perfect: <b>since</b>."
+            },
+            {
+              "number": 8,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "All visitors are required to ------- at the front desk.",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "register"
+                },
+                {
+                  "key": "B",
+                  "text": "registration"
+                },
+                {
+                  "key": "C",
+                  "text": "registering"
+                },
+                {
+                  "key": "D",
+                  "text": "registered"
+                }
+              ],
+              "correctAnswer": [
+                "A"
+              ],
+              "explanationHtml": "<i>required to</i> + base verb: <b>register</b>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

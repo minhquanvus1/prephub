@@ -1,0 +1,48 @@
+{
+  "slug": "ielts-writing-task1-energy-sources",
+  "title": "IELTS Writing Task 1 — Household Energy Sources",
+  "skill": "WRITING",
+  "part": "Task 1",
+  "durationMinutes": 20,
+  "minWords": 150,
+  "description": "Academic Task 1: compare how households in one country heated their homes in 2000 and 2024. Original sample data.",
+  "prompt": {
+    "kind": "chart",
+    "text": "The chart below shows the main sources of energy used for heating homes in one country in 2000 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "title": "Main heating source (% of households)",
+      "unit": "%",
+      "categories": [
+        "Gas",
+        "Electricity",
+        "Oil",
+        "Heat pumps",
+        "Wood"
+      ],
+      "series": [
+        {
+          "label": "2000",
+          "values": [
+            52,
+            18,
+            21,
+            1,
+            8
+          ]
+        },
+        {
+          "label": "2024",
+          "values": [
+            44,
+            24,
+            7,
+            17,
+            8
+          ]
+        }
+      ],
+      "note": "Sample data for practice."
+    }
+  },
+  "modelAnswer": "The bar chart compares the main ways households in one country heated their homes in 2000 and 2024.\n\nOverall, gas remained the most common source in both years, although its share fell. The most striking changes were the sharp decline of oil and the rapid rise of heat pumps, while wood stayed the same.\n\nIn 2000, just over half of households (52%) used gas, followed by oil (21%) and electricity (18%). Heat pumps were almost unknown, at only 1%, and wood accounted for 8%.\n\nBy 2024, gas had dropped to 44%, and oil had fallen to just 7%. In contrast, heat pumps grew to 17%, overtaking oil, and electricity rose moderately to 24%. The proportion of homes heated by wood was unchanged at 8%."
+}

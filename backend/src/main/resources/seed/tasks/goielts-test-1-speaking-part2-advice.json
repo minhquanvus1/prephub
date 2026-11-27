@@ -1,0 +1,27 @@
+{
+  "slug": "goielts-test-1-speaking-part2-advice",
+  "title": "Test 1 · Speaking Part 2 — Good Advice You Received",
+  "skill": "SPEAKING",
+  "part": "Part 2",
+  "durationMinutes": 4,
+  "minWords": 60,
+  "description": "GoIELTS Full Test 1, Speaking Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak. Original cue card.",
+  "prompt": {
+    "kind": "cuecard",
+    "text": "Describe a piece of good advice someone gave you.",
+    "bullets": [
+      "who gave you the advice",
+      "what the advice was",
+      "what you did after you received it"
+    ],
+    "finale": "and explain why you think it was good advice.",
+    "followUps": [
+      "Do young people today ask their parents for advice as often as before?",
+      "Is it better to get advice from friends or from experts?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "category": "People & Relationships"
+  },
+  "modelAnswer": "Choose a real moment with a clear outcome. Set the scene briefly (who, when), give the advice in their words, then tell what you did — that is the story at the centre of your answer. Use past tenses accurately and a few precise phrases (“it stuck with me”, “in hindsight”, “I took it to heart”). End with why it mattered and whether you would give the same advice to someone else."
+}

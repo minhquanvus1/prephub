@@ -1,0 +1,22 @@
+{
+  "slug": "ielts-speaking-part1-friends",
+  "title": "IELTS Speaking Part 1 — Friends",
+  "skill": "SPEAKING",
+  "part": "Part 1",
+  "durationMinutes": 5,
+  "minWords": 0,
+  "description": "Part 1 interview on “friends”: 4 short questions. The examiner voice reads each question; answer in 2–4 sentences.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's talk about friends.",
+    "category": "People & Relationships",
+    "questions": [
+      "Do you have a lot of friends?",
+      "How often do you meet your friends?",
+      "What do you usually do together?",
+      "Is it easy to make new friends where you live?"
+    ],
+    "answerSeconds": 35
+  },
+  "modelAnswer": "Answer directly in the first sentence, then add a reason and a short example. Aim for 2–4 sentences (about 20–30 seconds) per question. Don't memorise answers: examiners notice. Useful starters: “To be honest…”, “I'd say…”, “It depends — on weekdays… but at weekends…”."
+}

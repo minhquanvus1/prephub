@@ -1,0 +1,30 @@
+# Local cluster (kind / minikube / Docker Desktop):
+#   docker build -t prephub-backend:dev ../../../backend && docker build -t prephub-frontend:dev ../../../frontend
+#   (kind: kind load docker-image prephub-backend:dev prephub-frontend:dev)
+#   kubectl apply -k .
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - { name: prephub-backend, newTag: dev }
+  - { name: prephub-frontend, newTag: dev }
+patches:
+  - target: { kind: Deployment, name: backend }
+    patch: |-
+      - { op: replace, path: /spec/replicas, value: 1 }
+  - target: { kind: HorizontalPodAutoscaler, name: backend }
+    patch: |-
+      - { op: replace, path: /spec/minReplicas, value: 1 }
+      - { op: replace, path: /spec/maxReplicas, value: 3 }
+  - target: { kind: Deployment, name: pgbouncer }
+    patch: |-
+      - { op: replace, path: /spec/replicas, value: 1 }
+  - target: { kind: Deployment, name: frontend }
+    patch: |-
+      - { op: replace, path: /spec/replicas, value: 1 }
+  - target: { kind: ConfigMap, name: prephub-config }
+    patch: |-
+      - { op: replace, path: /data/JWT_SECURE_COOKIE, value: "false" }
+      - { op: replace, path: /data/MEDIA_BASE_URL, value: "http://localhost:9000/prephub-media" }
+      - { op: replace, path: /data/PUBLIC_BASE_URL, value: "http://goielts.local" }

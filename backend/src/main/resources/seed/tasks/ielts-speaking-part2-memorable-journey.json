@@ -1,0 +1,27 @@
+{
+  "slug": "ielts-speaking-part2-memorable-journey",
+  "title": "IELTS Speaking Part 2 — A Memorable Journey",
+  "skill": "SPEAKING",
+  "part": "Part 2",
+  "durationMinutes": 4,
+  "minWords": 60,
+  "description": "Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak. Original sample cue card.",
+  "prompt": {
+    "kind": "cuecard",
+    "category": "Hobbies & Daily life",
+    "text": "Describe a journey you remember well.",
+    "bullets": [
+      "where you went",
+      "how you travelled",
+      "who you went with"
+    ],
+    "finale": "and explain why you remember this journey so well.",
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "followUps": [
+      "Why do some people prefer to travel by train rather than by plane?",
+      "How has tourism changed in your country in recent years?"
+    ]
+  },
+  "modelAnswer": "Choose one specific trip and set the scene quickly (when, where, who). Tell it as a short story with a beginning, a problem or surprise, and an ending. Add sensory details (what you saw, heard, ate). Use past tenses accurately and a few precise words (breathtaking, delayed, spontaneous). Finish by explaining clearly why it stays in your memory."
+}

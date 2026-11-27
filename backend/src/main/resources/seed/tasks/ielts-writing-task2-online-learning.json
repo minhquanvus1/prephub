@@ -1,0 +1,14 @@
+{
+  "slug": "ielts-writing-task2-online-learning",
+  "title": "IELTS Writing Task 2 — Online Learning",
+  "skill": "WRITING",
+  "part": "Task 2",
+  "durationMinutes": 40,
+  "minWords": 250,
+  "description": "Task 2 advantages/disadvantages essay about online courses. At least 250 words in 40 minutes. Original sample prompt.",
+  "prompt": {
+    "kind": "essay",
+    "text": "More and more students are choosing to take courses online instead of attending classes in person.\n\nDo the advantages of this development outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  "modelAnswer": "In recent years, online courses have become a popular alternative to traditional classrooms. While studying online offers flexibility and lower costs, I believe its disadvantages, particularly the lack of interaction and motivation, are equally significant, so the development is only positive when online learning is well designed.\n\nThe main advantage of online study is flexibility. Students can learn at any time and from any place, which makes education accessible to people who work full-time or live far from a university. Online courses are also often cheaper, since learners save on travel and accommodation, and recorded lectures can be replayed as many times as necessary.\n\nHowever, these benefits come at a price. Learning alone in front of a screen can be isolating, and many students find it hard to stay motivated without the routine of attending class. Research on online courses has repeatedly shown high drop-out rates. In addition, subjects that require practical skills, such as nursing or engineering, are difficult to teach entirely online, and students miss the informal discussions with classmates that often deepen understanding.\n\nIn my view, the advantages outweigh the disadvantages only when online courses include live sessions, group work and regular feedback from teachers. Blended courses, which combine online materials with some face-to-face teaching, appear to offer the best of both approaches.\n\nIn conclusion, online learning has made education more flexible and affordable, but it cannot fully replace the human interaction of the classroom. It is most beneficial when it is used to complement, rather than replace, traditional teaching."
+}

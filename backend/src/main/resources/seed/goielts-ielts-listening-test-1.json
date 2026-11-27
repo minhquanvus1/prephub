@@ -1,0 +1,824 @@
+{
+ "slug": "goielts-ielts-listening-test-1",
+ "title": "GoIELTS Listening — Full Test 1",
+ "examType": "IELTS",
+ "skill": "LISTENING",
+ "durationMinutes": 30,
+ "description": "A full-length IELTS-style Listening test: 4 parts, 40 questions, about 30 minutes. Form completion, multiple choice, map-style matching, choose-two and lecture notes. The recordings are read aloud by your device's voices. Original GoIELTS content.",
+ "tags": [
+  "full-test",
+  "test-1"
+ ],
+ "sections": [
+  {
+   "title": "Part 1",
+   "instructions": "You will hear a woman asking about membership at a sports centre. Questions 1–10.",
+   "audioScript": "Receptionist: Good afternoon, Greenway Sports Centre. How can I help you?\nMaya: Hello. I'd like some information about joining the centre, please.\nReceptionist: Certainly. Are you interested in full membership, or just using the swimming pool?\nMaya: Full membership, I think. I'd like to use the gym and maybe join some classes.\nReceptionist: Right. Let me take a few details first. What's your name?\nMaya: Maya Lindqvist.\nReceptionist: Could you spell your surname for me?\nMaya: Yes, it's L-I-N-D-Q-V-I-S-T.\nReceptionist: Thank you. And your address?\nMaya: It's 48 Harrow Lane. That's in Westfield.\nReceptionist: 48 Harrow Lane, Westfield. And a phone number?\nMaya: My mobile is 07962 551 830.\nReceptionist: Great. Now, there are two types of full membership. Standard membership is thirty-two pounds a month, and that gives you the gym and the pool at any time. Premium is forty-five pounds, and that includes all the fitness classes as well.\nMaya: I see. And is there a joining fee?\nReceptionist: Normally there's a fee of twenty pounds, but this month we're not charging it for anyone who joins before the thirtieth.\nMaya: Oh, that's good. I think I'll take the premium option, then, because I'm keen on the classes.\nReceptionist: Fine. Which classes were you thinking of?\nMaya: I've done some yoga before, but I'd really like to try something new. What's the cycling class like?\nReceptionist: It's very popular. It's held in the studio on the first floor, and the evening sessions get full quickly, so you need to book online at least a day in advance.\nMaya: OK. And do I need any special equipment?\nReceptionist: Just a towel and a water bottle. We provide the shoes for the cycling class, so you don't need to buy any.\nMaya: That's helpful. When would my membership start?\nReceptionist: It can start on the first of next month, or you can begin straight away and we'll charge you for the rest of this month only.\nMaya: I'd like to start on Monday, if possible.\nReceptionist: No problem. You'll need to come in for an induction session before you use the gym. That takes about forty minutes, and a trainer shows you how to use the machines safely.\nMaya: Do I need to bring anything to that?\nReceptionist: Just some form of photo identification, such as a driving licence or passport, so we can make your membership card.\nMaya: Fine. Is there parking at the centre?\nReceptionist: Yes, members can park for free for up to three hours. Just enter your car's registration at the machine by the entrance.\nMaya: Perfect. Thank you very much.",
+   "groups": [
+    {
+     "instructions": "Questions 1–6. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "questions": [
+      {
+       "number": 1,
+       "type": "FILL_BLANK",
+       "promptHtml": "Name: Maya ________",
+       "correctAnswer": [
+        "Lindqvist"
+       ],
+       "explanationHtml": "She spells it: <i>L-I-N-D-Q-V-I-S-T</i>."
+      },
+      {
+       "number": 2,
+       "type": "FILL_BLANK",
+       "promptHtml": "Address: 48 ________ Lane, Westfield",
+       "correctAnswer": [
+        "Harrow"
+       ],
+       "explanationHtml": "<i>48 Harrow Lane</i>."
+      },
+      {
+       "number": 3,
+       "type": "FILL_BLANK",
+       "promptHtml": "Premium membership: £________ per month",
+       "correctAnswer": [
+        "45",
+        "forty-five",
+        "forty five"
+       ],
+       "explanationHtml": "<i>Premium is forty-five pounds</i>."
+      },
+      {
+       "number": 4,
+       "type": "FILL_BLANK",
+       "promptHtml": "Joining fee this month: £________",
+       "correctAnswer": [
+        "0",
+        "zero",
+        "nothing",
+        "none"
+       ],
+       "explanationHtml": "The £20 fee is not charged this month."
+      },
+      {
+       "number": 5,
+       "type": "FILL_BLANK",
+       "promptHtml": "Cycling class: book online at least one ________ in advance",
+       "correctAnswer": [
+        "day"
+       ],
+       "explanationHtml": "<i>at least a day in advance</i>."
+      },
+      {
+       "number": 6,
+       "type": "FILL_BLANK",
+       "promptHtml": "Membership start: ________",
+       "correctAnswer": [
+        "Monday"
+       ],
+       "explanationHtml": "<i>I'd like to start on Monday</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 7–10. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 7,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "For the cycling class, the centre provides",
+       "options": [
+        {
+         "key": "A",
+         "text": "towels."
+        },
+        {
+         "key": "B",
+         "text": "water bottles."
+        },
+        {
+         "key": "C",
+         "text": "shoes."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>We provide the shoes</i>."
+      },
+      {
+       "number": 8,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The induction session lasts about",
+       "options": [
+        {
+         "key": "A",
+         "text": "30 minutes."
+        },
+        {
+         "key": "B",
+         "text": "40 minutes."
+        },
+        {
+         "key": "C",
+         "text": "60 minutes."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>about forty minutes</i>."
+      },
+      {
+       "number": 9,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "For the induction, Maya must bring",
+       "options": [
+        {
+         "key": "A",
+         "text": "photo identification."
+        },
+        {
+         "key": "B",
+         "text": "a passport photo."
+        },
+        {
+         "key": "C",
+         "text": "proof of address."
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>some form of photo identification</i>."
+      },
+      {
+       "number": 10,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Members can park for free for up to",
+       "options": [
+        {
+         "key": "A",
+         "text": "two hours."
+        },
+        {
+         "key": "B",
+         "text": "three hours."
+        },
+        {
+         "key": "C",
+         "text": "four hours."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>up to three hours</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 2",
+   "instructions": "You will hear a guide introducing a botanical garden. Questions 11–20.",
+   "audioScript": "Guide: Good morning, everyone, and welcome to Castlebrook Botanical Gardens. My name's Owen and I'll be giving you a short introduction before you explore on your own. The gardens were first opened to the public in 1872, although the site had been used as a private garden by a wealthy family for about eighty years before that.\nGuide: You're standing in the Visitor Centre, which was completed only three years ago. It replaced the old ticket office, which was too small for the number of visitors we now receive. Upstairs there's an exhibition about the plant collectors who brought many of our rarest species here, and it's well worth a look if it starts to rain.\nGuide: Let me tell you about the main areas, using the map you were given. If you go out of the main door and turn left, you'll come to the Rose Garden. It's laid out in a circle with a fountain in the middle, and at this time of year it's at its best. Beyond the Rose Garden, at the far end of the path, you'll find the Glasshouse. This is the oldest building on the site, and it contains plants from tropical regions. It's kept very warm and humid, so you may want to take off your coat before you go in.\nGuide: If you turn right from the main door instead, the path leads past the lake. The lake is home to several kinds of water birds, and we ask visitors not to feed them, as bread is actually bad for their health. On the far side of the lake is the Woodland Walk, which is about two kilometres long. Please note that part of it is closed at the moment while we repair a bridge, so you'll have to come back the same way.\nGuide: Between the lake and the car park there's the Children's Garden, where younger visitors can plant seeds and take them home in a small pot. It's free, but places are limited, so please register at the Visitor Centre desk.\nGuide: Now, a few practical points. The café is next to the Glasshouse and serves hot meals until two-thirty, but sandwiches and drinks are available until we close. Picnics are welcome anywhere on the grass except in the Rose Garden. Toilets are in the Visitor Centre and beside the café.\nGuide: There are two special events this week. On Wednesday there's a talk by our head gardener on growing vegetables in small spaces, which starts at eleven in the lecture room. And on Saturday evening we have an outdoor concert by the lake. Tickets for the concert are not included in your entry ticket and must be bought separately, ideally in advance, as it usually sells out.\nGuide: Finally, if you'd like to become a Friend of the Gardens, the annual fee gives you free entry all year and a discount in the shop. Leaflets are on the desk behind me. Enjoy your visit.",
+   "groups": [
+    {
+     "instructions": "Questions 11–13. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 11,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The gardens first opened to the public in",
+       "options": [
+        {
+         "key": "A",
+         "text": "1792."
+        },
+        {
+         "key": "B",
+         "text": "1872."
+        },
+        {
+         "key": "C",
+         "text": "1952."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>first opened to the public in 1872</i>."
+      },
+      {
+       "number": 12,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The Visitor Centre was built because",
+       "options": [
+        {
+         "key": "A",
+         "text": "the old ticket office was too small."
+        },
+        {
+         "key": "B",
+         "text": "the old building was damaged."
+        },
+        {
+         "key": "C",
+         "text": "the exhibition needed more space."
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>too small for the number of visitors</i>."
+      },
+      {
+       "number": 13,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Part of the Woodland Walk is closed because",
+       "options": [
+        {
+         "key": "A",
+         "text": "of flooding."
+        },
+        {
+         "key": "B",
+         "text": "a bridge is being repaired."
+        },
+        {
+         "key": "C",
+         "text": "birds are nesting."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>while we repair a bridge</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 14–18. Which place matches each description? Choose the correct letter, A–G.",
+     "questions": [
+      {
+       "number": 14,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "the oldest building on the site",
+       "options": [
+        {
+         "key": "A",
+         "text": "Visitor Centre"
+        },
+        {
+         "key": "B",
+         "text": "Rose Garden"
+        },
+        {
+         "key": "C",
+         "text": "Glasshouse"
+        },
+        {
+         "key": "D",
+         "text": "lake"
+        },
+        {
+         "key": "E",
+         "text": "Woodland Walk"
+        },
+        {
+         "key": "F",
+         "text": "Children's Garden"
+        },
+        {
+         "key": "G",
+         "text": "café"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>The Glasshouse… is the oldest building</i>."
+      },
+      {
+       "number": 15,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "visitors should not give food to the animals here",
+       "options": [
+        {
+         "key": "A",
+         "text": "Visitor Centre"
+        },
+        {
+         "key": "B",
+         "text": "Rose Garden"
+        },
+        {
+         "key": "C",
+         "text": "Glasshouse"
+        },
+        {
+         "key": "D",
+         "text": "lake"
+        },
+        {
+         "key": "E",
+         "text": "Woodland Walk"
+        },
+        {
+         "key": "F",
+         "text": "Children's Garden"
+        },
+        {
+         "key": "G",
+         "text": "café"
+        }
+       ],
+       "correctAnswer": [
+        "D"
+       ],
+       "explanationHtml": "<i>we ask visitors not to feed them</i>."
+      },
+      {
+       "number": 16,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "registration needed because places are limited",
+       "options": [
+        {
+         "key": "A",
+         "text": "Visitor Centre"
+        },
+        {
+         "key": "B",
+         "text": "Rose Garden"
+        },
+        {
+         "key": "C",
+         "text": "Glasshouse"
+        },
+        {
+         "key": "D",
+         "text": "lake"
+        },
+        {
+         "key": "E",
+         "text": "Woodland Walk"
+        },
+        {
+         "key": "F",
+         "text": "Children's Garden"
+        },
+        {
+         "key": "G",
+         "text": "café"
+        }
+       ],
+       "correctAnswer": [
+        "F"
+       ],
+       "explanationHtml": "Children's Garden: <i>please register</i>."
+      },
+      {
+       "number": 17,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "picnics are not allowed here",
+       "options": [
+        {
+         "key": "A",
+         "text": "Visitor Centre"
+        },
+        {
+         "key": "B",
+         "text": "Rose Garden"
+        },
+        {
+         "key": "C",
+         "text": "Glasshouse"
+        },
+        {
+         "key": "D",
+         "text": "lake"
+        },
+        {
+         "key": "E",
+         "text": "Woodland Walk"
+        },
+        {
+         "key": "F",
+         "text": "Children's Garden"
+        },
+        {
+         "key": "G",
+         "text": "café"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>anywhere on the grass except in the Rose Garden</i>."
+      },
+      {
+       "number": 18,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "has an exhibition about plant collectors",
+       "options": [
+        {
+         "key": "A",
+         "text": "Visitor Centre"
+        },
+        {
+         "key": "B",
+         "text": "Rose Garden"
+        },
+        {
+         "key": "C",
+         "text": "Glasshouse"
+        },
+        {
+         "key": "D",
+         "text": "lake"
+        },
+        {
+         "key": "E",
+         "text": "Woodland Walk"
+        },
+        {
+         "key": "F",
+         "text": "Children's Garden"
+        },
+        {
+         "key": "G",
+         "text": "café"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>Upstairs there's an exhibition</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 19–20. Complete the sentences. Write NO MORE THAN TWO WORDS for each answer.",
+     "questions": [
+      {
+       "number": 19,
+       "type": "FILL_BLANK",
+       "promptHtml": "Hot meals are served in the café until ________.",
+       "correctAnswer": [
+        "2.30",
+        "two-thirty",
+        "two thirty",
+        "2:30"
+       ],
+       "explanationHtml": "<i>hot meals until two-thirty</i>."
+      },
+      {
+       "number": 20,
+       "type": "FILL_BLANK",
+       "promptHtml": "Tickets for Saturday's ________ must be bought separately.",
+       "correctAnswer": [
+        "concert",
+        "outdoor concert"
+       ],
+       "explanationHtml": "<i>an outdoor concert by the lake. Tickets… must be bought separately</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 3",
+   "instructions": "You will hear two students discussing their project with a tutor. Questions 21–30.",
+   "audioScript": "Tutor: Come in, Sofia and Liam. So, you wanted to talk about your project on reducing food waste in the university canteen. How far have you got?\nSofia: Well, we've finished collecting the data. We weighed the food left on plates every lunchtime for three weeks.\nTutor: Three weeks. Good. And did you notice any pattern?\nLiam: Yes. The amount of waste was much higher on Mondays than on any other day. We think it's because the canteen prepares more food after the weekend without knowing how many students will come.\nSofia: And the item that was wasted most was rice. Students often took a full portion and left half of it.\nTutor: Interesting. Did you ask students why?\nLiam: We did a short survey. The most common reason was that the portions were simply too large. Only a few people said they didn't like the taste.\nTutor: So what are you going to recommend?\nSofia: We had a few ideas. One was to offer two portion sizes, a small one and a regular one, at the same price.\nTutor: At the same price? Wouldn't the canteen lose money?\nSofia: Actually, no. They would save money on food that's currently thrown away. But Liam thinks a small price difference would be more effective.\nLiam: Yes, if the small portion is a little cheaper, students have a reason to choose it.\nTutor: That seems sensible. What about the Monday problem?\nLiam: We suggested an online system where students can say in advance whether they'll eat at the canteen. But the canteen manager told us that would cost too much to set up.\nSofia: So instead we're recommending that the canteen uses its own records from previous Mondays to predict numbers. They already record how many meals they sell, they just don't use the information.\nTutor: Good, that's more realistic. Now, your report. What sections are you planning?\nSofia: An introduction, then methods, results, and recommendations.\nTutor: I'd also like you to include a section on the limitations of your study. For example, three weeks is quite short, and you only looked at lunch.\nLiam: OK, we can add that. Should it go before the recommendations?\nTutor: Yes, I think that works best. And for the results, use a chart rather than a long table. It'll make the Monday pattern much clearer.\nSofia: Right. When's the deadline again?\nTutor: The report is due on the fifteenth, but you'll also give a ten-minute presentation to the class the week after.\nLiam: Will the canteen manager see the report?\nTutor: I think that would be a good idea. If your recommendations are practical, they may actually be used. Send her a copy once it's been marked.",
+   "groups": [
+    {
+     "instructions": "Questions 21–25. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 21,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "How long did the students collect data?",
+       "options": [
+        {
+         "key": "A",
+         "text": "one week"
+        },
+        {
+         "key": "B",
+         "text": "three weeks"
+        },
+        {
+         "key": "C",
+         "text": "one month"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>every lunchtime for three weeks</i>."
+      },
+      {
+       "number": 22,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Food waste was highest on",
+       "options": [
+        {
+         "key": "A",
+         "text": "Mondays."
+        },
+        {
+         "key": "B",
+         "text": "Wednesdays."
+        },
+        {
+         "key": "C",
+         "text": "Fridays."
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>much higher on Mondays</i>."
+      },
+      {
+       "number": 23,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Which food was wasted most?",
+       "options": [
+        {
+         "key": "A",
+         "text": "bread"
+        },
+        {
+         "key": "B",
+         "text": "vegetables"
+        },
+        {
+         "key": "C",
+         "text": "rice"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>the item that was wasted most was rice</i>."
+      },
+      {
+       "number": 24,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Most students said they left food because",
+       "options": [
+        {
+         "key": "A",
+         "text": "they disliked the taste."
+        },
+        {
+         "key": "B",
+         "text": "the portions were too big."
+        },
+        {
+         "key": "C",
+         "text": "they had no time."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>portions were simply too large</i>."
+      },
+      {
+       "number": 25,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Liam thinks the small portion should",
+       "options": [
+        {
+         "key": "A",
+         "text": "be free."
+        },
+        {
+         "key": "B",
+         "text": "cost the same."
+        },
+        {
+         "key": "C",
+         "text": "cost slightly less."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>a small price difference would be more effective</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 26–27. Choose TWO letters, A–E. Which TWO things does the tutor ask the students to do in their report?",
+     "questions": [
+      {
+       "number": 26,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO changes does the tutor suggest? (Question 26)",
+       "options": [
+        {
+         "key": "A",
+         "text": "add a section on limitations"
+        },
+        {
+         "key": "B",
+         "text": "shorten the introduction"
+        },
+        {
+         "key": "C",
+         "text": "use a chart for the results"
+        },
+        {
+         "key": "D",
+         "text": "include the survey questions"
+        },
+        {
+         "key": "E",
+         "text": "interview the canteen manager"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "She asks for a limitations section and <i>a chart rather than a long table</i>."
+      },
+      {
+       "number": 27,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO pieces of information about the canteen are mentioned? (Question 27)",
+       "options": [
+        {
+         "key": "A",
+         "text": "it already records meals sold"
+        },
+        {
+         "key": "B",
+         "text": "it has an online booking system"
+        },
+        {
+         "key": "C",
+         "text": "an online system would be too expensive"
+        },
+        {
+         "key": "D",
+         "text": "it closes on Mondays"
+        },
+        {
+         "key": "E",
+         "text": "it serves breakfast"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "<i>They already record how many meals they sell</i>; the online system <i>would cost too much</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 28–30. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "questions": [
+      {
+       "number": 28,
+       "type": "FILL_BLANK",
+       "promptHtml": "Limitations section goes before the ________.",
+       "correctAnswer": [
+        "recommendations"
+       ],
+       "explanationHtml": "<i>Should it go before the recommendations? — Yes</i>."
+      },
+      {
+       "number": 29,
+       "type": "FILL_BLANK",
+       "promptHtml": "Report deadline: the ________ of the month.",
+       "correctAnswer": [
+        "15th",
+        "fifteenth",
+        "15"
+       ],
+       "explanationHtml": "<i>due on the fifteenth</i>."
+      },
+      {
+       "number": 30,
+       "type": "FILL_BLANK",
+       "promptHtml": "Presentation length: ________ minutes.",
+       "correctAnswer": [
+        "10",
+        "ten"
+       ],
+       "explanationHtml": "<i>a ten-minute presentation</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 4",
+   "instructions": "You will hear a lecture about the history and science of glass. Questions 31–40.",
+   "audioScript": "Lecturer: Today I'm going to talk about the history and science of glass, a material we use every day without thinking about it.\nLecturer: Glass is made mainly from sand, or more precisely from silica, which is heated to a very high temperature until it melts. On its own, silica melts at around seventeen hundred degrees Celsius, which is extremely difficult to reach with simple furnaces. Early glassmakers discovered that adding a substance called soda lowered the melting point considerably, making production much easier. Lime was then added to make the glass stable, because glass made from only sand and soda slowly dissolves in water.\nLecturer: The earliest known glass objects are beads from Mesopotamia, made over four thousand years ago. For many centuries glass was a luxury, used mainly for jewellery and small containers. The major change came around the first century BC, when craftsmen in the eastern Mediterranean invented glassblowing. By blowing air through a tube into a lump of molten glass, a worker could make thin, hollow vessels quickly. Glass became much cheaper, and ordinary households could afford glass cups and bottles.\nLecturer: Window glass developed more slowly. For a long time, windows were made of small pieces joined together with strips of lead, because it was impossible to make large flat sheets. One method involved spinning a blob of hot glass until it formed a disc, which was then cut into panes. You can still see these panes in some old buildings; they are often thicker at one edge.\nLecturer: That brings me to a popular myth. Many people believe that old window panes are thicker at the bottom because glass is a slow-moving liquid that flows downwards over centuries. In fact, the uneven thickness comes from the way the glass was made, and builders often put the thicker edge at the bottom simply because it was more stable. Measurements show that at normal temperatures glass would take far longer than the age of the universe to flow noticeably.\nLecturer: The biggest breakthrough in modern times was the float process, developed in the nineteen-fifties. Molten glass is poured onto a bath of liquid tin, where it spreads out and forms a perfectly flat surface without any need for grinding or polishing. Almost all window glass today is made in this way.\nLecturer: Finally, glass has an important environmental advantage: it can be recycled again and again without losing quality. Using recycled glass also reduces the energy needed in the furnace, because broken glass melts at a lower temperature than the raw materials. However, recycling rates vary widely, and one problem is that different colours of glass must be separated, since mixing them reduces the value of the recycled material.",
+   "groups": [
+    {
+     "instructions": "Questions 31–40. Complete the notes below. Write ONE WORD ONLY for each answer.",
+     "questions": [
+      {
+       "number": 31,
+       "type": "FILL_BLANK",
+       "promptHtml": "Main raw material: sand (________).",
+       "correctAnswer": [
+        "silica"
+       ],
+       "explanationHtml": "<i>from sand, or more precisely from silica</i>."
+      },
+      {
+       "number": 32,
+       "type": "FILL_BLANK",
+       "promptHtml": "Adding ________ lowered the melting point.",
+       "correctAnswer": [
+        "soda"
+       ],
+       "explanationHtml": "<i>adding a substance called soda lowered the melting point</i>."
+      },
+      {
+       "number": 33,
+       "type": "FILL_BLANK",
+       "promptHtml": "Lime makes glass ________ so it does not dissolve in water.",
+       "correctAnswer": [
+        "stable"
+       ],
+       "explanationHtml": "<i>Lime was then added to make the glass stable</i>."
+      },
+      {
+       "number": 34,
+       "type": "FILL_BLANK",
+       "promptHtml": "Earliest known glass objects: ________ from Mesopotamia.",
+       "correctAnswer": [
+        "beads"
+       ],
+       "explanationHtml": "<i>The earliest known glass objects are beads</i>."
+      },
+      {
+       "number": 35,
+       "type": "FILL_BLANK",
+       "promptHtml": "Glassblowing made glass much ________.",
+       "correctAnswer": [
+        "cheaper"
+       ],
+       "explanationHtml": "<i>Glass became much cheaper</i>."
+      },
+      {
+       "number": 36,
+       "type": "FILL_BLANK",
+       "promptHtml": "Small window pieces were joined with strips of ________.",
+       "correctAnswer": [
+        "lead"
+       ],
+       "explanationHtml": "<i>joined together with strips of lead</i>."
+      },
+      {
+       "number": 37,
+       "type": "FILL_BLANK",
+       "promptHtml": "Old panes are thicker at one edge because of how they were ________.",
+       "correctAnswer": [
+        "made"
+       ],
+       "explanationHtml": "<i>comes from the way the glass was made</i>."
+      },
+      {
+       "number": 38,
+       "type": "FILL_BLANK",
+       "promptHtml": "Float process: molten glass is poured onto liquid ________.",
+       "correctAnswer": [
+        "tin"
+       ],
+       "explanationHtml": "<i>a bath of liquid tin</i>."
+      },
+      {
+       "number": 39,
+       "type": "FILL_BLANK",
+       "promptHtml": "Recycled glass reduces the ________ needed in the furnace.",
+       "correctAnswer": [
+        "energy"
+       ],
+       "explanationHtml": "<i>reduces the energy needed</i>."
+      },
+      {
+       "number": 40,
+       "type": "FILL_BLANK",
+       "promptHtml": "Different ________ of glass must be separated for recycling.",
+       "correctAnswer": [
+        "colours",
+        "colors"
+       ],
+       "explanationHtml": "<i>different colours of glass must be separated</i>."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

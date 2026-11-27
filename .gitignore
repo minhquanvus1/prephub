@@ -1,0 +1,24 @@
+# Java
+backend/build/
+backend/.gradle/
+
+*.class
+.idea/
+*.iml
+.vscode/
+# Node
+frontend/node_modules/
+frontend/dist/
+# Env & secrets
+.env
+*.local
+k8s/**/secret.yaml
+# OS
+.DS_Store
+
+logs/
+check-result.txt
+# Build output and local tools
+backend/bin/
+frontend/.vite/
+*.log

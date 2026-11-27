@@ -1,0 +1,14 @@
+{
+  "slug": "goielts-test-1-writing-task2-working-hours",
+  "title": "Test 1 · Writing Task 2 — A Four-Day Working Week",
+  "skill": "WRITING",
+  "part": "Task 2",
+  "durationMinutes": 40,
+  "minWords": 250,
+  "description": "GoIELTS Full Test 1, Writing Task 2: an opinion (agree/disagree) essay about shorter working weeks. Original sample prompt.",
+  "prompt": {
+    "kind": "essay",
+    "text": "Some companies have introduced a four-day working week, with employees working fewer hours for the same salary.\n\nTo what extent do you agree or disagree that this is a positive development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  "modelAnswer": "In recent years a number of companies have experimented with a four-day working week in which staff are paid the same for fewer hours. I largely agree that this is a positive development, although it is not suitable for every kind of work.\n\nThe strongest argument in favour is that shorter weeks can improve both well-being and productivity. Employees who have an extra day to rest, look after their families or exercise tend to return to work with more energy and concentration. Several trials in Europe reported that output stayed the same or even rose, partly because staff cut unnecessary meetings and focused on essential tasks. In addition, companies offering a four-day week may find it easier to attract and keep talented workers, which reduces the cost of recruitment and training.\n\nThere are, however, important limitations. In jobs that depend on being available at fixed times, such as hospitals, shops or public transport, reducing hours simply means hiring more people, which raises costs. Small businesses with tight budgets may be unable to afford this. There is also a risk that some employees will try to fit five days of work into four, leading to longer and more stressful working days rather than a better balance.\n\nIn my view, these problems are reasons to introduce the change carefully rather than to reject it. Office-based organisations, where results matter more than hours spent at a desk, are well placed to benefit, while other sectors could adopt more flexible schedules instead.\n\nIn conclusion, a four-day week is a positive step for many workplaces because it supports health and can maintain productivity, but it should be adapted to the nature of each job rather than imposed everywhere."
+}

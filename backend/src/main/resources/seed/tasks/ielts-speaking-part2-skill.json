@@ -1,0 +1,27 @@
+{
+  "slug": "ielts-speaking-part2-skill",
+  "title": "IELTS Speaking Part 2 — A Skill That Took Time",
+  "skill": "SPEAKING",
+  "part": "Part 2",
+  "durationMinutes": 4,
+  "minWords": 60,
+  "description": "Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak. Speak into your microphone (or type), then get Feedback on fluency, vocabulary and grammar. Original sample cue card.",
+  "prompt": {
+    "kind": "cuecard",
+    "text": "Describe a skill you learned that took a long time to master.",
+    "bullets": [
+      "what the skill is",
+      "when and how you started learning it",
+      "what difficulties you had"
+    ],
+    "finale": "and explain how you feel about this skill now.",
+    "followUps": [
+      "Do you think young people today are less patient when learning new skills? Why?",
+      "Should schools teach more practical skills, such as cooking or managing money?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "category": "Hobbies & Daily life"
+  },
+  "modelAnswer": "Talk about one real skill (for example swimming, cooking, a language, an instrument). Open with what it is and why you started. Give the story in order: first attempts, a specific difficulty (\"I kept swallowing water because I panicked\"), what changed. Use a few precise words (persevere, plateau, breakthrough, second nature). Finish with how you feel now and what it taught you. Keep talking for the full two minutes: add an example or a comparison rather than stopping early."
+}

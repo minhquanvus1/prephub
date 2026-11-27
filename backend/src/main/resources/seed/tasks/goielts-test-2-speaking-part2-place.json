@@ -1,0 +1,27 @@
+{
+  "slug": "goielts-test-2-speaking-part2-place",
+  "title": "Test 2 · Speaking Part 2 — A Quiet Place You Like",
+  "skill": "SPEAKING",
+  "part": "Part 2",
+  "durationMinutes": 4,
+  "minWords": 60,
+  "description": "GoIELTS Full Test 2, Speaking Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak.",
+  "prompt": {
+    "kind": "cuecard",
+    "text": "Describe a quiet place you like to go to.",
+    "bullets": [
+      "where it is",
+      "how you found it",
+      "what you do there"
+    ],
+    "finale": "and explain why you like this place.",
+    "followUps": [
+      "Is it difficult to find quiet places in cities today?",
+      "Do you think people need more quiet time than in the past?"
+    ],
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "category": "Home & Places"
+  },
+  "modelAnswer": "Describe the place with specific details (sounds, light, what you can see), tell how you discovered it, and give one or two examples of what you do there. Finish with your feelings and why the place matters to you now."
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "speaking-your-own-question",
+  "title": "Speaking — your own question",
+  "skill": "SPEAKING",
+  "part": "Any part",
+  "durationMinutes": 4,
+  "minWords": 0,
+  "description": "Practise any IELTS Speaking question: type the question (from a forecast list, a book or your teacher), answer it out loud and get feedback.",
+  "prompt": {
+    "kind": "custom",
+    "text": "Type the IELTS Speaking question you want to practise.",
+    "answerSeconds": 120
+  },
+  "modelAnswer": null
+}

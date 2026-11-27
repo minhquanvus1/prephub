@@ -1,0 +1,27 @@
+{
+  "slug": "ielts-speaking-part2-helpful-person",
+  "title": "IELTS Speaking Part 2 — A Person Who Helped You",
+  "skill": "SPEAKING",
+  "part": "Part 2",
+  "durationMinutes": 4,
+  "minWords": 60,
+  "description": "Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak. Original sample cue card.",
+  "prompt": {
+    "kind": "cuecard",
+    "category": "People & Relationships",
+    "text": "Describe a person who helped you to achieve something.",
+    "bullets": [
+      "who this person is",
+      "what you wanted to achieve",
+      "how this person helped you"
+    ],
+    "finale": "and explain how you felt about their help.",
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "followUps": [
+      "Who usually helps young people make important decisions in your country?",
+      "Is it better to learn from family or from teachers? Why?"
+    ]
+  },
+  "modelAnswer": "Pick a real person and one clear goal (an exam, a skill, a job). Explain the situation first, then give two concrete ways they helped (advice, practice, encouragement). Use feelings vocabulary (grateful, reassured, motivated) and finish with what you learned from them."
+}

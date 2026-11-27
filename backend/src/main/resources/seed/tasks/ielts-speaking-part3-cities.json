@@ -1,0 +1,22 @@
+{
+  "slug": "ielts-speaking-part3-cities",
+  "title": "IELTS Speaking Part 3 — Life in cities",
+  "skill": "SPEAKING",
+  "part": "Part 3",
+  "durationMinutes": 8,
+  "minWords": 0,
+  "description": "Part 3 discussion on “life in cities”: 4 deeper questions. Give opinions, reasons, examples and compare viewpoints.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's discuss life in cities.",
+    "category": "Home & Places",
+    "questions": [
+      "What are the main advantages of living in a big city?",
+      "Why do many young people move from the countryside to cities?",
+      "How could cities be made better places to live?",
+      "Do you think more people will work from home in the future? What effect would that have on cities?"
+    ],
+    "answerSeconds": 60
+  },
+  "modelAnswer": "Part 3 wants longer, more abstract answers (40–60 seconds): give your view, explain why, add an example, and consider another side (“On the other hand, some people argue…”). Speculate about the future with “It's likely that…”, “I'd imagine…”."
+}

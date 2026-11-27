@@ -1,0 +1,22 @@
+{
+  "slug": "goielts-test-1-speaking-part1-music",
+  "title": "Test 1 · Speaking Part 1 — Music",
+  "skill": "SPEAKING",
+  "part": "Part 1",
+  "durationMinutes": 5,
+  "minWords": 0,
+  "description": "GoIELTS Full Test 1, Speaking Part 1 interview on “music”: 4 short questions. Answer in 2–4 sentences each.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's talk about music.",
+    "category": "Hobbies & Daily life",
+    "questions": [
+      "What kind of music do you usually listen to?",
+      "When do you listen to music during the day?",
+      "Did you learn to play a musical instrument as a child?",
+      "Do you prefer live music or recorded music? Why?"
+    ],
+    "answerSeconds": 35
+  },
+  "modelAnswer": "Give a direct answer first, then one reason or example. For instance: “Mostly indie pop, to be honest — I like songs with clever lyrics. I tend to have something playing on the bus to university, because it makes the journey go faster.” Avoid one-word answers and memorised speeches."
+}

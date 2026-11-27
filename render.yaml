@@ -1,0 +1,118 @@
+# Render Blueprint — creates everything GoIELTS needs in Singapore (closest region to Vietnam).
+# Render dashboard → New → Blueprint → pick this repo. Secrets marked "sync: false" are asked for once.
+#
+#   web (public)  goielts-web   nginx: serves the React app, proxies /api, /ws, /oauth2 to the API
+#   pserv         goielts-api   Spring Boot (private network only; nothing reaches it except through goielts-web)
+#   postgres      goielts-db
+#   keyvalue      goielts-cache Redis-compatible (cache, rate limits, counters)
+
+databases:
+  - name: goielts-db
+    region: singapore
+    plan: basic-1gb            # daily backups included; basic-256mb works for a soft launch
+    databaseName: goielts
+    user: goielts
+    postgresMajorVersion: "16"
+    ipAllowList: []            # private network only
+
+services:
+  - type: keyvalue
+    name: goielts-cache
+    region: singapore
+    plan: starter
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+  - type: pserv
+    name: goielts-api
+    region: singapore
+    runtime: docker
+    plan: standard             # 2 GB RAM: comfortable for the JVM; starter (512 MB) is too tight
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    numInstances: 1            # live games are kept in memory; see docs/DEPLOY.md before scaling out
+    envVars:
+      - key: APP_PRODUCTION
+        value: "true"
+      - key: DB_HOST
+        fromDatabase: { name: goielts-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: goielts-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: goielts-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: goielts-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: goielts-db, property: password }
+      - key: DB_POOL_SIZE
+        value: "20"
+      - key: REDIS_HOST
+        fromService: { type: keyvalue, name: goielts-cache, property: host }
+      - key: REDIS_PORT
+        fromService: { type: keyvalue, name: goielts-cache, property: port }
+      - key: JWT_SECRET
+        generateValue: true    # Render creates a long random value
+      - key: JWT_SECURE_COOKIE
+        value: "true"
+      - key: SEED_ENABLED
+        value: "true"          # creates the admin account and sample content on an empty database
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false            # 12+ characters; the server refuses to start with the dev default
+      - key: PUBLIC_BASE_URL
+        sync: false            # e.g. https://goielts.com (used in emails, sitemap, OAuth redirects)
+      - key: MEDIA_BASE_URL
+        sync: false
+      # Email (Resend, SendGrid, SES…). Without these, emails are only written to the log.
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        value: "465"
+      - key: MAIL_SSL
+        value: "true"
+      - key: MAIL_STARTTLS
+        value: "false"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false            # e.g. GoIELTS <no-reply@goielts.com>
+      # Optional features — leave empty to keep them off.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FACEBOOK_CLIENT_ID
+        sync: false
+      - key: FACEBOOK_CLIENT_SECRET
+        sync: false
+      - key: PAYMENT_BANK_ID
+        sync: false
+      - key: PAYMENT_ACCOUNT_NO
+        sync: false
+      - key: PAYMENT_ACCOUNT_NAME
+        sync: false
+      - key: SEPAY_WEBHOOK_KEY
+        sync: false
+
+  - type: web
+    name: goielts-web
+    region: singapore
+    runtime: docker
+    plan: starter
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: BACKEND_HOSTPORT
+        fromService: { type: pserv, name: goielts-api, property: hostport }
+      - key: VITE_OPERATOR_NAME
+        sync: false
+      - key: VITE_CONTACT_EMAIL
+        sync: false
+      - key: VITE_ADSENSE_CLIENT
+        sync: false

@@ -1,0 +1,730 @@
+{
+ "slug": "goielts-ielts-listening-test-2",
+ "title": "GoIELTS Listening — Full Test 2",
+ "examType": "IELTS",
+ "skill": "LISTENING",
+ "durationMinutes": 30,
+ "description": "A full-length IELTS-style Listening test: 4 parts, 40 questions, about 30 minutes. Original GoIELTS content, read aloud by your device's voices.",
+ "tags": [
+  "full-test",
+  "test-2"
+ ],
+ "sections": [
+  {
+   "title": "Part 1",
+   "instructions": "You will hear a man booking a holiday cottage. Questions 1–10.",
+   "audioScript": "Agent: Good morning, Coastline Holiday Lets. This is Priya speaking.\nTom: Hi, I'm calling about renting a cottage for a week in August.\nAgent: Lovely. Which area were you interested in?\nTom: Somewhere near the beach, ideally in Port Ellis.\nAgent: We have two cottages there at the moment. One is called Seagull Cottage, which sleeps four, and the other is called The Boathouse, which sleeps six.\nTom: There are five of us, so it would have to be The Boathouse.\nAgent: Right. The Boathouse is available from Saturday the ninth to Saturday the sixteenth of August. The price for that week is eight hundred and fifty pounds.\nTom: Does that include cleaning?\nAgent: Yes, the final cleaning is included, but there's a deposit of two hundred pounds, which we return after you leave if there's no damage.\nTom: That's fine. Is there somewhere to park?\nAgent: There's a private parking space for one car. If you have a second car, there's a public car park about five minutes' walk away.\nTom: We'll only have one. What about the kitchen?\nAgent: It's fully equipped, with a dishwasher and a washing machine. There isn't a dryer, but there's a clothes line in the garden.\nTom: And can we bring our dog?\nAgent: I'm afraid The Boathouse doesn't accept pets. Seagull Cottage does, but that's too small for your group.\nTom: Oh well, my sister can look after him. How do we get the keys?\nAgent: They're in a key safe by the front door. We'll send you the code by text message the day before you arrive.\nTom: Great. Can I book it now?\nAgent: Of course. Can I have your name?\nTom: Tom Brennan, B-R-E-N-N-A-N.\nAgent: And an email address?\nTom: It's tom dot brennan at fastmail dot com.\nAgent: Thank you. And finally, how did you hear about us?\nTom: A friend recommended you. She stayed in one of your cottages last year.\nAgent: That's nice to hear. I'll send the booking form now.",
+   "groups": [
+    {
+     "instructions": "Questions 1–7. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "questions": [
+      {
+       "number": 1,
+       "type": "FILL_BLANK",
+       "promptHtml": "Location: Port ________",
+       "correctAnswer": [
+        "Ellis"
+       ],
+       "explanationHtml": "<i>Port Ellis</i>."
+      },
+      {
+       "number": 2,
+       "type": "FILL_BLANK",
+       "promptHtml": "Cottage name: The ________",
+       "correctAnswer": [
+        "Boathouse"
+       ],
+       "explanationHtml": "<i>it would have to be The Boathouse</i>."
+      },
+      {
+       "number": 3,
+       "type": "FILL_BLANK",
+       "promptHtml": "Number of people: ________",
+       "correctAnswer": [
+        "5",
+        "five"
+       ],
+       "explanationHtml": "<i>There are five of us</i>."
+      },
+      {
+       "number": 4,
+       "type": "FILL_BLANK",
+       "promptHtml": "Price for the week: £________",
+       "correctAnswer": [
+        "850"
+       ],
+       "explanationHtml": "<i>eight hundred and fifty pounds</i>."
+      },
+      {
+       "number": 5,
+       "type": "FILL_BLANK",
+       "promptHtml": "Deposit: £________",
+       "correctAnswer": [
+        "200"
+       ],
+       "explanationHtml": "<i>a deposit of two hundred pounds</i>."
+      },
+      {
+       "number": 6,
+       "type": "FILL_BLANK",
+       "promptHtml": "The kitchen has no ________.",
+       "correctAnswer": [
+        "dryer"
+       ],
+       "explanationHtml": "<i>There isn't a dryer</i>."
+      },
+      {
+       "number": 7,
+       "type": "FILL_BLANK",
+       "promptHtml": "Customer's surname: ________",
+       "correctAnswer": [
+        "Brennan"
+       ],
+       "explanationHtml": "He spells it."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 8–10. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 8,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Where can a second car be parked?",
+       "options": [
+        {
+         "key": "A",
+         "text": "in the private space"
+        },
+        {
+         "key": "B",
+         "text": "in a public car park"
+        },
+        {
+         "key": "C",
+         "text": "on the street"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>a public car park about five minutes' walk away</i>."
+      },
+      {
+       "number": 9,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "How will Tom receive the key-safe code?",
+       "options": [
+        {
+         "key": "A",
+         "text": "by email"
+        },
+        {
+         "key": "B",
+         "text": "by text message"
+        },
+        {
+         "key": "C",
+         "text": "by phone call"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>by text message the day before</i>."
+      },
+      {
+       "number": 10,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "How did Tom hear about the company?",
+       "options": [
+        {
+         "key": "A",
+         "text": "online advertisement"
+        },
+        {
+         "key": "B",
+         "text": "a friend"
+        },
+        {
+         "key": "C",
+         "text": "a magazine"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>A friend recommended you</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 2",
+   "instructions": "You will hear an announcement about changes to rubbish and recycling collections. Questions 11–20.",
+   "audioScript": "Presenter: Hello and welcome to this week's community update from Millbrook Town Council. I'm going to tell you about changes to rubbish and recycling collections, which start next month.\nPresenter: First, the most important change: general rubbish will now be collected every two weeks instead of every week. Recycling, on the other hand, will still be collected weekly. The council made this decision after a survey showed that nearly half of what people put in their general rubbish bins could have been recycled.\nPresenter: Every household will receive a new food waste caddy, which is a small grey container with a lid. Food waste will be collected every week on the same day as recycling. You can put in all cooked and uncooked food, including bones and tea bags, but please don't include any packaging.\nPresenter: Glass bottles and jars should still go in the blue box, but from next month you'll no longer need to remove the labels. Paper and cardboard go in the green bag, and please flatten large boxes so they fit.\nPresenter: Garden waste is a separate service. It costs forty pounds a year and is collected every two weeks between March and November. You can sign up on the council website.\nPresenter: Some items can't be collected from your home at all. Batteries, for example, can cause fires in collection lorries, so please take them to one of the collection points in supermarkets. Large items such as furniture can be collected for a small charge, which you can book by phone.\nPresenter: The Recycling Centre on Station Road is also changing its opening hours. It will now open at eight in the morning instead of nine, and it will close at six. It'll be closed on Wednesdays for maintenance.\nPresenter: Finally, the council is looking for volunteers to become 'recycling champions' in their street. Champions will receive a short training session and will help neighbours understand the new system. If you're interested, please contact the environment team.",
+   "groups": [
+    {
+     "instructions": "Questions 11–14. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 11,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "From next month, general rubbish will be collected",
+       "options": [
+        {
+         "key": "A",
+         "text": "every week."
+        },
+        {
+         "key": "B",
+         "text": "every two weeks."
+        },
+        {
+         "key": "C",
+         "text": "every month."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>every two weeks instead of every week</i>."
+      },
+      {
+       "number": 12,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The change was made because a survey found that",
+       "options": [
+        {
+         "key": "A",
+         "text": "bins were too small."
+        },
+        {
+         "key": "B",
+         "text": "collections were too expensive."
+        },
+        {
+         "key": "C",
+         "text": "much rubbish could have been recycled."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>nearly half… could have been recycled</i>."
+      },
+      {
+       "number": 13,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Which can NOT go in the food waste caddy?",
+       "options": [
+        {
+         "key": "A",
+         "text": "bones"
+        },
+        {
+         "key": "B",
+         "text": "tea bags"
+        },
+        {
+         "key": "C",
+         "text": "packaging"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>please don't include any packaging</i>."
+      },
+      {
+       "number": 14,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "What is new about glass recycling?",
+       "options": [
+        {
+         "key": "A",
+         "text": "labels no longer need removing"
+        },
+        {
+         "key": "B",
+         "text": "it is collected monthly"
+        },
+        {
+         "key": "C",
+         "text": "jars are not accepted"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>you'll no longer need to remove the labels</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 15–17. Where should each item go? Choose A–E.",
+     "questions": [
+      {
+       "number": 15,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "batteries",
+       "options": [
+        {
+         "key": "A",
+         "text": "blue box"
+        },
+        {
+         "key": "B",
+         "text": "green bag"
+        },
+        {
+         "key": "C",
+         "text": "food waste caddy"
+        },
+        {
+         "key": "D",
+         "text": "supermarket collection point"
+        },
+        {
+         "key": "E",
+         "text": "paid collection"
+        }
+       ],
+       "correctAnswer": [
+        "D"
+       ],
+       "explanationHtml": "Take them to supermarket collection points."
+      },
+      {
+       "number": 16,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "flattened cardboard boxes",
+       "options": [
+        {
+         "key": "A",
+         "text": "blue box"
+        },
+        {
+         "key": "B",
+         "text": "green bag"
+        },
+        {
+         "key": "C",
+         "text": "food waste caddy"
+        },
+        {
+         "key": "D",
+         "text": "supermarket collection point"
+        },
+        {
+         "key": "E",
+         "text": "paid collection"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>Paper and cardboard go in the green bag</i>."
+      },
+      {
+       "number": 17,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "an old sofa",
+       "options": [
+        {
+         "key": "A",
+         "text": "blue box"
+        },
+        {
+         "key": "B",
+         "text": "green bag"
+        },
+        {
+         "key": "C",
+         "text": "food waste caddy"
+        },
+        {
+         "key": "D",
+         "text": "supermarket collection point"
+        },
+        {
+         "key": "E",
+         "text": "paid collection"
+        }
+       ],
+       "correctAnswer": [
+        "E"
+       ],
+       "explanationHtml": "Large items <i>can be collected for a small charge</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 18–20. Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "questions": [
+      {
+       "number": 18,
+       "type": "FILL_BLANK",
+       "promptHtml": "Garden waste collection costs £________ a year.",
+       "correctAnswer": [
+        "40"
+       ],
+       "explanationHtml": "<i>forty pounds a year</i>."
+      },
+      {
+       "number": 19,
+       "type": "FILL_BLANK",
+       "promptHtml": "The Recycling Centre will open at ________ a.m.",
+       "correctAnswer": [
+        "8",
+        "eight"
+       ],
+       "explanationHtml": "<i>open at eight in the morning</i>."
+      },
+      {
+       "number": 20,
+       "type": "FILL_BLANK",
+       "promptHtml": "The Recycling Centre will be closed on ________.",
+       "correctAnswer": [
+        "Wednesdays"
+       ],
+       "explanationHtml": "<i>closed on Wednesdays</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 3",
+   "instructions": "You will hear two students planning a questionnaire. Questions 21–30.",
+   "audioScript": "Lena: Hi Marcus. Have you had a chance to look at the questionnaire for our psychology project?\nMarcus: Yes, I read it last night. I think it's mostly fine, but some questions are a bit long.\nLena: Which ones?\nMarcus: Question four, for example, asks about sleep, screen time and exercise all at once. People won't know which part to answer.\nLena: Good point. We could split it into three separate questions.\nMarcus: Yes, that would be much clearer. Also, I think we should change the answers to a scale from one to five rather than just yes or no.\nLena: I agree. It'll give us more detailed results. How many people should we try to survey?\nMarcus: Our supervisor said at least sixty, but I'd aim for a hundred in case some forms aren't completed properly.\nLena: That makes sense. Where shall we find participants?\nMarcus: I was going to ask in the library, but students there are usually busy. The student union café might be better.\nLena: Or we could put it online and share it on the course forum.\nMarcus: The problem with that is we'd only get students from our department. We want a wider range.\nLena: True. Let's do the café, then, and maybe the sports centre as well.\nMarcus: Good idea. What about the pilot study? Dr Hassan said we should test the questionnaire first.\nLena: Yes, I thought we could ask ten people from our seminar group. They can tell us if anything is confusing.\nMarcus: OK. And we need to think about ethics. Everyone has to sign a consent form.\nLena: I've already written one, based on the template from the department website. I'll email it to you.\nMarcus: Thanks. Now, for the analysis, do you know how to use the statistics software?\nLena: Only the basics. I think we should book a session with the learning support team. They run workshops every Thursday afternoon.\nMarcus: Let's do that. When shall we meet next?\nLena: How about Monday, after we've done the pilot?\nMarcus: Monday's fine, but let's meet in the morning. I have a lecture at two.\nLena: OK, ten o'clock in the library then.",
+   "groups": [
+    {
+     "instructions": "Questions 21–25. Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "number": 21,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "What problem does Marcus find with question four?",
+       "options": [
+        {
+         "key": "A",
+         "text": "It is too personal."
+        },
+        {
+         "key": "B",
+         "text": "It asks about several things at once."
+        },
+        {
+         "key": "C",
+         "text": "It uses difficult vocabulary."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>asks about sleep, screen time and exercise all at once</i>."
+      },
+      {
+       "number": 22,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The students decide to change the answer format to",
+       "options": [
+        {
+         "key": "A",
+         "text": "yes/no."
+        },
+        {
+         "key": "B",
+         "text": "a scale from one to five."
+        },
+        {
+         "key": "C",
+         "text": "open answers."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>a scale from one to five</i>."
+      },
+      {
+       "number": 23,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "How many people does Marcus want to survey?",
+       "options": [
+        {
+         "key": "A",
+         "text": "60"
+        },
+        {
+         "key": "B",
+         "text": "80"
+        },
+        {
+         "key": "C",
+         "text": "100"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>I'd aim for a hundred</i>."
+      },
+      {
+       "number": 24,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Why do they reject an online survey?",
+       "options": [
+        {
+         "key": "A",
+         "text": "It would take too long."
+        },
+        {
+         "key": "B",
+         "text": "Participants would all be from one department."
+        },
+        {
+         "key": "C",
+         "text": "It is not allowed by the university."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "<i>we'd only get students from our department</i>."
+      },
+      {
+       "number": 25,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Who will take part in the pilot study?",
+       "options": [
+        {
+         "key": "A",
+         "text": "ten students from their seminar group"
+        },
+        {
+         "key": "B",
+         "text": "their supervisor"
+        },
+        {
+         "key": "C",
+         "text": "staff in the café"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "<i>ten people from our seminar group</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 26–27. Choose TWO letters. Where will they look for participants?",
+     "questions": [
+      {
+       "number": 26,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO places do they choose? (Question 26)",
+       "options": [
+        {
+         "key": "A",
+         "text": "the library"
+        },
+        {
+         "key": "B",
+         "text": "the student union café"
+        },
+        {
+         "key": "C",
+         "text": "the course forum"
+        },
+        {
+         "key": "D",
+         "text": "the sports centre"
+        },
+        {
+         "key": "E",
+         "text": "lecture halls"
+        }
+       ],
+       "correctAnswer": [
+        "B",
+        "D"
+       ],
+       "explanationHtml": "<i>Let's do the café, then, and maybe the sports centre as well</i>."
+      },
+      {
+       "number": 27,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO tasks does Lena say she has done or will do? (Question 27)",
+       "options": [
+        {
+         "key": "A",
+         "text": "write a consent form"
+        },
+        {
+         "key": "B",
+         "text": "email the consent form"
+        },
+        {
+         "key": "C",
+         "text": "book a room"
+        },
+        {
+         "key": "D",
+         "text": "contact Dr Hassan"
+        },
+        {
+         "key": "E",
+         "text": "print the questionnaire"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "B"
+       ],
+       "explanationHtml": "<i>I've already written one… I'll email it to you</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 28–30. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "questions": [
+      {
+       "number": 28,
+       "type": "FILL_BLANK",
+       "promptHtml": "Statistics workshops: every ________ afternoon.",
+       "correctAnswer": [
+        "Thursday"
+       ],
+       "explanationHtml": "<i>every Thursday afternoon</i>."
+      },
+      {
+       "number": 29,
+       "type": "FILL_BLANK",
+       "promptHtml": "Next meeting: ________ morning.",
+       "correctAnswer": [
+        "Monday"
+       ],
+       "explanationHtml": "<i>Monday… in the morning</i>."
+      },
+      {
+       "number": 30,
+       "type": "FILL_BLANK",
+       "promptHtml": "Meeting place: the ________.",
+       "correctAnswer": [
+        "library"
+       ],
+       "explanationHtml": "<i>ten o'clock in the library</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 4",
+   "instructions": "You will hear a lecture on the history of the potato. Questions 31–40.",
+   "audioScript": "Lecturer: In today's lecture I want to look at the history of the humble potato and how it changed European agriculture and society.\nLecturer: The potato was first domesticated in the Andes mountains of South America, in the region of present-day Peru and Bolivia, at least seven thousand years ago. Andean farmers developed thousands of varieties suited to different altitudes and climates. They also invented a method of freeze-drying potatoes, using the cold nights and sunny days of the high mountains, which allowed them to be stored for years.\nLecturer: Spanish explorers brought potatoes to Europe in the second half of the sixteenth century. At first, Europeans were suspicious of the plant. Because it belongs to the same family as some poisonous plants, many people believed it was unhealthy, and in some places it was grown mainly as animal feed or even as a decorative flower.\nLecturer: Attitudes changed slowly, often as a result of food shortages. Potatoes had several advantages over grain. They produced far more food per hectare, they grew well in poor soils, and because the crop was underground, it was less likely to be destroyed by soldiers during wars. In the eighteenth century several European rulers actively encouraged farmers to grow potatoes.\nLecturer: The effect on population was significant. Some historians argue that the potato was responsible for up to a quarter of the population growth in Europe between 1700 and 1900, because it provided a cheap and nutritious food, rich in calories and vitamin C.\nLecturer: However, dependence on a single crop also brought danger. In Ireland, a large part of the population relied almost entirely on potatoes, and many farmers grew only one variety. When a plant disease called blight arrived in the 1840s, it destroyed the harvest for several years. The resulting famine caused around one million deaths and led to the emigration of another million people.\nLecturer: The lesson for modern agriculture is about genetic diversity. Today, scientists collect and store the seeds and tubers of thousands of potato varieties in gene banks, including the International Potato Centre in Peru, so that resistant varieties can be developed if new diseases appear.",
+   "groups": [
+    {
+     "instructions": "Questions 31–40. Complete the notes. Write ONE WORD ONLY for each answer.",
+     "questions": [
+      {
+       "number": 31,
+       "type": "FILL_BLANK",
+       "promptHtml": "First domesticated in the ________ mountains.",
+       "correctAnswer": [
+        "Andes"
+       ],
+       "explanationHtml": "<i>in the Andes mountains</i>."
+      },
+      {
+       "number": 32,
+       "type": "FILL_BLANK",
+       "promptHtml": "Andean farmers invented a way of ________ potatoes for storage.",
+       "correctAnswer": [
+        "freeze-drying",
+        "freezedrying"
+       ],
+       "explanationHtml": "<i>a method of freeze-drying potatoes</i>."
+      },
+      {
+       "number": 33,
+       "type": "FILL_BLANK",
+       "promptHtml": "Some Europeans first grew it as a decorative ________.",
+       "correctAnswer": [
+        "flower"
+       ],
+       "explanationHtml": "<i>even as a decorative flower</i>."
+      },
+      {
+       "number": 34,
+       "type": "FILL_BLANK",
+       "promptHtml": "Attitudes changed mainly because of food ________.",
+       "correctAnswer": [
+        "shortages"
+       ],
+       "explanationHtml": "<i>as a result of food shortages</i>."
+      },
+      {
+       "number": 35,
+       "type": "FILL_BLANK",
+       "promptHtml": "Potatoes grew well even in poor ________.",
+       "correctAnswer": [
+        "soils"
+       ],
+       "explanationHtml": "Stated directly in the lecture."
+      },
+      {
+       "number": 36,
+       "type": "FILL_BLANK",
+       "promptHtml": "The crop was less likely to be destroyed during ________.",
+       "correctAnswer": [
+        "wars"
+       ],
+       "explanationHtml": "<i>by soldiers during wars</i>."
+      },
+      {
+       "number": 37,
+       "type": "FILL_BLANK",
+       "promptHtml": "Potatoes are rich in calories and vitamin ________.",
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "<i>rich in calories and vitamin C</i>."
+      },
+      {
+       "number": 38,
+       "type": "FILL_BLANK",
+       "promptHtml": "Irish harvests were destroyed by a disease called ________.",
+       "correctAnswer": [
+        "blight"
+       ],
+       "explanationHtml": "Stated directly in the lecture."
+      },
+      {
+       "number": 39,
+       "type": "FILL_BLANK",
+       "promptHtml": "The famine also led to the ________ of about a million people.",
+       "correctAnswer": [
+        "emigration"
+       ],
+       "explanationHtml": "Stated directly in the lecture."
+      },
+      {
+       "number": 40,
+       "type": "FILL_BLANK",
+       "promptHtml": "Scientists store potato varieties in gene ________.",
+       "correctAnswer": [
+        "banks"
+       ],
+       "explanationHtml": "<i>in gene banks</i>."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

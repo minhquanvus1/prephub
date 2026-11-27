@@ -1,0 +1,144 @@
+spring:
+  application:
+    name: prephub-api
+  threads:
+    virtual:
+      enabled: true          # Java 21 virtual threads: a blocked request no longer ties up an OS thread
+  datasource:
+    # On Kubernetes this points at PgBouncer (see k8s/base/pgbouncer.yaml).
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:prephub}}
+    username: ${DB_USER:prephub}
+    password: ${DB_PASSWORD:prephub}
+    hikari:
+      # Per pod. Total = pods x this, so keep it modest and let PgBouncer multiplex.
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      minimum-idle: 5
+      connection-timeout: 3000   # fail fast instead of queueing forever under overload
+      max-lifetime: 1800000      # recycle connections before the database/proxy drops them
+      keepalive-time: 300000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc:
+          batch_size: 50
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        query:
+          # Same SQL for IN-lists of similar size, so Hibernate's and Postgres's plan caches stay small.
+          in_clause_parameter_padding: true
+          fail_on_pagination_over_collection_fetch: true
+  flyway:
+    enabled: true
+    # Migrations take a session-level advisory lock, so they must go straight to Postgres, not through PgBouncer.
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:prephub}}}
+    user: ${DB_USER:prephub}
+    password: ${DB_PASSWORD:prephub}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 1s
+  cache:
+    type: ${CACHE_TYPE:redis}   # set CACHE_TYPE=simple (and REDIS_HEALTH=false) to run without Redis
+  mail:
+    # Any SMTP service. Resend: host smtp.resend.com, port 465, username "resend", password = API key.
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
+      mail.smtp.ssl.enable: ${MAIL_SSL:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+  mvc:
+    problemdetails:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  shutdown: graceful           # finish in-flight requests when a pod is stopped (rolling deploys, scale-down)
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 2KB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    redis:
+      enabled: ${REDIS_HEALTH:true}
+    mail:
+      enabled: false   # a slow mail server must never make the app look unhealthy
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+  api-docs:
+    path: /api/v1/openapi
+
+app:
+  production: ${APP_PRODUCTION:false}   # true = refuse to start with development passwords/secrets
+  mail:
+    from: ${MAIL_FROM:GoIELTS <no-reply@goielts.local>}
+  jwt:
+    # HS256 needs at least 32 bytes. ALWAYS override JWT_SECRET outside local dev.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    access-ttl: ${JWT_ACCESS_TTL:15m}
+    refresh-ttl: ${JWT_REFRESH_TTL:7d}
+    secure-cookie: ${JWT_SECURE_COOKIE:false}
+  media-base-url: ${MEDIA_BASE_URL:http://localhost:9000/prephub-media}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:5173}   # used in sitemap.xml
+  attempt:
+    grace-seconds: 30
+  ai:
+    api-key: ${ANTHROPIC_API_KEY:}              # leave empty to run without AI (rule-based feedback instead)
+    model: ${AI_MODEL:claude-sonnet-5-5}
+    base-url: ${AI_BASE_URL:https://api.anthropic.com}
+    chat-per-minute: ${AI_CHAT_PER_MINUTE:12}   # per user or IP
+    daily-scoring-per-user: ${AI_DAILY_SCORING:5}  # free AI-scored Writing/Speaking answers per learner per day
+    daily-scoring-premium: ${AI_DAILY_SCORING_PREMIUM:100}
+  oauth:
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+    facebook:
+      client-id: ${FACEBOOK_CLIENT_ID:}
+      client-secret: ${FACEBOOK_CLIENT_SECRET:}
+  payment:
+    # Simplest setup: save your bank app's QR code as frontend/public/payment-qr.png. Leave the bank fields below empty.
+    qr-image: ${PAYMENT_QR_IMAGE:/payment-qr.png}
+    # Bank account that receives transfers (VietQR). bank-id is the bank's short name or BIN, e.g. VCB, MB, TCB, 970436.
+    bank-id: ${PAYMENT_BANK_ID:}
+    account-no: ${PAYMENT_ACCOUNT_NO:}
+    account-name: ${PAYMENT_ACCOUNT_NAME:}
+    webhook-key: ${SEPAY_WEBHOOK_KEY:}    # SePay → Webhooks → "API Key" authentication
+  videos:
+    # YouTube channels for the Shorts feed: channel ids (UC…) or @handles. Videos play in YouTube's own player.
+    channels: ${VIDEO_CHANNELS:UCvn_XCl_mgQmt3sD753zdJA,UCiVm8XcbwS8-pcDEa5lFXIA,UCsGWIkhYJsfghIr6p25OWaA,@theieltsworkshop,@ieltsadvantage,@IELTSbyIDP}
+    # Optional. With a key, the full history of every channel is used (thousands of videos) instead of the newest 15 each.
+    youtube-api-key: ${YOUTUBE_API_KEY:}
+    max-per-channel: ${VIDEO_MAX_PER_CHANNEL:300}
+  rate-limit:
+    api-per-minute: ${RATE_LIMIT_API_PER_MINUTE:600}    # per IP, all /api/** calls
+    auth-per-minute: ${RATE_LIMIT_AUTH_PER_MINUTE:10}   # per IP, login + register
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    admin-email: ${ADMIN_EMAIL:admin@goielts.local}
+    admin-password: ${ADMIN_PASSWORD:admin12345}

@@ -1,0 +1,12 @@
+# Production: push images to your registry (e.g. ghcr.io/<you>/prephub-backend) and set the tags here.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - { name: prephub-backend, newName: ghcr.io/CHANGE_ME/prephub-backend, newTag: "0.1.0" }
+  - { name: prephub-frontend, newName: ghcr.io/CHANGE_ME/prephub-frontend, newTag: "0.1.0" }
+patches:
+  - target: { kind: ConfigMap, name: prephub-config }
+    patch: |-
+      - { op: replace, path: /data/SEED_ENABLED, value: "false" }

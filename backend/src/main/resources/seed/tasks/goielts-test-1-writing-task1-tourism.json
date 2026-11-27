@@ -1,0 +1,54 @@
+{
+  "slug": "goielts-test-1-writing-task1-tourism",
+  "title": "Test 1 · Writing Task 1 — Visitors to Three Museums",
+  "skill": "WRITING",
+  "part": "Task 1",
+  "durationMinutes": 20,
+  "minWords": 150,
+  "description": "GoIELTS Full Test 1, Writing Task 1: compare annual visitor numbers at three museums over four years. Original sample data.",
+  "prompt": {
+    "kind": "chart",
+    "text": "The chart below shows the number of visitors to three museums in one city between 2019 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "title": "Visitors per year (thousands)",
+      "unit": "thousand",
+      "categories": [
+        "2019",
+        "2021",
+        "2023",
+        "2025"
+      ],
+      "series": [
+        {
+          "label": "History Museum",
+          "values": [
+            820,
+            310,
+            640,
+            760
+          ]
+        },
+        {
+          "label": "Science Museum",
+          "values": [
+            540,
+            260,
+            610,
+            880
+          ]
+        },
+        {
+          "label": "Art Gallery",
+          "values": [
+            390,
+            150,
+            330,
+            350
+          ]
+        }
+      ],
+      "note": "Sample data for practice."
+    }
+  },
+  "modelAnswer": "The chart compares the number of people who visited a history museum, a science museum and an art gallery in one city in four years between 2019 and 2025.\n\nOverall, all three attractions saw a sharp fall in 2021 followed by a recovery, but only the Science Museum ended the period with more visitors than it had at the start. By 2025 it had overtaken the History Museum as the most popular of the three.\n\nIn 2019 the History Museum was clearly the most visited, attracting 820,000 people, compared with 540,000 for the Science Museum and 390,000 for the Art Gallery. Two years later, numbers dropped dramatically at all three sites, to 310,000, 260,000 and 150,000 respectively.\n\nThe recovery was uneven. The Science Museum grew most strongly, reaching 610,000 visitors in 2023 and 880,000 in 2025, an increase of around 60% on its 2019 figure. The History Museum also recovered, to 760,000, but remained below its earlier level. The Art Gallery climbed back to 330,000 in 2023 and then rose only slightly to 350,000, still 40,000 fewer than in 2019."
+}

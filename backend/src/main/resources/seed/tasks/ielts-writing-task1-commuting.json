@@ -1,0 +1,45 @@
+{
+  "slug": "ielts-writing-task1-commuting",
+  "title": "IELTS Writing Task 1 — How a City Commutes",
+  "skill": "WRITING",
+  "part": "Task 1",
+  "durationMinutes": 20,
+  "minWords": 150,
+  "description": "Academic Task 1: describe a bar chart in at least 150 words. Feedback on all four criteria, plus a model answer. Original sample data.",
+  "prompt": {
+    "kind": "chart",
+    "text": "The chart below shows the percentage of workers in one city who used four main ways to travel to work in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "title": "Main way of travelling to work (% of workers)",
+      "unit": "%",
+      "categories": [
+        "Car",
+        "Bus",
+        "Bicycle",
+        "Walking"
+      ],
+      "series": [
+        {
+          "label": "2005",
+          "values": [
+            58,
+            22,
+            6,
+            14
+          ]
+        },
+        {
+          "label": "2025",
+          "values": [
+            39,
+            27,
+            19,
+            15
+          ]
+        }
+      ],
+      "note": "Sample data for practice."
+    }
+  },
+  "modelAnswer": "The bar chart compares how workers in one city travelled to their jobs in 2005 and 2025, across four modes of transport.\n\nOverall, the car remained the most common way to commute, but its share fell considerably, while cycling saw the most dramatic growth. Bus use also rose, and walking stayed almost unchanged.\n\nIn 2005, well over half of all workers (58%) drove to work, far more than took the bus (22%). Walking accounted for 14% of commuters, and only 6% cycled, making the bicycle the least popular option.\n\nTwenty years later, the proportion of drivers had dropped by almost a fifth of the workforce, to 39%. Over the same period, the share of cyclists more than tripled to 19%, overtaking walking, which edged up by just one percentage point to 15%. The bus also became more popular, rising from 22% to 27%.\n\nAs a result, the gap between the car and the other modes narrowed markedly by 2025, suggesting a clear shift towards public and active transport."
+}

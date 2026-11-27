@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme colors as "R G B" so Tailwind opacity modifiers (bg-ink/10) keep working. */
+  :root {
+    --ink: 20 33 61; --ink-soft: 61 74 102; --ink-faint: 125 135 156;
+    --paper: 250 247 240; --paper-deep: 241 236 224; --card: 255 255 255;
+    --accent: 228 87 46; --accent-dark: 184 63 27; --ok: 31 127 115; --warn: 233 162 59;
+    color-scheme: light;
+  }
+  .dark {
+    --ink: 238 240 245; --ink-soft: 169 177 198; --ink-faint: 123 132 160;
+    --paper: 15 22 38; --paper-deep: 34 44 71; --card: 24 33 58;
+    --accent: 228 87 46; --accent-dark: 255 138 102; --ok: 79 195 178; --warn: 233 162 59;
+    color-scheme: dark;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent-dark; }
+  .btn-ghost { @apply btn border border-ink/15 bg-card text-ink hover:border-ink/40; }
+  .card { @apply rounded-2xl border border-ink/10 bg-card shadow-[0_1px_0_rgba(20,33,61,0.06)]; }
+  .chip { @apply rounded-full border px-3 py-1 text-sm transition; }
+  .chip-on { @apply chip border-ink bg-ink text-paper; }
+  .chip-off { @apply chip border-ink/15 bg-card text-ink-soft hover:border-ink/40; }
+  /* 16px on phones stops iOS zooming into inputs */
+  .input { @apply w-full min-h-[44px] rounded-lg border border-ink/20 bg-card px-3 py-2 text-base focus:border-ink focus:outline-none sm:text-sm; }
+  .label { @apply mb-1 block text-sm font-medium text-ink-soft; }
+}
+
+/* Passage and prompt HTML coming from the API */
+.prose-exam p { margin: 0 0 0.9rem; line-height: 1.75; }
+.prose-exam h2 { font-size: 1.35rem; margin: 0 0 1rem; font-weight: 700; }
+.prose-exam b { color: rgb(var(--ink)); }
+
+/* Exam room: adjustable text size (A− / A+) */
+.exam-text { font-size: var(--exam-font, 1rem); }
+.exam-text .prose-exam p { line-height: 1.8; }
+
+/* Passage highlights */
+mark.hl { color: inherit; border-radius: 3px; padding: 0 1px; cursor: pointer; }
+mark.hl-yellow { background: rgb(253 224 71 / 0.75); }
+mark.hl-green { background: rgb(110 231 183 / 0.7); }
+mark.hl-blue { background: rgb(125 211 252 / 0.7); }
+mark.hl-pink { background: rgb(249 168 212 / 0.75); }
+mark.hl-underline { background: transparent; text-decoration: underline 2px rgb(239 68 68); text-underline-offset: 3px; }
+.dark mark.hl-yellow, .dark mark.hl-green, .dark mark.hl-blue, .dark mark.hl-pink { color: rgb(15 22 38); }
+
+/* Gentle entrance for cards and panels */
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-rise { animation: none; } }
+
+/* 3D depth helpers */
+.preserve-3d { transform-style: preserve-3d; }
+.z-pop-1 { --z: 30px; transform: translateZ(var(--z)); }
+.z-pop-2 { --z: 60px; transform: translateZ(var(--z)); }
+.z-pop-3 { --z: 90px; transform: translateZ(var(--z)); }
+/* Pressable 3D buttons: a solid edge underneath that the button sinks into when pressed */
+.btn-primary { box-shadow: 0 4px 0 rgb(var(--accent-dark)); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 rgb(var(--accent-dark)); }
+.btn-primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgb(var(--accent-dark)); }
+.btn-ghost { box-shadow: 0 3px 0 rgb(var(--ink) / 0.12); }
+.btn-ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgb(var(--ink) / 0.12); }
+@keyframes float-y { 0%, 100% { transform: translateZ(var(--z, 0)) translateY(0); } 50% { transform: translateZ(var(--z, 0)) translateY(-10px); } }
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-float { animation: none; } }
+
+/* Hero mouse parallax (set --mx/--my on the hero) */
+.parallax-far { transform: translate(calc(var(--mx, 0) * -20px), calc(var(--my, 0) * -20px)); transition: transform 0.4s ease-out; }
+.parallax-mid { transform: translate(calc(var(--mx, 0) * 40px), calc(var(--my, 0) * 40px)); transition: transform 0.4s ease-out; }
+.parallax-near { transform: translate(calc(var(--mx, 0) * -70px), calc(var(--my, 0) * -70px)) rotate(18deg); transition: transform 0.3s ease-out; }
+/* Exam-room preview seen at an angle; straightens on hover */
+.rotate-preview { transform: rotateY(-14deg) rotateX(6deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.rotate-preview:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .parallax-far, .parallax-mid, .parallax-near, .rotate-preview { transform: none !important; }
+}
+
+/* Scroll reveal with a slight 3D swing */
+.reveal { opacity: 0; transform: perspective(1000px) rotateX(10deg) translateY(36px); transform-origin: top center; transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.reveal-in { opacity: 1; transform: none; }
+/* Hero autoplay progress */
+@keyframes hero-progress { from { width: 0; } to { width: 100%; } }
+/* Promo popup flips in */
+@keyframes promo-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.promo-in { animation: promo-in 0.5s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .promo-in { animation: none; } }
+@keyframes eq { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+.eq-bar { transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; } }
+/* 3D transforms (tilt, reveal, parallax) must never make the page scroll sideways. `clip` keeps the sticky header working. */
+html, body { overflow-x: clip; }

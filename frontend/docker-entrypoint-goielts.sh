@@ -1,0 +1,12 @@
+#!/bin/sh
+# If BACKEND_URL or BACKEND_HOSTPORT is set (Render, Fly, a VPS…), render the templated config;
+# otherwise keep the docker-compose one (upstream "backend:8080").
+set -e
+if [ -z "$BACKEND_URL" ] && [ -n "$BACKEND_HOSTPORT" ]; then
+  BACKEND_URL="http://$BACKEND_HOSTPORT"
+fi
+if [ -n "$BACKEND_URL" ]; then
+  export BACKEND_URL PORT
+  envsubst '${PORT} ${BACKEND_URL}' < /etc/nginx/templates-render/default.conf.template > /etc/nginx/conf.d/default.conf
+  echo "goielts: proxying API to $BACKEND_URL on port $PORT"
+fi

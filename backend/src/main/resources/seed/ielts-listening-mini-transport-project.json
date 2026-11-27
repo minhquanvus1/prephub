@@ -1,0 +1,143 @@
+{
+  "slug": "ielts-listening-mini-transport-project",
+  "title": "IELTS Listening Mini Test 3 — A Student Transport Project",
+  "examType": "IELTS",
+  "skill": "LISTENING",
+  "durationMinutes": 10,
+  "description": "Listening practice in the style of IELTS Part 3: two students discuss a research project with their tutor. Multiple choice and sentence completion. Original content; the app reads the recording aloud.",
+  "tags": [
+    "part-3",
+    "mini-test",
+    "academic"
+  ],
+  "sections": [
+    {
+      "title": "Part 3",
+      "instructions": "You will hear two students, Maya and Leo, talking to their tutor about a project. In Full test mode the recording plays once.",
+      "audioScript": "Tutor: So, Maya and Leo, how is your project on public transport going?\nMaya: Quite well, I think. We've decided to focus on bus use among university students rather than the whole city.\nTutor: That's sensible. How are you collecting data?\nLeo: We started with an online questionnaire, but only about thirty people replied, so we're also going to interview students at the main bus stop.\nTutor: Good. What has surprised you so far?\nMaya: Well, we expected cost to be the main reason students avoid buses, but actually most people said the problem was reliability. Buses often arrive late.\nLeo: And a lot of students said the timetable on the app doesn't match reality.\nTutor: Interesting. Have you thought about how to present your results?\nMaya: We were going to use a pie chart, but there are too many categories, so we'll use a bar chart instead.\nTutor: That should be clearer. And when do you plan to finish the interviews?\nLeo: By the end of next week, so we'll have two weeks left to write the report.\nTutor: Excellent. One suggestion: compare your findings with the city council's own transport survey from last year.\nMaya: That's a great idea. We'll look for it in the library database.",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Choose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "number": 1,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The students' project focuses on",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "bus use across the whole city."
+                },
+                {
+                  "key": "B",
+                  "text": "bus use among university students."
+                },
+                {
+                  "key": "C",
+                  "text": "the cost of public transport."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "<i>focus on bus use among university students rather than the whole city</i>."
+            },
+            {
+              "number": 2,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Why are they going to interview students at the bus stop?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Their tutor told them to."
+                },
+                {
+                  "key": "B",
+                  "text": "Too few people answered the questionnaire."
+                },
+                {
+                  "key": "C",
+                  "text": "Interviews are quicker than questionnaires."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "<i>only about thirty people replied</i>."
+            },
+            {
+              "number": 3,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "What did most students say was the main problem with buses?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "cost"
+                },
+                {
+                  "key": "B",
+                  "text": "comfort"
+                },
+                {
+                  "key": "C",
+                  "text": "reliability"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "They expected cost, but <i>most people said the problem was reliability</i>."
+            },
+            {
+              "number": 4,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Why will they use a bar chart?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "There are too many categories for a pie chart."
+                },
+                {
+                  "key": "B",
+                  "text": "Their tutor prefers bar charts."
+                },
+                {
+                  "key": "C",
+                  "text": "Bar charts are easier to make."
+                }
+              ],
+              "correctAnswer": [
+                "A"
+              ],
+              "explanationHtml": "<i>there are too many categories, so we'll use a bar chart instead</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–6. Complete the sentences. Write NO MORE THAN TWO WORDS for each answer.",
+          "questions": [
+            {
+              "number": 5,
+              "type": "FILL_BLANK",
+              "promptHtml": "After the interviews, they will have ________ left to write the report.",
+              "correctAnswer": [
+                "two weeks",
+                "2 weeks"
+              ],
+              "explanationHtml": "<i>we'll have two weeks left to write the report</i>."
+            },
+            {
+              "number": 6,
+              "type": "FILL_BLANK",
+              "promptHtml": "The tutor suggests comparing their findings with a survey by the city ________.",
+              "correctAnswer": [
+                "council"
+              ],
+              "explanationHtml": "<i>the city council's own transport survey</i>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "goielts-test-2-speaking-part3-noise",
+  "title": "Test 2 · Speaking Part 3 — Noise and Modern Life",
+  "skill": "SPEAKING",
+  "part": "Part 3",
+  "durationMinutes": 8,
+  "minWords": 0,
+  "description": "GoIELTS Full Test 2, Speaking Part 3 discussion linked to the Part 2 topic.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's discuss noise and modern life.",
+    "category": "Home & Places",
+    "questions": [
+      "What are the main sources of noise in cities?",
+      "How does noise affect people's health and work?",
+      "What can governments do to reduce noise pollution?",
+      "Do you think technology will make our lives quieter or noisier in the future?"
+    ],
+    "answerSeconds": 60
+  },
+  "modelAnswer": "Develop each answer: opinion, reason, example, and another viewpoint. Use cause-and-effect language (leads to, results in, as a consequence) and speculation for the future question."
+}

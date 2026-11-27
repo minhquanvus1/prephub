@@ -1,0 +1,115 @@
+{
+  "slug": "ielts-reading-mini-night-trains",
+  "title": "IELTS Reading Mini Test 1 — The Return of the Night Train",
+  "examType": "IELTS",
+  "skill": "READING",
+  "durationMinutes": 20,
+  "description": "A short Academic Reading practice test: one passage, 10 questions (True/False/Not Given, multiple choice, sentence completion). Original sample content.",
+  "tags": ["academic", "mini-test", "transport"],
+  "sections": [
+    {
+      "title": "Passage 1",
+      "instructions": "You should spend about 20 minutes on Questions 1–10, which are based on the passage below.",
+      "passageHtml": "<h2>The Return of the Night Train</h2><p><b>A</b> For much of the late twentieth century, overnight passenger trains in Europe appeared to be in terminal decline. Cheap flights and faster daytime high-speed lines drew travellers away, and many operators concluded that sleeper carriages, which carry relatively few passengers per car, could not cover their costs. By the 2010s, several long-established routes had been withdrawn altogether.</p><p><b>B</b> Since then, however, night trains have staged an unexpected comeback. Part of the explanation is environmental: a passenger travelling by rail typically produces far lower carbon emissions than one making the same journey by air, and a growing number of travellers say they take this into account when planning trips. Another factor is convenience. A train that leaves in the evening and arrives in a city centre the next morning saves both a hotel night and the time spent travelling to and from airports.</p><p><b>C</b> Operators have also changed what they offer. Older sleeper cars often had cramped six-berth compartments shared with strangers. Newer designs include small private ‘capsules’ for solo travellers, as well as compartments with their own washbasins and showers. Some services now sell breakfast boxes made with regional produce, turning the journey itself into part of the holiday.</p><p><b>D</b> Problems remain. Night trains need to cross many national networks, each with its own track-access charges, signalling systems and safety rules, which makes planning complicated and expensive. Rolling stock is another bottleneck: manufacturers build relatively few sleeper carriages, so new vehicles can take years to arrive. Critics also point out that ticket prices are frequently higher than those of budget airlines, which may limit the trains’ appeal to travellers on tight budgets.</p><p><b>E</b> Supporters argue that governments should treat night trains as public infrastructure rather than expecting each route to make a profit. Whether that view prevails may decide if the revival lasts.</p>",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+          "questions": [
+            {
+              "number": 1, "type": "SINGLE_CHOICE",
+              "promptHtml": "Night trains became less popular partly because air travel became cheaper.",
+              "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}],
+              "correctAnswer": ["TRUE"],
+              "explanationHtml": "Paragraph A: <i>Cheap flights … drew travellers away</i>."
+            },
+            {
+              "number": 2, "type": "SINGLE_CHOICE",
+              "promptHtml": "Every sleeper route in Europe had been cancelled by the 2010s.",
+              "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}],
+              "correctAnswer": ["FALSE"],
+              "explanationHtml": "Paragraph A says <i>several</i> routes were withdrawn, not every route."
+            },
+            {
+              "number": 3, "type": "SINGLE_CHOICE",
+              "promptHtml": "Most people who take night trains today are travelling for business.",
+              "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}],
+              "correctAnswer": ["NOT GIVEN"],
+              "explanationHtml": "The passage never says why most passengers travel."
+            },
+            {
+              "number": 4, "type": "SINGLE_CHOICE",
+              "promptHtml": "Taking a night train can remove the need to pay for a hotel.",
+              "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}],
+              "correctAnswer": ["TRUE"],
+              "explanationHtml": "Paragraph B: the train <i>saves both a hotel night and the time …</i>"
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–7. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "number": 5, "type": "SINGLE_CHOICE",
+              "promptHtml": "According to paragraph C, newer sleeper trains",
+              "options": [
+                {"key": "A", "text": "carry more passengers in each carriage."},
+                {"key": "B", "text": "offer more private accommodation."},
+                {"key": "C", "text": "are cheaper to operate."},
+                {"key": "D", "text": "travel faster than older trains."}
+              ],
+              "correctAnswer": ["B"],
+              "explanationHtml": "Paragraph C mentions private ‘capsules’ and compartments with their own washbasins and showers."
+            },
+            {
+              "number": 6, "type": "SINGLE_CHOICE",
+              "promptHtml": "Which problem is NOT mentioned in paragraph D?",
+              "options": [
+                {"key": "A", "text": "different safety rules in each country"},
+                {"key": "B", "text": "a shortage of new carriages"},
+                {"key": "C", "text": "a lack of trained staff"},
+                {"key": "D", "text": "ticket prices higher than budget airlines"}
+              ],
+              "correctAnswer": ["C"],
+              "explanationHtml": "Staff are never mentioned. A, B and D all appear in paragraph D."
+            },
+            {
+              "number": 7, "type": "SINGLE_CHOICE",
+              "promptHtml": "Supporters of night trains believe that",
+              "options": [
+                {"key": "A", "text": "every route should make a profit."},
+                {"key": "B", "text": "budget airlines should pay higher taxes."},
+                {"key": "C", "text": "governments should treat them as public infrastructure."},
+                {"key": "D", "text": "ticket prices must fall before demand can grow."}
+              ],
+              "correctAnswer": ["C"],
+              "explanationHtml": "Paragraph E: governments should treat night trains <i>as public infrastructure</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 8–10. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "questions": [
+            {
+              "number": 8, "type": "FILL_BLANK",
+              "promptHtml": "Operators believed sleeper carriages were unprofitable because they carry relatively few ________ per car.",
+              "correctAnswer": ["passengers"],
+              "explanationHtml": "Paragraph A: <i>carry relatively few passengers per car</i>."
+            },
+            {
+              "number": 9, "type": "FILL_BLANK",
+              "promptHtml": "Solo travellers can now book small private ________.",
+              "correctAnswer": ["capsules", "private capsules"],
+              "explanationHtml": "Paragraph C: <i>small private ‘capsules’ for solo travellers</i>."
+            },
+            {
+              "number": 10, "type": "FILL_BLANK",
+              "promptHtml": "Some services sell breakfast boxes made with ________ produce.",
+              "correctAnswer": ["regional"],
+              "explanationHtml": "Paragraph C: <i>breakfast boxes made with regional produce</i>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

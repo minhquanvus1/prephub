@@ -1,0 +1,1084 @@
+{
+ "slug": "goielts-ielts-academic-reading-test-2",
+ "title": "GoIELTS Academic Reading — Full Test 2",
+ "examType": "IELTS",
+ "skill": "READING",
+ "durationMinutes": 60,
+ "description": "A full-length Academic Reading test: 3 passages, 40 questions, 60 minutes. Matching information, headings, True/False/Not Given, Yes/No/Not Given, choose two, sentence and summary completion. Original GoIELTS content.",
+ "tags": [
+  "academic",
+  "full-test",
+  "test-2"
+ ],
+ "sections": [
+  {
+   "title": "Passage 1",
+   "instructions": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "passageHtml": "<h2>The Humble Bicycle Bell</h2><p><b>A</b> Few objects are as familiar, or as overlooked, as the bicycle bell. Yet when bicycles first became popular in the late nineteenth century, there was no agreed way for a rider to warn pedestrians. Early cyclists shouted, whistled or simply hoped to be seen. Accidents were common, and newspapers of the time frequently complained about riders who appeared silently and at speed on busy streets.</p><p><b>B</b> The first bicycle bells were adapted from bells used on horse-drawn carriages and on the doors of shops. They were heavy and had to be struck with a small hammer operated by hand, which meant the rider briefly let go of the handlebars. A key improvement came in the 1870s, when a mechanism was patented that used a lever pressed by the thumb. This allowed riders to keep both hands on the handlebars while ringing, and the basic design has changed surprisingly little since.</p><p><b>C</b> As cycling spread, some cities began to make bells compulsory. One of the earliest regulations required every bicycle to carry 'a bell or other instrument capable of giving audible warning'. The phrase was deliberately broad, because manufacturers were already experimenting with horns, sirens and even small whistles powered by the movement of the wheel. Most of these alternatives disappeared, as riders found them unreliable or simply too loud.</p><p><b>D</b> In the twentieth century, the bell became part of national cycling cultures. In the Netherlands, where bicycles outnumber people, the bell is used constantly and has a range of meanings depending on how it is rung: a single light ring is a polite request to pass, while repeated ringing expresses irritation. Visitors are often surprised by how much information is carried by such a simple sound.</p><p><b>E</b> Today, the bell faces new challenges. Many sports bicycles are sold without one, because riders consider it unnecessary weight, and in several countries the requirement to fit a bell has been relaxed. At the same time, the rise of electric bicycles and scooters, which move quickly and quietly, has renewed interest in audible warnings. Some designers have produced electronic bells that change volume according to speed, though these remain rare.</p><p><b>F</b> Research into how pedestrians respond to bells has produced mixed results. In one study, people walking on shared paths reacted more calmly to a bell than to a spoken warning, perhaps because a bell sounds less personal. However, a significant minority of pedestrians said they found bells rude, especially when rung from close behind. The researchers concluded that timing matters more than the sound itself: a bell rung from a distance is generally welcomed, while one rung at the last moment causes alarm.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 1–5. Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information?",
+     "questions": [
+      {
+       "number": 1,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "a description of how the meaning of a sound can vary",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        }
+       ],
+       "correctAnswer": [
+        "D"
+       ],
+       "explanationHtml": "D: <i>a range of meanings depending on how it is rung</i>."
+      },
+      {
+       "number": 2,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "a reference to complaints in the press",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "A: <i>newspapers… frequently complained</i>."
+      },
+      {
+       "number": 3,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "the reason a regulation used general wording",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "C: <i>The phrase was deliberately broad, because…</i>"
+      },
+      {
+       "number": 4,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "a finding that when a warning is given is important",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        }
+       ],
+       "correctAnswer": [
+        "F"
+       ],
+       "explanationHtml": "F: <i>timing matters more than the sound itself</i>."
+      },
+      {
+       "number": 5,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "an example of a product that adjusts to how fast a rider is going",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        }
+       ],
+       "correctAnswer": [
+        "E"
+       ],
+       "explanationHtml": "E: <i>electronic bells that change volume according to speed</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 6–9. Do the following statements agree with the information in Reading Passage 1? Choose TRUE, FALSE or NOT GIVEN.",
+     "questions": [
+      {
+       "number": 6,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The earliest bicycle bells could be rung without removing a hand from the handlebars.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "FALSE"
+       ],
+       "explanationHtml": "B: the rider <i>briefly let go of the handlebars</i>."
+      },
+      {
+       "number": 7,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The thumb-lever design was patented in the 1870s.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "TRUE"
+       ],
+       "explanationHtml": "B."
+      },
+      {
+       "number": 8,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Whistles powered by the wheel were the most expensive alternative to bells.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NOT GIVEN"
+       ],
+       "explanationHtml": "C mentions these whistles but not their price."
+      },
+      {
+       "number": 9,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Some countries no longer require bicycles to have a bell.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "TRUE"
+       ],
+       "explanationHtml": "E: <i>the requirement… has been relaxed</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 10–13. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "questions": [
+      {
+       "number": 10,
+       "type": "FILL_BLANK",
+       "promptHtml": "Early bells were taken from carriages and from the ________ of shops.",
+       "correctAnswer": [
+        "doors"
+       ],
+       "explanationHtml": "B."
+      },
+      {
+       "number": 11,
+       "type": "FILL_BLANK",
+       "promptHtml": "Riders of sports bicycles often see a bell as unnecessary ________.",
+       "correctAnswer": [
+        "weight"
+       ],
+       "explanationHtml": "E."
+      },
+      {
+       "number": 12,
+       "type": "FILL_BLANK",
+       "promptHtml": "Electric bicycles and scooters travel fast and ________.",
+       "correctAnswer": [
+        "quietly"
+       ],
+       "explanationHtml": "E: <i>move quickly and quietly</i>."
+      },
+      {
+       "number": 13,
+       "type": "FILL_BLANK",
+       "promptHtml": "Pedestrians reacted more calmly to a bell than to a ________.",
+       "correctAnswer": [
+        "spoken warning"
+       ],
+       "explanationHtml": "F."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 2",
+   "instructions": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "passageHtml": "<h2>The Science of Forgetting</h2><p>For most of the twentieth century, forgetting was viewed as a failure of memory: information that should have been stored had somehow been lost. The German psychologist Hermann Ebbinghaus, who tested himself on lists of nonsense syllables in the 1880s, produced the first 'forgetting curve', showing that most newly learned material disappears within a day unless it is reviewed. His work established forgetting as something that could be measured, but it also encouraged the idea that forgetting was simply a weakness to be overcome.</p><p>More recent research has challenged this view. Neuroscientists studying animals have found that the brain does not merely lose memories passively; it also has active processes that remove or weaken them. In experiments with fruit flies, researchers identified a chemical signal that gradually erases newly formed memories unless they are reinforced. When this signal was blocked, the flies remembered for longer — but they also became worse at adapting when the situation changed.</p><p>This finding supports an idea that some psychologists had suggested for years: that forgetting is useful. A memory system that kept every detail would be overwhelmed, making it harder to find the information that matters. By discarding details that are rarely used, the brain makes room for general patterns. A person who remembers the exact position of every car in a car park on every visit would find it harder, not easier, to remember where they parked today.</p><p>Forgetting may also help people make better decisions in a changing world. If the environment shifts — a shop closes, a road is rebuilt, a friend changes their phone number — out-of-date memories can interfere with new learning. Some computer scientists have even begun to build deliberate forgetting into artificial learning systems, after finding that systems which kept all their old data adapted badly when conditions changed.</p><p>None of this means that all forgetting is beneficial. Conditions such as dementia involve the loss of memories that people need and value, and the processes involved are quite different from everyday forgetting. Researchers are careful to distinguish between the brain's normal 'housekeeping' and damage caused by disease.</p><p>For students, the research offers practical lessons. Because memories fade quickly after first learning, reviewing material at increasing intervals — after a day, then a few days, then a week — is far more effective than reading the same notes repeatedly in a single session. Testing oneself, rather than simply rereading, also appears to signal to the brain that information is worth keeping. In other words, the most efficient way to remember may be to work with forgetting rather than against it.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 14–18. Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "number": 14,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Ebbinghaus's research",
+       "options": [
+        {
+         "key": "A",
+         "text": "showed that forgetting cannot be measured."
+        },
+        {
+         "key": "B",
+         "text": "used meaningful words."
+        },
+        {
+         "key": "C",
+         "text": "found that most new material is lost within a day without review."
+        },
+        {
+         "key": "D",
+         "text": "proved that forgetting is useful."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Paragraph 1: <i>most newly learned material disappears within a day unless it is reviewed</i>."
+      },
+      {
+       "number": 15,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "When the chemical signal was blocked, the fruit flies",
+       "options": [
+        {
+         "key": "A",
+         "text": "forgot faster."
+        },
+        {
+         "key": "B",
+         "text": "remembered longer but adapted less well."
+        },
+        {
+         "key": "C",
+         "text": "stopped learning."
+        },
+        {
+         "key": "D",
+         "text": "became more active."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 2."
+      },
+      {
+       "number": 16,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The car park example illustrates that",
+       "options": [
+        {
+         "key": "A",
+         "text": "people often lose their cars."
+        },
+        {
+         "key": "B",
+         "text": "remembering everything can make useful recall harder."
+        },
+        {
+         "key": "C",
+         "text": "visual memory is weak."
+        },
+        {
+         "key": "D",
+         "text": "patterns are hard to learn."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 3."
+      },
+      {
+       "number": 17,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Why have some computer scientists added forgetting to learning systems?",
+       "options": [
+        {
+         "key": "A",
+         "text": "to save storage costs"
+        },
+        {
+         "key": "B",
+         "text": "because systems with all old data adapted poorly"
+        },
+        {
+         "key": "C",
+         "text": "to copy fruit flies exactly"
+        },
+        {
+         "key": "D",
+         "text": "to make systems faster to build"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 4."
+      },
+      {
+       "number": 18,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The writer mentions dementia in order to",
+       "options": [
+        {
+         "key": "A",
+         "text": "show that everyday forgetting is a disease."
+        },
+        {
+         "key": "B",
+         "text": "make clear that not all memory loss is helpful."
+        },
+        {
+         "key": "C",
+         "text": "criticise brain researchers."
+        },
+        {
+         "key": "D",
+         "text": "suggest a cure."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 5: <i>None of this means that all forgetting is beneficial</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 19–23. Do the following statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+     "questions": [
+      {
+       "number": 19,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Forgetting was traditionally seen as a weakness.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "YES"
+       ],
+       "explanationHtml": "Paragraph 1."
+      },
+      {
+       "number": 20,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The brain only loses memories passively.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NO"
+       ],
+       "explanationHtml": "Paragraph 2: <i>it also has active processes</i>."
+      },
+      {
+       "number": 21,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Out-of-date memories can make new learning harder.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "YES"
+       ],
+       "explanationHtml": "Paragraph 4."
+      },
+      {
+       "number": 22,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Everyday forgetting and dementia involve the same processes.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NO"
+       ],
+       "explanationHtml": "Paragraph 5: <i>quite different</i>."
+      },
+      {
+       "number": 23,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Most students already use the most effective review methods.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NOT GIVEN"
+       ],
+       "explanationHtml": "The passage gives advice but says nothing about what most students do."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 24–26. Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+     "questions": [
+      {
+       "number": 24,
+       "type": "FILL_BLANK",
+       "promptHtml": "Students should review material at increasing ________.",
+       "correctAnswer": [
+        "intervals"
+       ],
+       "explanationHtml": "Paragraph 6."
+      },
+      {
+       "number": 25,
+       "type": "FILL_BLANK",
+       "promptHtml": "Rereading in a single ________ is less effective.",
+       "correctAnswer": [
+        "session"
+       ],
+       "explanationHtml": "Paragraph 6."
+      },
+      {
+       "number": 26,
+       "type": "FILL_BLANK",
+       "promptHtml": "Testing yourself tells the brain the information is worth ________.",
+       "correctAnswer": [
+        "keeping"
+       ],
+       "explanationHtml": "Paragraph 6."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 3",
+   "instructions": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "passageHtml": "<h2>Restoring the Mangroves</h2><p><b>A</b> Mangrove forests grow where land meets sea in tropical and subtropical regions. Their tangled roots, which rise above the mud, can withstand daily flooding by salt water — something very few trees can tolerate. For centuries coastal communities used mangroves for firewood, building materials and fishing, but in the second half of the twentieth century large areas were cleared for shrimp farms, rice fields and coastal development. Estimates suggest that around a third of the world's mangroves disappeared in fifty years.</p><p><b>B</b> The consequences became clear only gradually. Mangroves act as nurseries for young fish, and fishing communities near cleared forests reported falling catches. They also protect coasts from storms: the dense network of roots slows waves and traps sediment. After a major tsunami in the Indian Ocean in 2004, several studies found that villages behind healthy mangroves generally suffered less damage than those on exposed shores, although the size of the effect was debated.</p><p><b>C</b> More recently, mangroves have attracted attention for their role in storing carbon. Because their waterlogged soils contain little oxygen, dead plant material decomposes extremely slowly, and carbon can remain locked in the mud for thousands of years. Per hectare, mangrove soils can hold several times more carbon than many tropical forests on land. When mangroves are cleared, much of this carbon is released.</p><p><b>D</b> These benefits have led to a wave of restoration projects. Early efforts, however, had a poor record. Many projects planted large numbers of seedlings on mudflats where mangroves had never grown, because such sites were easy to access and available without disputes over land ownership. Most of the seedlings died, as the sites were flooded for too long each day. In some places, organisers chose a single fast-growing species, producing plantations far less valuable to wildlife than natural forests.</p><p><b>E</b> Successful projects have taken a different approach. Rather than planting first, they begin by restoring the conditions mangroves need — above all, the natural flow of water. Many former mangrove areas were cut off from the tide by walls built for shrimp ponds. Removing or breaching these walls often allows mangroves to return on their own, as seeds carried by the tide settle in suitable places. This method is usually cheaper than planting and produces forests with a natural mix of species.</p><p><b>F</b> Local involvement has also proved essential. Where communities depend on the land for income, restoration is unlikely to last unless people benefit from it. Some projects have combined mangrove recovery with sustainable fishing or with payments linked to the carbon the forests store. Researchers warn, though, that carbon payments must be shared fairly, and that measuring the carbon stored by a restored forest is still difficult and expensive.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 27–32. Choose the correct heading for each paragraph, A–F.",
+     "questions": [
+      {
+       "number": 27,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph A",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "ii"
+       ],
+       "explanationHtml": "A: roots tolerate salt water; a third disappeared."
+      },
+      {
+       "number": 28,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph B",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "iv"
+       ],
+       "explanationHtml": "B: nurseries for fish; protection from storms."
+      },
+      {
+       "number": 29,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph C",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "vi"
+       ],
+       "explanationHtml": "C: carbon locked in the mud."
+      },
+      {
+       "number": 30,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph D",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "i"
+       ],
+       "explanationHtml": "D: seedlings on wrong sites died."
+      },
+      {
+       "number": 31,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph E",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "iii"
+       ],
+       "explanationHtml": "E: removing walls lets seeds carried by the tide return."
+      },
+      {
+       "number": 32,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph F",
+       "options": [
+        {
+         "key": "i",
+         "text": "Why early replanting often failed"
+        },
+        {
+         "key": "ii",
+         "text": "A tree adapted to salt water and its decline"
+        },
+        {
+         "key": "iii",
+         "text": "Letting water, not people, do the planting"
+        },
+        {
+         "key": "iv",
+         "text": "Effects on fishing and coastal protection"
+        },
+        {
+         "key": "v",
+         "text": "The importance of sharing benefits with residents"
+        },
+        {
+         "key": "vi",
+         "text": "Hidden stores beneath the forest"
+        },
+        {
+         "key": "vii",
+         "text": "Government bans on shrimp farming"
+        },
+        {
+         "key": "viii",
+         "text": "A new species discovered by scientists"
+        }
+       ],
+       "correctAnswer": [
+        "v"
+       ],
+       "explanationHtml": "F: local involvement and fair payments."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 33–36. Choose TWO letters for each question.",
+     "questions": [
+      {
+       "number": 33,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO uses of mangroves by coastal communities are mentioned?",
+       "options": [
+        {
+         "key": "A",
+         "text": "firewood"
+        },
+        {
+         "key": "B",
+         "text": "medicine"
+        },
+        {
+         "key": "C",
+         "text": "building materials"
+        },
+        {
+         "key": "D",
+         "text": "animal feed"
+        },
+        {
+         "key": "E",
+         "text": "tourism"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "A: <i>firewood, building materials and fishing</i>."
+      },
+      {
+       "number": 34,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO reasons explain why early projects chose mudflats?",
+       "options": [
+        {
+         "key": "A",
+         "text": "they were easy to reach"
+        },
+        {
+         "key": "B",
+         "text": "they had rich soil"
+        },
+        {
+         "key": "C",
+         "text": "there were no ownership disputes"
+        },
+        {
+         "key": "D",
+         "text": "local people requested it"
+        },
+        {
+         "key": "E",
+         "text": "they were rarely flooded"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "D: <i>easy to access and available without disputes over land ownership</i>."
+      },
+      {
+       "number": 35,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO advantages of natural regeneration are mentioned?",
+       "options": [
+        {
+         "key": "A",
+         "text": "it is usually cheaper"
+        },
+        {
+         "key": "B",
+         "text": "it is faster"
+        },
+        {
+         "key": "C",
+         "text": "it gives a natural mix of species"
+        },
+        {
+         "key": "D",
+         "text": "it stores more carbon"
+        },
+        {
+         "key": "E",
+         "text": "it needs no monitoring"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "E."
+      },
+      {
+       "number": 36,
+       "type": "MULTI_CHOICE",
+       "promptHtml": "Which TWO concerns about carbon payments are mentioned?",
+       "options": [
+        {
+         "key": "A",
+         "text": "they must be shared fairly"
+        },
+        {
+         "key": "B",
+         "text": "they are too small"
+        },
+        {
+         "key": "C",
+         "text": "measuring carbon is difficult and costly"
+        },
+        {
+         "key": "D",
+         "text": "they encourage shrimp farming"
+        },
+        {
+         "key": "E",
+         "text": "they are illegal in some countries"
+        }
+       ],
+       "correctAnswer": [
+        "A",
+        "C"
+       ],
+       "explanationHtml": "F."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 37–40. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage.",
+     "questions": [
+      {
+       "number": 37,
+       "type": "FILL_BLANK",
+       "promptHtml": "Mangrove roots slow waves and trap ________.",
+       "correctAnswer": [
+        "sediment"
+       ],
+       "explanationHtml": "B."
+      },
+      {
+       "number": 38,
+       "type": "FILL_BLANK",
+       "promptHtml": "Dead plant material breaks down slowly because the soil contains little ________.",
+       "correctAnswer": [
+        "oxygen"
+       ],
+       "explanationHtml": "C."
+      },
+      {
+       "number": 39,
+       "type": "FILL_BLANK",
+       "promptHtml": "Some plantations used only one ________ species.",
+       "correctAnswer": [
+        "fast-growing"
+       ],
+       "explanationHtml": "D: <i>a single fast-growing species</i>."
+      },
+      {
+       "number": 40,
+       "type": "FILL_BLANK",
+       "promptHtml": "Walls built for ________ often cut former mangrove areas off from the tide.",
+       "correctAnswer": [
+        "shrimp ponds",
+        "shrimp farms"
+       ],
+       "explanationHtml": "E."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

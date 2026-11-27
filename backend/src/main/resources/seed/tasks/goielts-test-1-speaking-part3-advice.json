@@ -1,0 +1,22 @@
+{
+  "slug": "goielts-test-1-speaking-part3-advice",
+  "title": "Test 1 · Speaking Part 3 — Advice and Decisions",
+  "skill": "SPEAKING",
+  "part": "Part 3",
+  "durationMinutes": 8,
+  "minWords": 0,
+  "description": "GoIELTS Full Test 1, Speaking Part 3 discussion linked to the Part 2 topic: 4 deeper questions about advice and decision-making.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's discuss advice and making decisions.",
+    "category": "People & Relationships",
+    "questions": [
+      "Why do some people find it difficult to accept advice?",
+      "Has the internet made it easier or harder to find good advice?",
+      "Should schools teach young people how to make important decisions?",
+      "Do you think people make better decisions alone or in groups?"
+    ],
+    "answerSeconds": 60
+  },
+  "modelAnswer": "Part 3 rewards developed answers: give your view, explain the reason, add an example, and consider another side (“That said, …”). Use language for generalising (“on the whole”, “in many cases”) and speculating (“it could be argued that…”)."
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "goielts-test-2-writing-task1-water",
+  "title": "Test 2 · Writing Task 1 — Household Water Use",
+  "skill": "WRITING",
+  "part": "Task 1",
+  "durationMinutes": 20,
+  "minWords": 150,
+  "description": "GoIELTS Full Test 2, Writing Task 1: compare how households in two countries use water. Original sample data.",
+  "prompt": {
+    "kind": "chart",
+    "text": "The chart below shows how much water an average household used per day for different purposes in two countries in 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "title": "Average household water use per day (litres)",
+      "unit": "litres",
+      "categories": [
+        "Showers & baths",
+        "Toilets",
+        "Washing clothes",
+        "Cooking & drinking",
+        "Garden"
+      ],
+      "series": [
+        {
+          "label": "Country A",
+          "values": [
+            120,
+            85,
+            45,
+            20,
+            60
+          ]
+        },
+        {
+          "label": "Country B",
+          "values": [
+            70,
+            40,
+            35,
+            15,
+            10
+          ]
+        }
+      ],
+      "note": "Sample data for practice."
+    }
+  },
+  "modelAnswer": "The chart compares the average amount of water used each day by households in two countries in 2024, broken down into five purposes.\n\nOverall, households in Country A used considerably more water than those in Country B for every purpose, and in both countries showers and baths accounted for the largest share. The greatest difference between the two countries was in garden watering.\n\nIn Country A, a household used 120 litres a day for showers and baths, 85 litres for toilets and 60 litres for the garden, giving a total of 330 litres. Washing clothes required 45 litres, while cooking and drinking used only 20.\n\nCountry B's households used 170 litres in total, around half the figure for Country A. Showers and baths again came first, at 70 litres, followed by toilets at 40 and washing clothes at 35. Gardens used just 10 litres, one sixth of the amount in Country A, and cooking and drinking used 15 litres, the smallest category in both countries."
+}

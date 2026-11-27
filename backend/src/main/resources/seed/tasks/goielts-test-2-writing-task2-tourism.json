@@ -1,0 +1,14 @@
+{
+  "slug": "goielts-test-2-writing-task2-tourism",
+  "title": "Test 2 · Writing Task 2 — Mass Tourism",
+  "skill": "WRITING",
+  "part": "Task 2",
+  "durationMinutes": 40,
+  "minWords": 250,
+  "description": "GoIELTS Full Test 2, Writing Task 2: a problem–solution essay about mass tourism. Original sample prompt.",
+  "prompt": {
+    "kind": "essay",
+    "text": "Many popular tourist destinations are becoming overcrowded, which causes problems for local residents and the environment.\n\nWhat problems does mass tourism cause? What measures could be taken to solve them?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  "modelAnswer": "Tourism brings income and jobs to many places, but in some famous destinations the number of visitors has grown so large that it now harms the people who live there and the environment they depend on. This essay will examine the main problems and suggest how they might be addressed.\n\nThe most visible problem is the pressure on local communities. When historic city centres fill with tour groups and short-term rental flats, housing becomes unaffordable for residents, and everyday shops are replaced by souvenir stores. Crowding also damages fragile sites: footpaths erode, coral reefs are broken by careless swimmers and beaches are polluted with litter. In addition, many tourism jobs are seasonal and low-paid, so the economic benefits are not always shared fairly.\n\nSeveral measures could reduce these effects. First, authorities can manage numbers directly, for example by requiring advance booking for popular sites or limiting the number of cruise ships that dock each day. Second, a tourist tax can raise money for conservation and public services while discouraging the shortest, most crowded visits. Third, cities can restrict short-term rentals in residential areas to protect housing for local people. Finally, promoting less famous destinations and off-season travel would spread visitors more evenly.\n\nIn conclusion, mass tourism can damage both communities and natural sites, but careful management, fair taxation and better planning can allow destinations to benefit from visitors without being overwhelmed by them."
+}

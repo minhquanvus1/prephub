@@ -1,0 +1,85 @@
+# Served by the frontend container. BACKEND_URL is filled in at start-up by the nginx image
+# (envsubst on /etc/nginx/templates/*.template), e.g. http://prephub-api:8080 on Render's private network.
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  ''      close;
+}
+
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+  client_max_body_size 2m;
+
+  # Security headers for every response.
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header X-Frame-Options SAMEORIGIN always;
+  add_header Permissions-Policy "camera=(), geolocation=(), microphone=(self)" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+  # Server-Side Includes: index.html pulls each page's SEO <head> and main text from the API (/__seo/...).
+  # If the API is slow or down, the page still loads (silently without them).
+  ssi on;
+  ssi_silent_errors on;
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+
+  location /__seo/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host $host;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 3s;
+  }
+
+  location = /robots.txt {
+    proxy_pass ${BACKEND_URL};
+  }
+
+  location /api/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+    proxy_read_timeout 60s;
+  }
+
+  # Live games and notifications.
+  location /ws {
+    proxy_pass ${BACKEND_URL};
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header Host $host;
+    proxy_set_header Origin $http_origin;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+    proxy_read_timeout 1h;
+  }
+
+  # "Continue with Google / Facebook" handshake runs on the backend.
+  location ~ ^/(oauth2|login/oauth2)/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+  }
+
+  location = /sitemap.xml {
+    proxy_pass ${BACKEND_URL};
+  }
+
+  location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+  }
+
+  location = /index.html {
+    add_header Cache-Control "no-cache";
+  }
+
+  # Single-page app: unknown paths serve index.html
+  location / {
+    try_files $uri /index.html;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "ielts-writing-task2-university-courses",
+  "title": "IELTS Writing Task 2 — Broad or Focused University Study",
+  "skill": "WRITING",
+  "part": "Task 2",
+  "durationMinutes": 40,
+  "minWords": 250,
+  "description": "Task 2 discussion essay: at least 250 words in 40 minutes. Feedback on all four criteria, sentence corrections, and a model answer. Original sample prompt.",
+  "prompt": {
+    "kind": "essay",
+    "text": "Some people believe that university students should be required to take courses outside their main subject. Others think students should focus only on their chosen field.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  "modelAnswer": "Universities differ in how much freedom they give students to study beyond their degree. While some argue that every student should take courses in other disciplines, others believe that time at university is best spent mastering one field. In my view, a limited number of required outside courses offers the best balance.\n\nThose who favour specialisation point out that many degrees are already demanding. Engineering or medical students, for example, must absorb a vast amount of technical knowledge in a few years, and compulsory courses in unrelated subjects could take time away from this. They also argue that students who are paying high fees should be able to choose exactly what they study, rather than being forced into classes they find irrelevant.\n\nOn the other hand, there are strong reasons to broaden students' education. Many modern problems, such as climate change or the ethics of artificial intelligence, cannot be solved from within a single discipline. A computer science student who has studied some philosophy, or an economics student who understands basic environmental science, is likely to make better-informed decisions at work. In addition, employers increasingly value communication and critical thinking, skills that are often developed in humanities and social science courses.\n\nOverall, I believe both sides make valid points, but the benefits of breadth outweigh the costs if the requirement is kept small. Asking students to take two or three courses outside their major would widen their perspective without seriously reducing the depth of their main studies. Universities should therefore require some outside study, while still allowing students to spend most of their time on the subject they have chosen."
+}

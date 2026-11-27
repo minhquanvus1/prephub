@@ -1,0 +1,139 @@
+{
+  "slug": "ielts-listening-mini-harbour-museum",
+  "title": "IELTS Listening Mini Test 2 — A Visit to the Harbour Museum",
+  "examType": "IELTS",
+  "skill": "LISTENING",
+  "durationMinutes": 10,
+  "description": "Listening practice in the style of IELTS Part 2: a museum guide gives information to visitors. Note completion and multiple choice. Original content; the app reads the recording aloud.",
+  "tags": [
+    "part-2",
+    "mini-test",
+    "tourism"
+  ],
+  "sections": [
+    {
+      "title": "Part 2",
+      "instructions": "You will hear a museum guide talking to a group of visitors. In Full test mode the recording plays once, so read the questions first.",
+      "audioScript": "Guide: Good morning, everyone, and welcome to the Harbour Museum. My name's Priya and I'll be giving you a short introduction before you explore on your own.\nGuide: The museum opened in 1987 in what used to be a warehouse for storing tea and spices.\nGuide: We're open every day except Monday, from ten in the morning until half past five.\nGuide: On the ground floor you'll find the shipbuilding gallery, which is the most popular part of the museum, especially with families.\nGuide: If you'd like to see the collection of old maps, that's on the second floor, not the first floor as it says in some older guidebooks.\nGuide: The first floor is currently closed while we install a new exhibition about lighthouses, which opens in March.\nGuide: The café is next to the main entrance, and today it's offering a fifteen percent discount for anyone with a ticket.\nGuide: Please don't take photographs in the map room, because the flash can damage the paper. Photography is fine everywhere else.\nGuide: Finally, there's a free guided walk along the old harbour wall at two o'clock. It lasts about forty minutes and leaves from the gift shop.",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "questions": [
+            {
+              "number": 1,
+              "type": "FILL_BLANK",
+              "promptHtml": "The museum building was originally a ________ for tea and spices.",
+              "correctAnswer": [
+                "warehouse"
+              ],
+              "explanationHtml": "<i>what used to be a warehouse for storing tea and spices</i>."
+            },
+            {
+              "number": 2,
+              "type": "FILL_BLANK",
+              "promptHtml": "The museum is closed on ________.",
+              "correctAnswer": [
+                "Monday",
+                "Mondays"
+              ],
+              "explanationHtml": "<i>open every day except Monday</i>."
+            },
+            {
+              "number": 3,
+              "type": "FILL_BLANK",
+              "promptHtml": "The new exhibition will be about ________.",
+              "correctAnswer": [
+                "lighthouses"
+              ],
+              "explanationHtml": "<i>a new exhibition about lighthouses</i>."
+            },
+            {
+              "number": 4,
+              "type": "FILL_BLANK",
+              "promptHtml": "Visitors with a ticket get a ________ percent discount in the café.",
+              "correctAnswer": [
+                "15",
+                "fifteen"
+              ],
+              "explanationHtml": "<i>a fifteen percent discount</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–7. Choose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "number": 5,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Where is the collection of old maps?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "on the ground floor"
+                },
+                {
+                  "key": "B",
+                  "text": "on the first floor"
+                },
+                {
+                  "key": "C",
+                  "text": "on the second floor"
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "<i>that's on the second floor, not the first floor as it says in some older guidebooks</i>."
+            },
+            {
+              "number": 6,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Why are photographs not allowed in the map room?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "The maps are protected by copyright."
+                },
+                {
+                  "key": "B",
+                  "text": "Flash can damage the paper."
+                },
+                {
+                  "key": "C",
+                  "text": "The room is too crowded."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "<i>the flash can damage the paper</i>."
+            },
+            {
+              "number": 7,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "The guided walk starts from",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "the gift shop."
+                },
+                {
+                  "key": "B",
+                  "text": "the main entrance."
+                },
+                {
+                  "key": "C",
+                  "text": "the café."
+                }
+              ],
+              "correctAnswer": [
+                "A"
+              ],
+              "explanationHtml": "<i>leaves from the gift shop</i>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1076 @@
+{
+ "slug": "goielts-ielts-academic-reading-test-1",
+ "title": "GoIELTS Academic Reading — Full Test 1",
+ "examType": "IELTS",
+ "skill": "READING",
+ "durationMinutes": 60,
+ "description": "A full-length Academic Reading test: 3 passages, 40 questions, 60 minutes. Question types: True/False/Not Given, Yes/No/Not Given, matching headings, matching features, summary and note completion, multiple choice. Original GoIELTS content.",
+ "tags": [
+  "academic",
+  "full-test",
+  "test-1"
+ ],
+ "sections": [
+  {
+   "title": "Passage 1",
+   "instructions": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "passageHtml": "<h2>The Salt Road of the Sahara</h2><p><b>A</b> For more than a thousand years, salt was carried across the Sahara on the backs of camels. In the medieval period, caravans of several thousand animals left the mines of the central desert and travelled south towards the trading cities on the edge of the grasslands. In those cities, where the climate made salt scarce and the human body needed it to survive the heat, a slab of salt could be exchanged for its weight in gold, or so travellers claimed. Historians now think such stories were exaggerated, but there is no doubt that salt was among the most valuable goods crossing the desert.</p><p><b>B</b> The salt itself came from dried-up lake beds. Over thousands of years, water flowing into these basins had evaporated, leaving behind layers of mineral deposits several metres thick. Miners cut the salt into large bars, each weighing around thirty kilograms, using simple axes. The bars were then carved with marks showing the mine and the merchant who owned them, a system that allowed goods to be identified even after being traded several times along the route.</p><p><b>C</b> Crossing the desert required extraordinary knowledge. Guides navigated by the stars and by the shape of dunes, and they could recognise wells that were invisible to an untrained eye. A caravan that missed a well could lose most of its animals within days. For this reason, the most experienced guides were paid more than any other member of the expedition, and their skills were passed carefully from one generation to the next, often within the same family.</p><p><b>D</b> The trade did more than move goods. Along with salt and gold, the caravans carried books, ideas and religious teachers. Cities such as Timbuktu grew into centres of learning, with libraries holding manuscripts on astronomy, medicine and law. Some of these manuscripts survive today, preserved by families who kept them hidden during periods of conflict. Scholars studying them have found notes in the margins written by traders, showing that commerce and scholarship were closely linked.</p><p><b>E</b> The arrival of European ships on the West African coast in the fifteenth century began a slow decline. Goods could now travel by sea more cheaply than by camel, and the old trading cities gradually lost their importance. Yet the salt caravans never disappeared completely. Until the late twentieth century, caravans of a few hundred camels still made the journey each year, and in some regions small caravans continue to operate, although trucks now carry most of the salt.</p><p><b>F</b> Today, the remaining caravans attract interest from tourists and filmmakers, and some local organisations argue that the tradition should be protected as part of the region's cultural heritage. Others point out that the work is extremely hard and poorly paid, and that young people understandably prefer other jobs. Whether the salt road survives may depend less on outside admiration than on whether the trade can still provide a decent living for those who follow it.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE or NOT GIVEN.",
+     "questions": [
+      {
+       "number": 1,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Medieval salt caravans could include thousands of camels.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "TRUE"
+       ],
+       "explanationHtml": "Paragraph A: <i>caravans of several thousand animals</i>."
+      },
+      {
+       "number": 2,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Historians accept that salt was always exchanged for an equal weight of gold.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "FALSE"
+       ],
+       "explanationHtml": "Paragraph A: historians think <i>such stories were exaggerated</i>."
+      },
+      {
+       "number": 3,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The salt deposits formed when water evaporated from lake basins.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "TRUE"
+       ],
+       "explanationHtml": "Paragraph B: water <i>had evaporated, leaving behind layers of mineral deposits</i>."
+      },
+      {
+       "number": 4,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Salt bars were weighed again each time they were sold.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NOT GIVEN"
+       ],
+       "explanationHtml": "Paragraph B mentions marks identifying the mine and owner, but nothing about re-weighing."
+      },
+      {
+       "number": 5,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Guides were usually chosen from the families of merchants.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NOT GIVEN"
+       ],
+       "explanationHtml": "Paragraph C says skills passed within the guide's own family; it says nothing about merchants' families."
+      },
+      {
+       "number": 6,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Guides earned more than other people on the expedition.",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "TRUE"
+        },
+        {
+         "key": "FALSE",
+         "text": "FALSE"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "TRUE"
+       ],
+       "explanationHtml": "Paragraph C: <i>paid more than any other member of the expedition</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 7–10. Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+     "questions": [
+      {
+       "number": 7,
+       "type": "FILL_BLANK",
+       "promptHtml": "Each salt bar had ________ showing which mine it came from.",
+       "correctAnswer": [
+        "marks"
+       ],
+       "explanationHtml": "Paragraph B: <i>carved with marks showing the mine</i>."
+      },
+      {
+       "number": 8,
+       "type": "FILL_BLANK",
+       "promptHtml": "Guides found their way using the stars and the shape of ________.",
+       "correctAnswer": [
+        "dunes"
+       ],
+       "explanationHtml": "Paragraph C: <i>by the stars and by the shape of dunes</i>."
+      },
+      {
+       "number": 9,
+       "type": "FILL_BLANK",
+       "promptHtml": "Traders' notes have been found in the ________ of old manuscripts.",
+       "correctAnswer": [
+        "margins"
+       ],
+       "explanationHtml": "Paragraph D: <i>notes in the margins written by traders</i>."
+      },
+      {
+       "number": 10,
+       "type": "FILL_BLANK",
+       "promptHtml": "Today most salt in the region is transported by ________.",
+       "correctAnswer": [
+        "trucks"
+       ],
+       "explanationHtml": "Paragraph E: <i>trucks now carry most of the salt</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 11–13. Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "number": 11,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "According to paragraph D, the caravans",
+       "options": [
+        {
+         "key": "A",
+         "text": "mainly carried religious teachers."
+        },
+        {
+         "key": "B",
+         "text": "helped cities become places of study."
+        },
+        {
+         "key": "C",
+         "text": "destroyed many old manuscripts."
+        },
+        {
+         "key": "D",
+         "text": "were organised by scholars."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph D: cities <i>grew into centres of learning</i>."
+      },
+      {
+       "number": 12,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The salt trade declined because",
+       "options": [
+        {
+         "key": "A",
+         "text": "the mines were exhausted."
+        },
+        {
+         "key": "B",
+         "text": "conflict closed the routes."
+        },
+        {
+         "key": "C",
+         "text": "sea transport became cheaper."
+        },
+        {
+         "key": "D",
+         "text": "camels became too expensive."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Paragraph E: <i>Goods could now travel by sea more cheaply</i>."
+      },
+      {
+       "number": 13,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "What does the writer suggest about the future of the caravans?",
+       "options": [
+        {
+         "key": "A",
+         "text": "Tourism will save the tradition."
+        },
+        {
+         "key": "B",
+         "text": "It depends on whether the work pays enough."
+        },
+        {
+         "key": "C",
+         "text": "Governments should ban the trade."
+        },
+        {
+         "key": "D",
+         "text": "Young people are returning to the work."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph F: survival depends on <i>whether the trade can still provide a decent living</i>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 2",
+   "instructions": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "passageHtml": "<h2>Why Do Some Cities Feel Walkable?</h2><p><b>A</b> Urban planners have long known that some neighbourhoods encourage people to walk while others, often only a few streets away, seem to push them into cars. For decades the explanation was assumed to be simple: people walk when shops and services are close by. Recent research suggests that distance is only part of the story, and that the design of the street itself plays a surprisingly large role.</p><p><b>B</b> One of the most influential studies compared two residential districts with almost identical populations, incomes and distances to the nearest shops. In the first district, residents made nearly twice as many trips on foot. The researchers found that the main difference was the pattern of the streets. The first district had a fine grid of short blocks with frequent crossings, while the second consisted of long, curving roads ending in cul-de-sacs. A shop five hundred metres away in a straight line could require a walk of more than a kilometre in the second district.</p><p><b>C</b> Street width also matters, though not always in the way people expect. Very wide streets carry fast traffic and are unpleasant to cross, but extremely narrow pavements discourage walking too. Several studies have found that the ideal balance is not a fixed measurement but a ratio between the width of the street and the height of the buildings along it. When buildings are too low for the width of the street, people report feeling exposed; when they are too tall, the street can feel dark and enclosed.</p><p><b>D</b> Then there is what designers call 'active frontage': the proportion of a street lined with doors, windows and shopfronts rather than blank walls or car parks. A pedestrian passing a busy café or a lit shop window has something to look at and a sense that others are nearby. One experiment in which volunteers walked along different streets while wearing heart-rate monitors found that blank façades were associated with faster walking and lower reported enjoyment, suggesting that people hurried past them.</p><p><b>E</b> Trees provide another benefit that is easy to underestimate. Apart from shade, which is valuable in hot climates, street trees make roads appear narrower to drivers, who tend to slow down in response. Some cities have planted trees specifically as a traffic-calming measure. However, trees require space for their roots and regular maintenance, and in older city centres with crowded underground pipes and cables, planting them can be expensive.</p><p><b>F</b> Critics of walkability research warn against treating design as the whole answer. People who already enjoy walking may choose to live in walkable neighbourhoods, which makes it difficult to separate the effect of the street from the preferences of the residents. In addition, improvements that make an area more pleasant can push up property prices and force out the very residents who depend most on walking. Researchers increasingly argue that walkable design should be combined with policies that keep housing affordable.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 14–19. Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+     "questions": [
+      {
+       "number": 14,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph A",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "i"
+       ],
+       "explanationHtml": "A says distance <i>is only part of the story</i>."
+      },
+      {
+       "number": 15,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph B",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "ii"
+       ],
+       "explanationHtml": "B: a shop 500 m away <i>could require a walk of more than a kilometre</i>."
+      },
+      {
+       "number": 16,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph C",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "iv"
+       ],
+       "explanationHtml": "C: <i>a ratio between the width of the street and the height of the buildings</i>."
+      },
+      {
+       "number": 17,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph D",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "v"
+       ],
+       "explanationHtml": "D is about active frontage. Careful: blank façades made people walk <i>faster</i>, so interesting ones keep them lingering."
+      },
+      {
+       "number": 18,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph E",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "vi"
+       ],
+       "explanationHtml": "E: trees make drivers <i>slow down</i>; used <i>as a traffic-calming measure</i>."
+      },
+      {
+       "number": 19,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Paragraph F",
+       "options": [
+        {
+         "key": "i",
+         "text": "Distance is not the only factor"
+        },
+        {
+         "key": "ii",
+         "text": "How street layout changes real walking distances"
+        },
+        {
+         "key": "iii",
+         "text": "The cost of building new pavements"
+        },
+        {
+         "key": "iv",
+         "text": "Proportions that make streets comfortable"
+        },
+        {
+         "key": "v",
+         "text": "Why interesting façades slow people down"
+        },
+        {
+         "key": "vi",
+         "text": "A natural way to reduce traffic speed"
+        },
+        {
+         "key": "vii",
+         "text": "Limits of the research and unintended effects"
+        },
+        {
+         "key": "viii",
+         "text": "The history of the cul-de-sac"
+        }
+       ],
+       "correctAnswer": [
+        "vii"
+       ],
+       "explanationHtml": "F: critics and rising property prices."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 20–23. Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "questions": [
+      {
+       "number": 20,
+       "type": "FILL_BLANK",
+       "promptHtml": "In the district where people walked less, long curving roads often ended in ________.",
+       "correctAnswer": [
+        "cul-de-sacs",
+        "cul de sacs"
+       ],
+       "explanationHtml": "Paragraph B."
+      },
+      {
+       "number": 21,
+       "type": "FILL_BLANK",
+       "promptHtml": "Streets lined with doors and windows are said to have ________.",
+       "correctAnswer": [
+        "active frontage"
+       ],
+       "explanationHtml": "Paragraph D."
+      },
+      {
+       "number": 22,
+       "type": "FILL_BLANK",
+       "promptHtml": "Volunteers in one experiment wore ________ while walking.",
+       "correctAnswer": [
+        "heart-rate monitors",
+        "heart rate monitors"
+       ],
+       "explanationHtml": "Paragraph D."
+      },
+      {
+       "number": 23,
+       "type": "FILL_BLANK",
+       "promptHtml": "Planting trees in old centres can be costly because of crowded ________ and cables below ground.",
+       "correctAnswer": [
+        "pipes"
+       ],
+       "explanationHtml": "Paragraph E: <i>crowded underground pipes and cables</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 24–26. Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "number": 24,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "In the study described in paragraph B, the two districts were similar in",
+       "options": [
+        {
+         "key": "A",
+         "text": "street pattern."
+        },
+        {
+         "key": "B",
+         "text": "the number of walking trips."
+        },
+        {
+         "key": "C",
+         "text": "population and income."
+        },
+        {
+         "key": "D",
+         "text": "the age of their buildings."
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "B: <i>almost identical populations, incomes and distances</i>."
+      },
+      {
+       "number": 25,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "What problem with walkability research is mentioned in paragraph F?",
+       "options": [
+        {
+         "key": "A",
+         "text": "Most studies use too few volunteers."
+        },
+        {
+         "key": "B",
+         "text": "Residents' own preferences may affect the results."
+        },
+        {
+         "key": "C",
+         "text": "Designers ignore the needs of drivers."
+        },
+        {
+         "key": "D",
+         "text": "The research is too expensive to repeat."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "F: people who enjoy walking <i>may choose to live</i> there."
+      },
+      {
+       "number": 26,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The writer's main purpose in the passage is to",
+       "options": [
+        {
+         "key": "A",
+         "text": "argue that cars should be banned from city centres."
+        },
+        {
+         "key": "B",
+         "text": "explain several design features that affect walking."
+        },
+        {
+         "key": "C",
+         "text": "compare walking habits in different countries."
+        },
+        {
+         "key": "D",
+         "text": "describe the work of one influential planner."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Each paragraph examines a design factor: layout, proportion, frontage, trees."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 3",
+   "instructions": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "passageHtml": "<h2>Can Machines Understand Animal Communication?</h2><p>In a laboratory in northern Europe, a computer is listening to bats. It has been fed tens of thousands of recordings of a colony of Egyptian fruit bats, each matched with video showing what the animals were doing at the time. From this data the system has learned to predict, with an accuracy well above chance, which bat is calling, what the call concerns — food, sleeping position, or unwanted attention from another bat — and sometimes which individual it is addressed to. To the researchers, the result suggests that bat calls carry far more information than the squeaks they sound like to human ears.</p><p>Projects of this kind have multiplied in recent years, driven by two developments. The first is the falling cost of recording equipment: microphones, cameras and tracking tags small enough to attach to birds or whales now collect data continuously for weeks. The second is the rise of machine-learning methods able to find patterns in enormous datasets without being told in advance what to look for. Some groups have gone as far as to suggest that the techniques used to translate between human languages might one day be applied to animal signals.</p><p>That ambition is controversial. Human-language translation systems work because they are trained on huge collections of texts in which the same meaning is expressed in two languages. No such parallel collection exists for animals. A sperm whale's sequence of clicks cannot be checked against a human version of the same message. Critics argue that, without some independent knowledge of what an animal is trying to convey, a machine can only identify regularities in sound, which is a long way from understanding meaning.</p><p>Supporters respond that regularities are a starting point, not a conclusion. Field biologists have always worked by matching signals with behaviour: the alarm calls of vervet monkeys, for instance, were decoded decades ago when researchers noticed that different calls led the monkeys to look up at the sky, down at the ground or into the trees, depending on whether the threat was an eagle, a snake or a leopard. What machines add is scale. A researcher can watch a handful of animals for a few hours; a machine can process years of recordings from an entire population.</p><p>There are also practical motives. Conservation organisations hope that automated listening could reveal when animals are stressed by shipping noise or by the presence of predators, allowing quicker responses than traditional surveys. Farmers are interested in systems that detect signs of illness in the sounds made by pigs or chickens. In these applications, it may not matter whether the machine 'understands' anything in a philosophical sense; it only needs to raise a reliable warning.</p><p>Some ethicists, however, urge caution about a different question: what should people do if they do learn to send messages that animals respond to? Playback experiments, in which recorded calls are broadcast to wild animals, have been used in research for many years, but a system that could generate convincing new calls on demand would be far more powerful. It could be used to lure animals away from danger, but also to disrupt their behaviour or to attract them for hunting. The researchers working on whale communication have already published guidelines recommending that any such experiments be limited and carefully reviewed.</p><p>For now, nobody claims to have built a dictionary for any species. The most realistic near-term outcome is probably a better map of which signals matter and in what situations — a map that biologists can then investigate with traditional methods. Whether that will ever add up to a conversation with another species remains, as one researcher put it, 'a question for our grandchildren'.</p>",
+   "groups": [
+    {
+     "instructions": "Questions 27–30. Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "number": 27,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The bat study showed that the computer system could",
+       "options": [
+        {
+         "key": "A",
+         "text": "understand every bat call."
+        },
+        {
+         "key": "B",
+         "text": "identify the purpose of many calls."
+        },
+        {
+         "key": "C",
+         "text": "teach bats new calls."
+        },
+        {
+         "key": "D",
+         "text": "record bats without video."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 1: it predicted <i>what the call concerns</i> with accuracy above chance."
+      },
+      {
+       "number": 28,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "According to the second paragraph, the growth of these projects is partly due to",
+       "options": [
+        {
+         "key": "A",
+         "text": "government funding."
+        },
+        {
+         "key": "B",
+         "text": "cheaper recording equipment."
+        },
+        {
+         "key": "C",
+         "text": "new laws protecting animals."
+        },
+        {
+         "key": "D",
+         "text": "larger animal populations."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 2: <i>the falling cost of recording equipment</i>."
+      },
+      {
+       "number": 29,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Why is translating animal signals harder than translating human languages?",
+       "options": [
+        {
+         "key": "A",
+         "text": "Animals use too many different sounds."
+        },
+        {
+         "key": "B",
+         "text": "There are no matching examples in both 'languages'."
+        },
+        {
+         "key": "C",
+         "text": "Machines cannot hear high frequencies."
+        },
+        {
+         "key": "D",
+         "text": "Animals change their calls every year."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 3: <i>No such parallel collection exists for animals</i>."
+      },
+      {
+       "number": 30,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "The example of vervet monkeys is used to show that",
+       "options": [
+        {
+         "key": "A",
+         "text": "machines are better than biologists."
+        },
+        {
+         "key": "B",
+         "text": "linking calls to behaviour is an established method."
+        },
+        {
+         "key": "C",
+         "text": "monkeys have a larger vocabulary than bats."
+        },
+        {
+         "key": "D",
+         "text": "alarm calls are the same in all species."
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 4: field biologists <i>have always worked by matching signals with behaviour</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 31–35. Do the following statements agree with the views of the writer in Reading Passage 3? Choose YES, NO or NOT GIVEN.",
+     "questions": [
+      {
+       "number": 31,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Finding patterns in animal sounds is the same as understanding their meaning.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NO"
+       ],
+       "explanationHtml": "Paragraph 3 presents this as far from meaning; paragraph 4 calls regularities <i>a starting point, not a conclusion</i>."
+      },
+      {
+       "number": 32,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Machines allow researchers to study far more data than they could alone.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "YES"
+       ],
+       "explanationHtml": "Paragraph 4: <i>What machines add is scale</i>."
+      },
+      {
+       "number": 33,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Farm systems must understand animals philosophically to be useful.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NO"
+       ],
+       "explanationHtml": "Paragraph 5: <i>it may not matter whether the machine 'understands'</i>."
+      },
+      {
+       "number": 34,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Playback experiments have caused serious harm to whale populations.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NOT GIVEN"
+       ],
+       "explanationHtml": "Paragraph 6 mentions risks of more powerful systems but no actual harm from past playback."
+      },
+      {
+       "number": 35,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "A complete dictionary of one animal species already exists.",
+       "options": [
+        {
+         "key": "YES",
+         "text": "YES"
+        },
+        {
+         "key": "NO",
+         "text": "NO"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "NOT GIVEN"
+        }
+       ],
+       "correctAnswer": [
+        "NO"
+       ],
+       "explanationHtml": "Final paragraph: <i>nobody claims to have built a dictionary for any species</i>."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 36–39. Match each statement with the correct group, A–D. You may use any letter more than once.",
+     "questions": [
+      {
+       "number": 36,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "They believe regularities in sound are a useful first step.",
+       "options": [
+        {
+         "key": "A",
+         "text": "supporters of the research"
+        },
+        {
+         "key": "B",
+         "text": "critics of the research"
+        },
+        {
+         "key": "C",
+         "text": "ethicists"
+        },
+        {
+         "key": "D",
+         "text": "conservation organisations"
+        }
+       ],
+       "correctAnswer": [
+        "A"
+       ],
+       "explanationHtml": "Paragraph 4: supporters respond that regularities are a starting point."
+      },
+      {
+       "number": 37,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "They hope to detect when animals are disturbed by noise from ships.",
+       "options": [
+        {
+         "key": "A",
+         "text": "supporters of the research"
+        },
+        {
+         "key": "B",
+         "text": "critics of the research"
+        },
+        {
+         "key": "C",
+         "text": "ethicists"
+        },
+        {
+         "key": "D",
+         "text": "conservation organisations"
+        }
+       ],
+       "correctAnswer": [
+        "D"
+       ],
+       "explanationHtml": "Paragraph 5."
+      },
+      {
+       "number": 38,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "They question what humans should do if they can send messages to animals.",
+       "options": [
+        {
+         "key": "A",
+         "text": "supporters of the research"
+        },
+        {
+         "key": "B",
+         "text": "critics of the research"
+        },
+        {
+         "key": "C",
+         "text": "ethicists"
+        },
+        {
+         "key": "D",
+         "text": "conservation organisations"
+        }
+       ],
+       "correctAnswer": [
+        "C"
+       ],
+       "explanationHtml": "Paragraph 6."
+      },
+      {
+       "number": 39,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "They say a machine may find patterns without grasping what an animal means.",
+       "options": [
+        {
+         "key": "A",
+         "text": "supporters of the research"
+        },
+        {
+         "key": "B",
+         "text": "critics of the research"
+        },
+        {
+         "key": "C",
+         "text": "ethicists"
+        },
+        {
+         "key": "D",
+         "text": "conservation organisations"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "Paragraph 3."
+      }
+     ]
+    },
+    {
+     "instructions": "Question 40. Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "number": 40,
+       "type": "SINGLE_CHOICE",
+       "promptHtml": "Which is the best title for Reading Passage 3?",
+       "options": [
+        {
+         "key": "A",
+         "text": "A new dictionary for whales"
+        },
+        {
+         "key": "B",
+         "text": "The promise and limits of decoding animal signals"
+        },
+        {
+         "key": "C",
+         "text": "Why bats are the most intelligent mammals"
+        },
+        {
+         "key": "D",
+         "text": "How farmers use artificial intelligence"
+        }
+       ],
+       "correctAnswer": [
+        "B"
+       ],
+       "explanationHtml": "The passage weighs both the potential and the limits."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

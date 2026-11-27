@@ -1,0 +1,22 @@
+{
+  "slug": "ielts-speaking-part1-weather",
+  "title": "IELTS Speaking Part 1 — Weather and seasons",
+  "skill": "SPEAKING",
+  "part": "Part 1",
+  "durationMinutes": 5,
+  "minWords": 0,
+  "description": "Part 1 interview on “weather and seasons”: 4 short questions. The examiner voice reads each question; answer in 2–4 sentences.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's talk about weather and seasons.",
+    "category": "Hobbies & Daily life",
+    "questions": [
+      "What is the weather usually like where you live?",
+      "Which season do you like best? Why?",
+      "Does the weather ever change your plans?",
+      "Would you like to live somewhere with a different climate?"
+    ],
+    "answerSeconds": 35
+  },
+  "modelAnswer": "Answer directly in the first sentence, then add a reason and a short example. Aim for 2–4 sentences (about 20–30 seconds) per question. Don't memorise answers: examiners notice. Useful starters: “To be honest…”, “I'd say…”, “It depends — on weekdays… but at weekends…”."
+}

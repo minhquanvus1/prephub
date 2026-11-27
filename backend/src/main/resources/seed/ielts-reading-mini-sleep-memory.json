@@ -1,0 +1,238 @@
+{
+  "slug": "ielts-reading-mini-sleep-memory",
+  "title": "IELTS Reading Mini Test 3 — Why We Remember What We Sleep On",
+  "examType": "IELTS",
+  "skill": "READING",
+  "durationMinutes": 20,
+  "description": "Academic Reading practice: one passage on sleep and memory, 10 questions (True/False/Not Given, multiple choice, sentence completion). Original content.",
+  "tags": [
+    "academic",
+    "mini-test",
+    "science"
+  ],
+  "sections": [
+    {
+      "title": "Passage 1",
+      "instructions": "You should spend about 20 minutes on Questions 1–10, which are based on the passage below.",
+      "passageHtml": "<h2>Why We Remember What We Sleep On</h2>\n<p><b>A</b> For centuries, sleep was regarded as a passive state in which the brain simply switched off. Research over the last fifty years has overturned that view. Recordings of brain activity show that during certain stages of sleep, the brain is highly active, and a growing body of evidence suggests that this activity plays an important role in turning the day's experiences into lasting memories.</p>\n<p><b>B</b> In a typical experiment, volunteers learn a list of word pairs in the evening and are tested the next morning. Those who sleep normally remember significantly more than those kept awake for the same number of hours. Interestingly, the benefit appears even after a short daytime nap of about an hour, provided the nap includes a period of deep, slow-wave sleep.</p>\n<p><b>C</b> Scientists believe that during slow-wave sleep the hippocampus, a region involved in forming new memories, “replays” patterns of activity from the day. This replay seems to help transfer information to the outer layer of the brain, the cortex, where it can be stored for the long term. In studies with rats, the order in which brain cells fired while an animal explored a maze was repeated, at higher speed, while the animal slept.</p>\n<p><b>D</b> Sleep does not strengthen all memories equally. When participants are told after learning that they will be tested later, their memory improves more after sleep than when they are not told. This suggests that the sleeping brain gives priority to information it expects to be useful. Emotional memories may also receive special treatment, although researchers disagree about how large this effect is.</p>\n<p><b>E</b> These findings have practical implications for students. Staying up all night before an exam may provide extra hours of study, but it removes the very process that helps new material stick. Spreading study over several days, with normal sleep in between, is likely to be far more effective than a single long session.</p>",
+      "groups": [
+        {
+          "instructions": "Questions 1–4. Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+          "questions": [
+            {
+              "number": 1,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Scientists used to believe that the brain was inactive during sleep.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "TRUE"
+              ],
+              "explanationHtml": "Paragraph A: sleep was regarded as <i>a passive state in which the brain simply switched off</i>."
+            },
+            {
+              "number": 2,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "A daytime nap can improve memory only if it lasts at least two hours.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "FALSE"
+              ],
+              "explanationHtml": "Paragraph B: the benefit appears after a nap <i>of about an hour</i>."
+            },
+            {
+              "number": 3,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Women benefit more from sleep than men when learning word pairs.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "NOT GIVEN"
+              ],
+              "explanationHtml": "The passage does not compare men and women."
+            },
+            {
+              "number": 4,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Researchers agree on how strongly sleep affects emotional memories.",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "TRUE"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "FALSE"
+                },
+                {
+                  "key": "NOT GIVEN",
+                  "text": "NOT GIVEN"
+                }
+              ],
+              "correctAnswer": [
+                "FALSE"
+              ],
+              "explanationHtml": "Paragraph D: <i>researchers disagree about how large this effect is</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 5–7. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "number": 5,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "In the rat studies described in paragraph C, brain activity during sleep",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "was slower than during the day."
+                },
+                {
+                  "key": "B",
+                  "text": "repeated the day's pattern more quickly."
+                },
+                {
+                  "key": "C",
+                  "text": "stopped completely in the hippocampus."
+                },
+                {
+                  "key": "D",
+                  "text": "was random and unrelated to the maze."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "Paragraph C: the order of firing <i>was repeated, at higher speed</i>."
+            },
+            {
+              "number": 6,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "Paragraph D suggests that the sleeping brain",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "strengthens every memory equally."
+                },
+                {
+                  "key": "B",
+                  "text": "forgets information learned in the evening."
+                },
+                {
+                  "key": "C",
+                  "text": "favours information it expects to need later."
+                },
+                {
+                  "key": "D",
+                  "text": "only stores emotional memories."
+                }
+              ],
+              "correctAnswer": [
+                "C"
+              ],
+              "explanationHtml": "Paragraph D: the brain <i>gives priority to information it expects to be useful</i>."
+            },
+            {
+              "number": 7,
+              "type": "SINGLE_CHOICE",
+              "promptHtml": "What is the writer's main advice to students in paragraph E?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Study for one long session before an exam."
+                },
+                {
+                  "key": "B",
+                  "text": "Spread study over several days with normal sleep."
+                },
+                {
+                  "key": "C",
+                  "text": "Take a nap instead of studying."
+                },
+                {
+                  "key": "D",
+                  "text": "Study only emotional material."
+                }
+              ],
+              "correctAnswer": [
+                "B"
+              ],
+              "explanationHtml": "Paragraph E: <i>Spreading study over several days, with normal sleep in between</i>."
+            }
+          ]
+        },
+        {
+          "instructions": "Questions 8–10. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+          "questions": [
+            {
+              "number": 8,
+              "type": "FILL_BLANK",
+              "promptHtml": "The benefit of a nap depends on including deep, ________ sleep.",
+              "correctAnswer": [
+                "slow-wave",
+                "slow wave"
+              ],
+              "explanationHtml": "Paragraph B: <i>deep, slow-wave sleep</i>."
+            },
+            {
+              "number": 9,
+              "type": "FILL_BLANK",
+              "promptHtml": "The hippocampus is a region involved in forming new ________.",
+              "correctAnswer": [
+                "memories"
+              ],
+              "explanationHtml": "Paragraph C."
+            },
+            {
+              "number": 10,
+              "type": "FILL_BLANK",
+              "promptHtml": "Long-term storage is thought to take place in the ________.",
+              "correctAnswer": [
+                "cortex"
+              ],
+              "explanationHtml": "Paragraph C: <i>the cortex, where it can be stored for the long term</i>."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

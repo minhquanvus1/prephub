@@ -1,0 +1,22 @@
+{
+  "slug": "ielts-speaking-part3-learning-skills",
+  "title": "IELTS Speaking Part 3 — Learning new skills",
+  "skill": "SPEAKING",
+  "part": "Part 3",
+  "durationMinutes": 8,
+  "minWords": 0,
+  "description": "Part 3 discussion on “learning new skills”: 4 deeper questions. Give opinions, reasons, examples and compare viewpoints.",
+  "prompt": {
+    "kind": "questions",
+    "text": "Let's discuss learning new skills.",
+    "category": "Study & Work",
+    "questions": [
+      "Why do some people find it hard to learn new skills as adults?",
+      "Should schools teach more practical skills, such as cooking or managing money?",
+      "Do you think technology makes learning easier or more distracting?",
+      "How might the skills people need for work change in the future?"
+    ],
+    "answerSeconds": 60
+  },
+  "modelAnswer": "Part 3 wants longer, more abstract answers (40–60 seconds): give your view, explain why, add an example, and consider another side (“On the other hand, some people argue…”). Speculate about the future with “It's likely that…”, “I'd imagine…”."
+}

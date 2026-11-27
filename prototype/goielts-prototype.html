@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoIELTS demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging study companion; the app's own brand.
+   IDEA: an exam answer booklet that coaches you: numbered boxes, a ruled passage you can mark up, a stamped score.
+   PICTURE: the working app itself: Today dashboard, exam room, result.
+   COLOUR and TYPE: ink navy, paper white, one coral accent, teal for "correct"; Fraunces titles, Inter body.
+   LAYOUT: top bar on desktop, app-style bottom tabs on phones; exam room split with a draggable divider from 768px. */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#0f1626);--card:light-dark(#fff,#18213a);--ink:light-dark(#14213d,#eef0f5);--soft:light-dark(#4a5672,#a9b1c6);--faint:light-dark(#7d879c,#7b84a0);--line:light-dark(#e4e0d6,#2a3554);--accent:#e4572e;--accentInk:light-dark(#b83f1b,#ff8a66);--ok:light-dark(#1f7f73,#4fc3b2);--okBg:light-dark(#dff3ef,#163b36);--badBg:light-dark(#fde6de,#4a2318);--warn:#e9a23b;--chip:light-dark(#f1ece0,#222c47);--mark:light-dark(#ffe58a,#6b5a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.5vw,44px)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accentInk)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;align-items:center;gap:8px 20px;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.logo{font:700 22px Fraunces,Georgia,serif;background:none;border:0;padding:0;min-height:44px}.logo b{color:var(--accent)}
+.nav{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.nav a.on{color:var(--ink);background:var(--chip)}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.tabbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.ghost{border-color:transparent;background:none}
+.btn:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.note{font-size:13px;color:var(--faint);margin:6px 0 0}
+.muted{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+input[type=search],input[type=text],input[type=email],input[type=password],select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+label.l{display:block;font-size:14px;font-weight:500;color:var(--soft);margin:12px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tag{font-size:12px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:14px;margin:10px 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:24px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.sheet span{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--faint)}
+.sheet span.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sheet span.x{box-shadow:0 0 0 2px var(--warn)}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+.banner .btn{border:0}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:20px}
+.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.goal{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px}
+.bignum{font:700 clamp(44px,7vw,64px)/1 Fraunces,Georgia,serif}
+.gauge{height:14px;border-radius:99px;background:var(--chip);position:relative;margin:18px 0 8px}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent)}
+.gauge b{position:absolute;top:-6px;width:3px;height:26px;background:var(--ink);border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi .v{font:700 28px Fraunces,Georgia,serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.list li:last-child{border:0}
+.room{--fs:16px;--split:50%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100dvh}
+.room>.bar{grid-row:1}.room>.tabs{grid-row:2}.room>.panes{grid-row:3}.room>.palette{grid-row:4}
+.bar{display:flex;align-items:center;gap:8px;padding:8px max(3vw,10px);background:var(--card);border-bottom:1px solid var(--line)}
+.title{flex:1;font:600 16px Fraunces,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved{font:500 12px Inter,sans-serif;color:var(--ok)}
+.tools{display:flex;gap:2px}.tools .btn{min-height:36px;padding:0 9px;font-size:13px}
+.clock{font:600 17px ui-monospace,monospace;padding:6px 10px;border-radius:8px;background:var(--chip);white-space:nowrap}.clock.low{background:var(--accent);color:#fff}
+.tabs{display:none;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs button{min-height:40px;border:0;border-radius:8px;background:none;color:var(--soft);font-weight:600;font-size:14px}.tabs button.on{background:var(--ink);color:var(--bg)}
+.panes{display:grid;grid-template-columns:var(--split) 10px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+.panes.one{grid-template-columns:minmax(0,1fr)}
+.divider{cursor:col-resize;background:var(--line);position:relative;touch-action:none}.divider::after{content:"";position:absolute;left:3px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--faint)}
+.pane{overflow-y:auto;padding:22px max(3vw,14px);font-size:var(--fs);position:relative}
+.passage{background:var(--card)}
+.passage p{line-height:1.8;max-width:68ch}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
+.hl{position:absolute;z-index:3;transform:translate(-50%,-110%)}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-radius:12px;background:var(--ink);color:var(--bg);padding:12px 14px;margin-bottom:16px}
+.player .btn{border:0;background:var(--accent);color:#fff}
+.ptrack{flex:1 1 120px;height:8px;border-radius:99px;background:rgb(255 255 255/.2);overflow:hidden}.ptrack i{display:block;height:100%;background:var(--accent);width:0}
+.q{padding:10px;border-radius:12px;margin-bottom:6px;scroll-margin-top:12px;border:1px solid transparent}
+.q.cur{border-color:var(--line);background:light-dark(#fffdf8,#1b2541)}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px Inter,sans-serif}
+.flag{margin-left:auto;background:none;border:0;font-size:20px;color:var(--line);min-width:44px;min-height:40px}.flag.on{color:var(--warn)}
+.opts{margin:6px 0 0 38px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt.sel{border-color:var(--ink);background:var(--chip)}.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.good{border-color:var(--ok);background:var(--okBg)}.opt.bad{border-color:var(--accent);background:var(--badBg)}
+.fillrow{display:flex;gap:8px;margin:8px 0 0 38px;max-width:360px}
+.fb{margin:8px 0 0 38px;font-size:14px;border-radius:10px;padding:8px 12px}.fb.good{background:var(--okBg);color:var(--ok)}.fb.bad{background:var(--badBg);color:var(--accentInk)}
+.palette{display:flex;align-items:center;gap:10px;padding:8px max(3vw,10px);background:var(--card);border-top:1px solid var(--line)}
+.pnums{display:flex;flex-wrap:wrap;gap:6px}
+.p{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;color:var(--soft)}
+.p.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}.p.x{box-shadow:0 0 0 2px var(--warn)}.p.c{outline:2px solid var(--accent);outline-offset:1px}
+.modal{position:fixed;inset:0;background:rgb(10 15 30/.5);display:grid;place-items:center;padding:16px;z-index:9}
+.kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--chip)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:10;box-shadow:0 6px 24px rgb(0 0 0/.2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.stat{padding:16px}.stat .v{font:700 26px Fraunces,Georgia,serif;margin-top:4px;white-space:nowrap}.stat.big{background:var(--ink);color:var(--bg)}.stat.big .v{font-size:clamp(36px,6vw,52px)}
+.k{font-size:12px;font-weight:600;color:var(--faint)}.stat.big .k{color:inherit;opacity:.75}
+.row{display:flex;align-items:center;gap:10px;font-size:14px;margin:8px 0}.row .lb{width:130px;flex:none}.row .ct{width:64px;flex:none;text-align:right;color:var(--soft)}
+.track{flex:1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}.track i{display:block;height:100%}
+.rv{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}.badge{margin-left:auto;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+.CORRECT{background:var(--okBg);color:var(--ok)}.WRONG{background:var(--badBg);color:var(--accentInk)}.SKIPPED{background:var(--chip);color:var(--soft)}
+.expl{font-size:14px;color:var(--soft);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--faint)}td.n,th.n{text-align:right;white-space:nowrap}
+.err{color:var(--accentInk);font-size:14px;margin:10px 0 0}
+.fig{position:relative;height:170px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.cards{display:none}
+.essay{width:100%;min-height:55vh;font:var(--fs)/1.75 Inter,system-ui,sans-serif;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.wcbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.wcbar .ok{color:var(--ok);font-weight:600}.wcbar .low{color:var(--accentInk);font-weight:600}
+.taskp p{white-space:pre-line;line-height:1.75;max-width:66ch}
+.chart{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+.chart .row .lb{width:72px}.bar2{flex:1;display:grid;gap:4px}.bar2 .track{height:18px}.bar2 .track i{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:11px;font-weight:600;color:var(--bg);min-width:30px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:8px}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cue{max-width:720px;margin:0 auto;padding:24px max(4vw,16px) 120px}
+.cuecard{border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--card)}
+.mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto}
+.mic.on{background:var(--ink);color:var(--bg);box-shadow:0 0 0 8px var(--badBg)}
+.mic svg{width:34px;height:34px}
+.phase{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:13px;color:var(--faint)}.phase b{color:var(--ink)}
+.partial{color:var(--faint);font-style:italic;min-height:1.5em;text-align:center}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.crit .card{padding:16px}.crit .b{font:700 28px Fraunces,serif}
+.fix{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:12px 0;font-size:15px}.fix del{color:var(--accentInk)}.fix ins{text-decoration:none;color:var(--ok);font-weight:500}
+.spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite;vertical-align:-3px}@keyframes sp{to{transform:rotate(360deg)}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:7;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 8px 24px rgb(0 0 0/.22)}
+.chat{position:fixed;right:18px;bottom:18px;z-index:8;width:min(400px,calc(100vw - 36px));height:min(600px,calc(100dvh - 100px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 48px rgb(0 0 0/.25);overflow:hidden}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chat .chips .chip{font-size:14px;min-height:36px;text-align:left}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.5;font-size:15px}
+.bub.assistant{background:var(--chip);align-self:flex-start;border-bottom-left-radius:4px}.bub.user{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.chatin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chatin textarea{min-height:44px;resize:none}
+.chat footer{padding:6px 14px 10px;text-align:center}
+.faq{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.promo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:22px 0;padding:18px 20px;border-radius:16px;background:var(--chip);border:1px dashed var(--faint)}
+.promo h3{font-size:20px;margin:4px 0}.promo p{margin:0;color:var(--soft);max-width:60ch}
+.dentry{padding:22px}.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.sense{border-top:1px solid var(--line);padding:12px 0}.pos{font-size:14px;color:var(--soft)}.cefr{display:inline-block;font:600 11px Inter,sans-serif;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--ink);font-style:normal}
+.vi{margin:2px 0;color:var(--ok);font-weight:500}.vitag{font:700 10px Inter,sans-serif;padding:1px 5px;border-radius:4px;background:var(--okBg);margin-right:4px;vertical-align:2px}
+.ex{margin:6px 0 0;padding-left:20px;color:var(--soft);font-style:italic}.tipbox{background:var(--chip);border-radius:10px;padding:10px 12px}
+.dlinks{margin-top:12px}.dlinks .chip{display:inline-flex;align-items:center;text-decoration:none}
+.linkish{background:none;border:0;padding:0;color:var(--accentInk);text-decoration:underline;font:inherit;cursor:pointer}
+.flash{min-height:110px;display:grid;place-items:center;text-align:center;cursor:pointer;font:inherit;color:inherit}.flash .fb2{display:none}.flash.on .fw{display:none}.flash.on .fb2{display:block}.flash .fw{font:700 22px Fraunces,serif}
+.plist li{margin:6px 0;line-height:1.7}.postbody p,.postbody li{font-size:17px}
+footer.site{border-top:1px solid var(--line);margin-top:24px;font-size:14px}footer.site a{color:var(--soft);text-decoration:none}footer.site a:hover{color:var(--ink)}
+.toggle{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:14px;cursor:pointer}.toggle input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+@media(max-width:1180px){.who>span{display:none}}
+@media(max-width:1023px){.nav a{padding:0 8px;font-size:14px}.two{grid-template-columns:1fr}.two>aside{order:-1}.span4,.span6,.span8{grid-column:span 12}.tools .hide-md{display:none}}
+@media(max-width:767px){
+  body{padding-bottom:70px}
+  .nav{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--faint);text-decoration:none;font-size:11px;font-weight:600;border-radius:10px}
+  .tabbar a.on{color:var(--accentInk);background:var(--chip)}
+  .room{height:100dvh}body.inroom{padding-bottom:0}body.inroom .tabbar{display:none}
+  .tabs{display:grid}.panes,.panes.one{grid-template-columns:minmax(0,1fr)}.divider{display:none}.pane.hide{display:none}
+  .pnums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.palette .cnt b{display:none}
+  .hero{grid-template-columns:1fr}.sheet{display:none}
+  .stats{grid-template-columns:1fr 1fr}.stat.big{grid-column:1/-1}
+  .opts,.fillrow,.fb{margin-left:0}.fillrow{max-width:none}
+  .tbl{display:none}.cards{display:block}.sep{display:none}.crit{grid-template-columns:1fr}
+  .fab{bottom:82px;right:14px}.chat{inset:0;width:auto;height:100dvh;border-radius:0;border:0;right:0;bottom:0}footer.site{margin-bottom:8px}
+  .saved,.tools .hide-sm,.palette .hide-sm,.room .tools [data-lang],.room .tools [data-theme-next]{display:none}.title{font-size:14px}
+  .toast{top:auto;bottom:90px}
+}
+@media(max-width:600px){.tlabel{display:none}}
+@media(max-width:420px){.room .title{display:none}.room .tools{margin-left:auto}.who span{display:none}.row .lb{width:96px;font-size:12px}.row .ct{width:52px;font-size:12px}.kpi .v{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.card.t{transition:transform .15s}.card.t:hover{transform:translateY(-2px)}.toast{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;translate:0 8px}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const BUILTIN = [{"slug": "ielts-reading-mini-night-trains", "title": "IELTS Reading Mini Test 1 — The Return of the Night Train", "examType": "IELTS", "skill": "READING", "durationMinutes": 20, "description": "A short Academic Reading practice test: one passage, 10 questions (True/False/Not Given, multiple choice, sentence completion). Original sample content.", "tags": ["academic", "mini-test", "transport"], "sections": [{"title": "Passage 1", "instructions": "You should spend about 20 minutes on Questions 1–10, which are based on the passage below.", "passageHtml": "<h2>The Return of the Night Train<\/h2><p><b>A<\/b> For much of the late twentieth century, overnight passenger trains in Europe appeared to be in terminal decline. Cheap flights and faster daytime high-speed lines drew travellers away, and many operators concluded that sleeper carriages, which carry relatively few passengers per car, could not cover their costs. By the 2010s, several long-established routes had been withdrawn altogether.<\/p><p><b>B<\/b> Since then, however, night trains have staged an unexpected comeback. Part of the explanation is environmental: a passenger travelling by rail typically produces far lower carbon emissions than one making the same journey by air, and a growing number of travellers say they take this into account when planning trips. Another factor is convenience. A train that leaves in the evening and arrives in a city centre the next morning saves both a hotel night and the time spent travelling to and from airports.<\/p><p><b>C<\/b> Operators have also changed what they offer. Older sleeper cars often had cramped six-berth compartments shared with strangers. Newer designs include small private ‘capsules’ for solo travellers, as well as compartments with their own washbasins and showers. Some services now sell breakfast boxes made with regional produce, turning the journey itself into part of the holiday.<\/p><p><b>D<\/b> Problems remain. Night trains need to cross many national networks, each with its own track-access charges, signalling systems and safety rules, which makes planning complicated and expensive. Rolling stock is another bottleneck: manufacturers build relatively few sleeper carriages, so new vehicles can take years to arrive. Critics also point out that ticket prices are frequently higher than those of budget airlines, which may limit the trains’ appeal to travellers on tight budgets.<\/p><p><b>E<\/b> Supporters argue that governments should treat night trains as public infrastructure rather than expecting each route to make a profit. Whether that view prevails may decide if the revival lasts.<\/p>", "groups": [{"instructions": "Questions 1–4. Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.", "questions": [{"number": 1, "type": "SINGLE_CHOICE", "promptHtml": "Night trains became less popular partly because air travel became cheaper.", "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}], "correctAnswer": ["TRUE"], "explanationHtml": "Paragraph A: <i>Cheap flights … drew travellers away<\/i>."}, {"number": 2, "type": "SINGLE_CHOICE", "promptHtml": "Every sleeper route in Europe had been cancelled by the 2010s.", "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}], "correctAnswer": ["FALSE"], "explanationHtml": "Paragraph A says <i>several<\/i> routes were withdrawn, not every route."}, {"number": 3, "type": "SINGLE_CHOICE", "promptHtml": "Most people who take night trains today are travelling for business.", "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}], "correctAnswer": ["NOT GIVEN"], "explanationHtml": "The passage never says why most passengers travel."}, {"number": 4, "type": "SINGLE_CHOICE", "promptHtml": "Taking a night train can remove the need to pay for a hotel.", "options": [{"key": "TRUE", "text": "TRUE"}, {"key": "FALSE", "text": "FALSE"}, {"key": "NOT GIVEN", "text": "NOT GIVEN"}], "correctAnswer": ["TRUE"], "explanationHtml": "Paragraph B: the train <i>saves both a hotel night and the time …<\/i>"}]}, {"instructions": "Questions 5–7. Choose the correct letter, A, B, C or D.", "questions": [{"number": 5, "type": "SINGLE_CHOICE", "promptHtml": "According to paragraph C, newer sleeper trains", "options": [{"key": "A", "text": "carry more passengers in each carriage."}, {"key": "B", "text": "offer more private accommodation."}, {"key": "C", "text": "are cheaper to operate."}, {"key": "D", "text": "travel faster than older trains."}], "correctAnswer": ["B"], "explanationHtml": "Paragraph C mentions private ‘capsules’ and compartments with their own washbasins and showers."}, {"number": 6, "type": "SINGLE_CHOICE", "promptHtml": "Which problem is NOT mentioned in paragraph D?", "options": [{"key": "A", "text": "different safety rules in each country"}, {"key": "B", "text": "a shortage of new carriages"}, {"key": "C", "text": "a lack of trained staff"}, {"key": "D", "text": "ticket prices higher than budget airlines"}], "correctAnswer": ["C"], "explanationHtml": "Staff are never mentioned. A, B and D all appear in paragraph D."}, {"number": 7, "type": "SINGLE_CHOICE", "promptHtml": "Supporters of night trains believe that", "options": [{"key": "A", "text": "every route should make a profit."}, {"key": "B", "text": "budget airlines should pay higher taxes."}, {"key": "C", "text": "governments should treat them as public infrastructure."}, {"key": "D", "text": "ticket prices must fall before demand can grow."}], "correctAnswer": ["C"], "explanationHtml": "Paragraph E: governments should treat night trains <i>as public infrastructure<\/i>."}]}, {"instructions": "Questions 8–10. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.", "questions": [{"number": 8, "type": "FILL_BLANK", "promptHtml": "Operators believed sleeper carriages were unprofitable because they carry relatively few ________ per car.", "correctAnswer": ["passengers"], "explanationHtml": "Paragraph A: <i>carry relatively few passengers per car<\/i>."}, {"number": 9, "type": "FILL_BLANK", "promptHtml": "Solo travellers can now book small private ________.", "correctAnswer": ["capsules", "private capsules"], "explanationHtml": "Paragraph C: <i>small private ‘capsules’ for solo travellers<\/i>."}, {"number": 10, "type": "FILL_BLANK", "promptHtml": "Some services sell breakfast boxes made with ________ produce.", "correctAnswer": ["regional"], "explanationHtml": "Paragraph C: <i>breakfast boxes made with regional produce<\/i>."}]}]}]}, {"slug": "ielts-listening-mini-study-room", "title": "IELTS Listening Mini Test 1 — Booking a Study Room", "examType": "IELTS", "skill": "LISTENING", "durationMinutes": 10, "description": "A short Listening practice in the style of IELTS Part 1: a phone call to a university library. Form completion and multiple choice. Original sample content; the demo reads the recording aloud with your device's voice.", "tags": ["part-1", "mini-test", "campus"], "sections": [{"title": "Part 1", "instructions": "You will hear a student calling a university library to book a study room. In Full test mode the recording plays once.", "transcript": "Good morning, Riverside University Library, how can I help? Hi, I'd like to book a group study room for next week. Of course. Can I take your name? It's Daniel Okafor. That's O, K, A, F, O, R. Thank you, Daniel. And which day would you like? Thursday, if possible. Let me check. Thursday morning is fully booked, but the afternoon is free from two o'clock. Two is fine. How many people will be in the group? There'll be five of us. Then I'd suggest Room 12 on the third floor. It has a large screen you can connect a laptop to. Perfect, we're preparing a presentation. How long would you like it for? Three hours, please. That's no problem. Will you need anything else? Could we borrow a whiteboard marker set? Yes, you can collect those from the help desk on the ground floor. Please bring your student card, because you'll need to scan it at the door. Great, thanks very much.", "groups": [{"instructions": "Questions 1–4. Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.", "questions": [{"number": 1, "type": "FILL_BLANK", "promptHtml": "Student's family name: ________", "correctAnswer": ["Okafor"], "explanationHtml": "He spells it: <i>O, K, A, F, O, R<\/i>."}, {"number": 2, "type": "FILL_BLANK", "promptHtml": "Day of booking: ________", "correctAnswer": ["Thursday"], "explanationHtml": "<i>Thursday, if possible.<\/i>"}, {"number": 3, "type": "FILL_BLANK", "promptHtml": "Number of people in the group: ________", "correctAnswer": ["5", "five"], "explanationHtml": "<i>There'll be five of us.<\/i>"}, {"number": 4, "type": "FILL_BLANK", "promptHtml": "Room number: ________", "correctAnswer": ["12", "twelve"], "explanationHtml": "<i>I'd suggest Room 12 on the third floor.<\/i>"}]}, {"instructions": "Questions 5–6. Choose the correct letter, A, B or C.", "questions": [{"number": 5, "type": "SINGLE_CHOICE", "promptHtml": "What time does the booking start?", "options": [{"key": "A", "text": "In the morning"}, {"key": "B", "text": "At 2 pm"}, {"key": "C", "text": "At 3 pm"}], "correctAnswer": ["B"], "explanationHtml": "The morning is full; the afternoon is free <i>from two o'clock<\/i>. Three is the number of hours, not the start time."}, {"number": 6, "type": "SINGLE_CHOICE", "promptHtml": "What must the students bring?", "options": [{"key": "A", "text": "A laptop cable"}, {"key": "B", "text": "Whiteboard markers"}, {"key": "C", "text": "Their student cards"}], "correctAnswer": ["C"], "explanationHtml": "<i>Please bring your student card<\/i> to scan at the door. Markers are collected from the help desk."}]}], "lines": [{"who": "Librarian", "text": "Good morning, Riverside University Library, how can I help?"}, {"who": "Daniel", "text": "Hi, I'd like to book a group study room for next week."}, {"who": "Librarian", "text": "Of course. Can I take your name?"}, {"who": "Daniel", "text": "It's Daniel Okafor. That's O, K, A, F, O, R."}, {"who": "Librarian", "text": "Thank you, Daniel. And which day would you like?"}, {"who": "Daniel", "text": "Thursday, if possible."}, {"who": "Librarian", "text": "Let me check. Thursday morning is fully booked, but the afternoon is free from two o'clock."}, {"who": "Daniel", "text": "Two is fine."}, {"who": "Librarian", "text": "How many people will be in the group?"}, {"who": "Daniel", "text": "There'll be five of us."}, {"who": "Librarian", "text": "Then I'd suggest Room 12 on the third floor. It has a large screen you can connect a laptop to."}, {"who": "Daniel", "text": "Perfect, we're preparing a presentation."}, {"who": "Librarian", "text": "How long would you like it for?"}, {"who": "Daniel", "text": "Three hours, please."}, {"who": "Librarian", "text": "That's no problem. Will you need anything else?"}, {"who": "Daniel", "text": "Could we borrow a whiteboard marker set?"}, {"who": "Librarian", "text": "Yes, you can collect those from the help desk on the ground floor. Please bring your student card, because you'll need to scan it at the door."}, {"who": "Daniel", "text": "Great, thanks very much."}]}]}, {"slug": "ielts-writing-task2-university-courses", "title": "IELTS Writing Task 2 — Broad or Focused University Study", "examType": "IELTS", "skill": "WRITING", "durationMinutes": 40, "description": "Task 2 discussion essay: at least 250 words in 40 minutes. AI feedback on all four criteria, sentence corrections, and a model answer. Original sample prompt.", "tags": ["task-2", "essay", "education"], "sections": [{"title": "Task 2", "groups": [], "task": {"kind": "essay", "part": "Task 2", "minWords": 250, "prompt": "Some people believe that university students should be required to take courses outside their main subject. Others think students should focus only on their chosen field.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.", "model": "Universities differ in how much freedom they give students to study beyond their degree. While some argue that every student should take courses in other disciplines, others believe that time at university is best spent mastering one field. In my view, a limited number of required outside courses offers the best balance.\n\nThose who favour specialisation point out that many degrees are already demanding. Engineering or medical students, for example, must absorb a vast amount of technical knowledge in a few years, and compulsory courses in unrelated subjects could take time away from this. They also argue that students who are paying high fees should be able to choose exactly what they study, rather than being forced into classes they find irrelevant.\n\nOn the other hand, there are strong reasons to broaden students' education. Many modern problems, such as climate change or the ethics of artificial intelligence, cannot be solved from within a single discipline. A computer science student who has studied some philosophy, or an economics student who understands basic environmental science, is likely to make better-informed decisions at work. In addition, employers increasingly value communication and critical thinking, skills that are often developed in humanities and social science courses.\n\nOverall, I believe both sides make valid points, but the benefits of breadth outweigh the costs if the requirement is kept small. Asking students to take two or three courses outside their major would widen their perspective without seriously reducing the depth of their main studies. Universities should therefore require some outside study, while still allowing students to spend most of their time on the subject they have chosen."}}]}, {"slug": "ielts-writing-task1-commuting", "title": "IELTS Writing Task 1 — How a City Commutes", "examType": "IELTS", "skill": "WRITING", "durationMinutes": 20, "description": "Academic Task 1: describe a bar chart in at least 150 words. AI feedback on all four criteria, plus a model answer. Original sample data.", "tags": ["task-1", "academic", "chart"], "sections": [{"title": "Task 1", "groups": [], "task": {"kind": "essay", "part": "Task 1", "minWords": 150, "prompt": "The chart below shows the percentage of workers in one city who used four main ways to travel to work in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.", "chart": {"title": "Main way of travelling to work (% of workers)", "unit": "%", "categories": ["Car", "Bus", "Bicycle", "Walking"], "series": [{"label": "2005", "values": [58, 22, 6, 14]}, {"label": "2025", "values": [39, 27, 19, 15]}], "note": "Sample data for practice."}, "model": "The bar chart compares how workers in one city travelled to their jobs in 2005 and 2025, across four modes of transport.\n\nOverall, the car remained the most common way to commute, but its share fell considerably, while cycling saw the most dramatic growth. Bus use also rose, and walking stayed almost unchanged.\n\nIn 2005, well over half of all workers (58%) drove to work, far more than took the bus (22%). Walking accounted for 14% of commuters, and only 6% cycled, making the bicycle the least popular option.\n\nTwenty years later, the proportion of drivers had dropped by almost a fifth of the workforce, to 39%. Over the same period, the share of cyclists more than tripled to 19%, overtaking walking, which edged up by just one percentage point to 15%. The bus also became more popular, rising from 22% to 27%.\n\nAs a result, the gap between the car and the other modes narrowed markedly by 2025, suggesting a clear shift towards public and active transport."}}]}, {"slug": "ielts-speaking-part2-skill", "title": "IELTS Speaking Part 2 — A Skill That Took Time", "examType": "IELTS", "skill": "SPEAKING", "durationMinutes": 4, "description": "Part 2 long turn: 1 minute to prepare, up to 2 minutes to speak. Speak into your microphone (or type), then get AI feedback on fluency, vocabulary and grammar. Original sample cue card.", "tags": ["part-2", "cue-card"], "sections": [{"title": "Part 2", "groups": [], "task": {"kind": "cuecard", "part": "Part 2", "prepSeconds": 60, "speakSeconds": 120, "minWords": 60, "prompt": "Describe a skill you learned that took a long time to master.", "bullets": ["what the skill is", "when and how you started learning it", "what difficulties you had"], "finale": "and explain how you feel about this skill now.", "followUps": ["Do you think young people today are less patient when learning new skills? Why?", "Should schools teach more practical skills, such as cooking or managing money?"], "model": "Talk about one real skill (for example swimming, cooking, a language, an instrument). Open with what it is and why you started. Give the story in order: first attempts, a specific difficulty (\"I kept swallowing water because I panicked\"), what changed. Use a few precise words (persevere, plateau, breakthrough, second nature). Finish with how you feel now and what it taught you. Keep talking for the full two minutes: add an example or a comparison rather than stopping early."}}]}, {"slug": "toeic-reading-part5-mini-1", "title": "TOEIC Reading Part 5 — Mini Test 1", "examType": "TOEIC", "skill": "READING", "durationMinutes": 8, "description": "10 incomplete-sentence questions in the style of TOEIC Reading Part 5: grammar and vocabulary. Original sample content.", "tags": ["part-5", "grammar", "mini-test"], "sections": [{"title": "Part 5: Incomplete Sentences", "instructions": "A word or phrase is missing in each sentence. Choose the best answer to complete the sentence.", "groups": [{"instructions": "Questions 1–10", "questions": [{"number": 1, "type": "SINGLE_CHOICE", "promptHtml": "The marketing team will ------- the results of the customer survey at Friday's meeting.", "options": [{"key": "A", "text": "present"}, {"key": "B", "text": "presenting"}, {"key": "C", "text": "presentation"}, {"key": "D", "text": "presented"}], "correctAnswer": ["A"], "explanationHtml": "After the modal <i>will<\/i> we need the base form of the verb: <b>present<\/b>."}, {"number": 2, "type": "SINGLE_CHOICE", "promptHtml": "All employees must submit their travel expense reports ------- the end of the month.", "options": [{"key": "A", "text": "by"}, {"key": "B", "text": "until"}, {"key": "C", "text": "since"}, {"key": "D", "text": "during"}], "correctAnswer": ["A"], "explanationHtml": "<b>By<\/b> marks a deadline. <i>Until<\/i> describes an action continuing up to a time."}, {"number": 3, "type": "SINGLE_CHOICE", "promptHtml": "Ms. Tanaka was ------- promoted after only two years with the company.", "options": [{"key": "A", "text": "quick"}, {"key": "B", "text": "quickly"}, {"key": "C", "text": "quicker"}, {"key": "D", "text": "quickness"}], "correctAnswer": ["B"], "explanationHtml": "An adverb modifies the verb <i>promoted<\/i>: <b>quickly<\/b>."}, {"number": 4, "type": "SINGLE_CHOICE", "promptHtml": "The new software is designed to make scheduling meetings ------- for managers.", "options": [{"key": "A", "text": "ease"}, {"key": "B", "text": "easily"}, {"key": "C", "text": "easier"}, {"key": "D", "text": "easiest"}], "correctAnswer": ["C"], "explanationHtml": "<i>make + object + adjective<\/i>; the comparison with the old way calls for <b>easier<\/b>."}, {"number": 5, "type": "SINGLE_CHOICE", "promptHtml": "------- the heavy rain, the outdoor concert started on time.", "options": [{"key": "A", "text": "Although"}, {"key": "B", "text": "Despite"}, {"key": "C", "text": "Because"}, {"key": "D", "text": "Unless"}], "correctAnswer": ["B"], "explanationHtml": "A noun phrase follows, so we need a preposition of contrast: <b>Despite<\/b>. <i>Although<\/i> needs a clause."}, {"number": 6, "type": "SINGLE_CHOICE", "promptHtml": "Customers who wish to return an item ------- present the original receipt.", "options": [{"key": "A", "text": "must"}, {"key": "B", "text": "has"}, {"key": "C", "text": "having"}, {"key": "D", "text": "to"}], "correctAnswer": ["A"], "explanationHtml": "The sentence needs a main verb before <i>present<\/i>; the modal <b>must<\/b> fits."}, {"number": 7, "type": "SINGLE_CHOICE", "promptHtml": "The hotel's conference rooms can accommodate ------- 200 guests.", "options": [{"key": "A", "text": "up to"}, {"key": "B", "text": "over than"}, {"key": "C", "text": "as much"}, {"key": "D", "text": "along"}], "correctAnswer": ["A"], "explanationHtml": "<b>Up to<\/b> + number gives a maximum. <i>Over than<\/i> is not correct English."}, {"number": 8, "type": "SINGLE_CHOICE", "promptHtml": "Please read the safety instructions ------- before operating the machine.", "options": [{"key": "A", "text": "careful"}, {"key": "B", "text": "carefully"}, {"key": "C", "text": "care"}, {"key": "D", "text": "caring"}], "correctAnswer": ["B"], "explanationHtml": "An adverb describes how to read: <b>carefully<\/b>."}, {"number": 9, "type": "SINGLE_CHOICE", "promptHtml": "The company's profits rose sharply last quarter, ------- analysts had predicted.", "options": [{"key": "A", "text": "as"}, {"key": "B", "text": "so"}, {"key": "C", "text": "what"}, {"key": "D", "text": "while"}], "correctAnswer": ["A"], "explanationHtml": "<b>As<\/b> means <i>in the way that<\/i>: profits rose, as predicted."}, {"number": 10, "type": "SINGLE_CHOICE", "promptHtml": "Applicants ------- résumés arrive after the deadline will not be considered.", "options": [{"key": "A", "text": "who"}, {"key": "B", "text": "whom"}, {"key": "C", "text": "whose"}, {"key": "D", "text": "which"}], "correctAnswer": ["C"], "explanationHtml": "Possession (the applicants' résumés) needs <b>whose<\/b>."}]}]}]}, {"slug": "toeic-reading-part5-mini-2", "title": "TOEIC Reading Part 5 — Mini Test 2", "examType": "TOEIC", "skill": "READING", "durationMinutes": 6, "description": "Eight more incomplete-sentence questions: word forms, prepositions and connectors. Original sample content.", "tags": ["part-5", "vocabulary", "mini-test"], "sections": [{"title": "Part 5: Incomplete Sentences", "instructions": "A word or phrase is missing in each sentence. Choose the best answer to complete the sentence.", "groups": [{"instructions": "Questions 1–8", "questions": [{"number": 1, "type": "SINGLE_CHOICE", "promptHtml": "The new branch office is ------- located near the central train station.", "options": [{"key": "A", "text": "convenience"}, {"key": "B", "text": "convenient"}, {"key": "C", "text": "conveniently"}, {"key": "D", "text": "conveniences"}], "correctAnswer": ["C"], "explanationHtml": "An adverb describes the participle <i>located<\/i>: <b>conveniently<\/b>."}, {"number": 2, "type": "SINGLE_CHOICE", "promptHtml": "Mr. Park will be out of the office ------- Monday to Wednesday.", "options": [{"key": "A", "text": "from"}, {"key": "B", "text": "at"}, {"key": "C", "text": "on"}, {"key": "D", "text": "by"}], "correctAnswer": ["A"], "explanationHtml": "<b>From<\/b> … to … gives a range of days."}, {"number": 3, "type": "SINGLE_CHOICE", "promptHtml": "Please contact the help desk ------- you have trouble logging in.", "options": [{"key": "A", "text": "if"}, {"key": "B", "text": "unless"}, {"key": "C", "text": "although"}, {"key": "D", "text": "whereas"}], "correctAnswer": ["A"], "explanationHtml": "A condition: contact the desk <b>if<\/b> you have trouble."}, {"number": 4, "type": "SINGLE_CHOICE", "promptHtml": "The survey results were more ------- than the team expected.", "options": [{"key": "A", "text": "encourage"}, {"key": "B", "text": "encouraging"}, {"key": "C", "text": "encouraged"}, {"key": "D", "text": "encouragement"}], "correctAnswer": ["B"], "explanationHtml": "Results cause the feeling, so the <i>-ing<\/i> adjective: <b>encouraging<\/b>."}, {"number": 5, "type": "SINGLE_CHOICE", "promptHtml": "Neither the manager ------- her assistant was available for comment.", "options": [{"key": "A", "text": "or"}, {"key": "B", "text": "and"}, {"key": "C", "text": "nor"}, {"key": "D", "text": "but"}], "correctAnswer": ["C"], "explanationHtml": "<i>Neither<\/i> pairs with <b>nor<\/b>."}, {"number": 6, "type": "SINGLE_CHOICE", "promptHtml": "The contract must be signed ------- two copies.", "options": [{"key": "A", "text": "on"}, {"key": "B", "text": "in"}, {"key": "C", "text": "at"}, {"key": "D", "text": "to"}], "correctAnswer": ["B"], "explanationHtml": "We sign a document <b>in<\/b> duplicate / in two copies."}, {"number": 7, "type": "SINGLE_CHOICE", "promptHtml": "Ms. Alvarez has worked at the firm ------- 2019.", "options": [{"key": "A", "text": "for"}, {"key": "B", "text": "since"}, {"key": "C", "text": "during"}, {"key": "D", "text": "ago"}], "correctAnswer": ["B"], "explanationHtml": "A starting point in time with the present perfect: <b>since<\/b>."}, {"number": 8, "type": "SINGLE_CHOICE", "promptHtml": "All visitors are required to ------- at the front desk.", "options": [{"key": "A", "text": "register"}, {"key": "B", "text": "registration"}, {"key": "C", "text": "registering"}, {"key": "D", "text": "registered"}], "correctAnswer": ["A"], "explanationHtml": "<i>required to<\/i> + base verb: <b>register<\/b>."}]}]}]}];
+const SCALES = {
+  'IELTS:READING':[[39,40,9],[37,38,8.5],[35,36,8],[33,34,7.5],[30,32,7],[27,29,6.5],[23,26,6],[19,22,5.5],[15,18,5],[13,14,4.5],[10,12,4],[8,9,3.5],[6,7,3],[4,5,2.5],[2,3,2],[1,1,1],[0,0,0]],
+  'IELTS:LISTENING':[[39,40,9],[37,38,8.5],[35,36,8],[32,34,7.5],[30,31,7],[26,29,6.5],[23,25,6],[18,22,5.5],[16,17,5],[13,15,4.5],[10,12,4],[8,9,3.5],[6,7,3],[4,5,2.5],[2,3,2],[1,1,1],[0,0,0]]};
+const PAGE = 6;
+const ICON = {
+  today:'<svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  tests:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  notebook:'<svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>',
+  results:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  dictionary:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg>',
+  more:'<svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};
+const THEMES = ['system','light','dark'];
+const THEME_ICON = {
+  system:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  light:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>'};
+/* Platform capabilities (only on claude.ai): ask Claude, dictation, Claude voices. Everything still works without them. */
+const CAP = { sample:null, dictation:null, tts:null };
+const capUse = n => (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use(n)).catch(()=>null) : Promise.resolve(null);
+['sample','dictation','tts'].forEach(n => capUse(n).then(v => { CAP[n] = v; if (v) render(); }));
+function applyTheme(t){ const r=document.documentElement; if(t==='system') delete r.dataset.theme; else r.dataset.theme=t; }
+const themeBtn = () => { const t = ls.get('theme','system'); return `<button class="btn sm ghost" data-theme-next aria-label="Theme: ${t}. Switch theme" title="Theme: ${t}">${THEME_ICON[t]}<span class="tlabel">${t[0].toUpperCase()+t.slice(1)}</span></button>`; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k, d){ try { const v = localStorage.getItem('goielts:'+k); return v ? JSON.parse(v) : d; } catch { return d; } },
+             set(k, v){ try { localStorage.setItem('goielts:'+k, JSON.stringify(v)); } catch {} } };
+const app = document.getElementById('app');
+const S = { type:'', skill:'', tag:'', q:'', page:0, exam:null, attempt:null, result:null, filter:'ALL', confirm:false, help:false, pane:'passage', err:'', authMode:'login', timer:null, speech:{started:false, ended:false}, cur:null, warned:{} };
+
+const exams = () => BUILTIN.concat(ls.get('imported', []));
+const findExam = slug => exams().find(e => e.slug === slug);
+const isTask = e => e.skill==='WRITING' || e.skill==='SPEAKING';
+const taskOf = e => e.sections[0].task;
+const sizeLabel = e => isTask(e) ? `${taskOf(e).part} · ${e.skill==='WRITING' ? taskOf(e).minWords+'+ words' : '2-minute talk'}` : `${allQ(e).length} questions`;
+const wc = t => (String(t||'').trim().match(/\S+/g) || []).length;
+const allQ = e => e.sections.flatMap(s => s.groups.flatMap(g => g.questions));
+const user = () => ls.get('session', null);
+const users = () => { const u = ls.get('users', []); return u.some(x => x.email==='admin@goielts.demo') ? u : [{email:'admin@goielts.demo', name:'Admin', pass:'admin12345', admin:true}, ...u]; };
+const ukey = k => k + ':' + (user()?.email || '');
+const history = () => ls.get(ukey('history'), []);
+const notebook = () => ls.get(ukey('notebook'), []);
+const profile = () => ls.get(ukey('profile'), { goal: 6.5 });
+const norm = s => String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+function isCorrect(q, given){
+  if(!given || !given.length) return false;
+  if(q.type==='FILL_BLANK') return given.length===1 && norm(given[0])!=='' && q.correctAnswer.some(a => norm(a)===norm(given[0]));
+  if(q.type==='MULTI_CHOICE'){ const a=new Set(given.map(norm)), b=new Set(q.correctAnswer.map(norm)); return a.size===b.size && [...a].every(x=>b.has(x)); }
+  return given.length===1 && norm(given[0])===norm(q.correctAnswer[0]);
+}
+function scale(exam, correct, total){
+  if(!total) return '—';
+  if(exam.examType==='IELTS'){ const r=Math.round(correct*40/total); return (SCALES['IELTS:'+exam.skill]||SCALES['IELTS:READING']).find(([a,b])=>r>=a&&r<=b)[2].toFixed(1); }
+  const r=Math.round(correct*100/total), base = exam.skill==='LISTENING' ? 5 + r*5 : r*5 - 10;
+  return String(Math.min(495, Math.max(5, Math.round(base/5)*5)));
+}
+const clock = s => { s=Math.max(0,Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+const label = {SINGLE_CHOICE:'Single choice',MULTI_CHOICE:'Multiple choice',FILL_BLANK:'Fill in the blank'};
+const when = iso => new Date(iso).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+let toastTimer;
+function toast(msg){ msg = tr(msg); document.querySelector('.toast')?.remove(); const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=msg; document.body.appendChild(t); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.remove(), 3200); }
+
+
+/* ================= Interface language: English / Tiếng Việt ================= */
+// The interface is translated after each render; test content (passages, questions, cue cards) stays in English.
+const VI = {
+  'Today':'Hôm nay','Tests':'Đề thi','Dictionary':'Từ điển','Blog':'Blog','Notebook':'Sổ lỗi sai','Results':'Kết quả','Contact':'Liên hệ','Admin':'Quản trị','More':'Thêm',
+  'Log in':'Đăng nhập','Sign up':'Đăng ký','Log out':'Đăng xuất','System':'Hệ thống','Light':'Sáng','Dark':'Tối','Language':'Ngôn ngữ','Theme':'Giao diện',
+  'Practice tests':'Đề luyện thi','Practise IELTS and TOEIC. Know your band in seconds.':'Luyện IELTS và TOEIC. Biết band điểm chỉ trong vài giây.',
+  'Timed tests, instant scoring, a reason for every answer, and a study plan that targets your weak spots.':'Đề thi tính giờ, chấm điểm tức thì, giải thích từng đáp án và lộ trình học nhắm vào điểm yếu của bạn.',
+  'Start free':'Bắt đầu miễn phí','Try a test':'Làm thử một đề',
+  'Demo: runs in your browser. Accounts and results stay on this device. All tests are original sample content.':'Bản demo: chạy trong trình duyệt. Tài khoản và kết quả được lưu trên thiết bị này. Tất cả đề là nội dung mẫu tự biên soạn.',
+  'All exams':'Tất cả kỳ thi','All skills':'Tất cả kỹ năng','Listening':'Nghe','Reading':'Đọc','Writing':'Viết','Speaking':'Nói','Search tests':'Tìm đề thi',
+  'View test':'Xem đề','View task':'Xem đề bài','AI feedback':'Chấm bằng AI','No tests match these filters.':'Không có đề nào phù hợp bộ lọc.','Previous':'Trước','Next':'Sau','done':'đã làm',
+  'One focused test a day adds up fast.':'Mỗi ngày một đề, tiến bộ rất nhanh.','Take your first test to get a band estimate and a study plan.':'Làm đề đầu tiên để biết band ước tính và nhận lộ trình học.',
+  'Latest IELTS band':'Band IELTS gần nhất','Your goal':'Mục tiêu','Your band appears after an IELTS test.':'Band của bạn sẽ hiện sau một đề IELTS.',
+  'At or above your goal.':'Đã đạt hoặc vượt mục tiêu.','Try a harder test or a full timed run.':'Hãy thử đề khó hơn hoặc làm cả đề tính giờ.','Keep practising full tests.':'Tiếp tục luyện các đề đầy đủ.',
+  'Band 9':'Band 9','Accuracy':'Độ chính xác','Streak':'Chuỗi ngày','See progress':'Xem tiến độ','Next up':'Tiếp theo','Start':'Bắt đầu','Weak spot drill':'Luyện điểm yếu',
+  'A short untimed set of just this question type, with answers shown as you go.':'Một bộ câu ngắn chỉ gồm dạng câu này, không tính giờ, hiện đáp án sau mỗi câu.',
+  'After a few tests, this finds the question type you miss most and builds a short drill for it.':'Sau vài đề, phần này tìm dạng câu bạn sai nhiều nhất và tạo bài luyện ngắn cho nó.',
+  'Questions you get wrong are saved to your notebook automatically.':'Câu bạn làm sai được tự động lưu vào sổ lỗi sai.',
+  'Unfinished:':'Chưa làm xong:','Continue':'Tiếp tục','See result':'Xem kết quả',
+  '← All tests':'← Tất cả đề','Sections':'Các phần','The task':'Đề bài','Your attempts':'Các lần làm','Full test':'Thi thật','Practice':'Luyện tập',
+  'Sections (none ticked = all)':'Các phần (không chọn = tất cả)','Time limit':'Giới hạn thời gian','No limit':'Không giới hạn',
+  'Show the answer after each question':'Hiện đáp án sau mỗi câu','Learn as you go instead of waiting for the end.':'Học ngay trong lúc làm thay vì chờ đến cuối.',
+  'Start test':'Bắt đầu làm bài','Log in to start':'Đăng nhập để bắt đầu','Start task':'Bắt đầu','Shortcuts in the test:':'Phím tắt khi làm bài:','answer,':'trả lời,','move,':'di chuyển,','flag':'đánh dấu',
+  'AI scores are estimates for practice, not official IELTS results.':'Điểm do AI chấm chỉ để luyện tập, không phải kết quả IELTS chính thức.',
+  'Submit':'Nộp bài','Untimed':'Không tính giờ','Passage':'Bài đọc','Recording':'Bản ghi','answered':'đã làm','Saved on this device':'Đã lưu trên thiết bị',
+  'Submit your test?':'Nộp bài?','Unanswered:':'Chưa trả lời:','Flagged for review:':'Đã đánh dấu để xem lại:','All questions are answered.':'Bạn đã trả lời tất cả câu hỏi.',
+  "You can't change answers after submitting.":'Bạn không thể sửa đáp án sau khi nộp.','Keep working':'Làm tiếp','Submit now':'Nộp ngay','Keyboard shortcuts':'Phím tắt','Close':'Đóng',
+  'Tip: select words to highlight them. Click a highlight to remove it.':'Mẹo: bôi đen chữ để tô sáng. Nhấp vào chỗ tô sáng để bỏ.',
+  '▶ Play recording':'▶ Phát bản ghi','Playing…':'Đang phát…','Finished':'Đã phát xong','Plays once':'Chỉ phát một lần','Replay any time':'Nghe lại bất cứ lúc nào','Check':'Kiểm tra','Highlight':'Tô sáng',
+  'Choose an option':'Chọn đáp án','Next question':'Câu tiếp theo','Previous question':'Câu trước','Flag / unflag':'Đánh dấu / bỏ đánh dấu','Next (in a text answer)':'Câu tiếp (khi đang gõ)','Show this help':'Hiện trợ giúp này',
+  'Perfect score':'Điểm tuyệt đối','Strong work':'Làm tốt lắm','Good effort':'Cố gắng tốt','Estimated band':'Band ước tính','Estimated score':'Điểm ước tính','Correct':'Đúng',
+  'Wrong · skipped':'Sai · bỏ qua','Time spent':'Thời gian làm','Mistakes retry':'Làm lại câu sai','Fix them while they\'re fresh.':'Hãy sửa ngay khi còn nhớ.',
+  'Retry my mistakes':'Làm lại câu sai','Open notebook':'Mở sổ lỗi sai','Your misses are in your notebook.':'Các câu sai đã có trong sổ lỗi sai.',
+  'Accuracy by question type':'Độ chính xác theo dạng câu','Single choice':'Một đáp án','Multiple choice':'Nhiều đáp án','Fill in the blank':'Điền từ',
+  'Answer review':'Xem lại đáp án','All':'Tất cả','Yours:':'Bạn chọn:','Correct:':'Đáp án:','correct':'đúng','wrong':'sai','skipped':'bỏ qua','Show transcript':'Xem lời thoại',
+  'Try the full test again':'Làm lại cả đề','Back to Today':'Về trang Hôm nay','Nothing here. Nice work!':'Không có câu nào. Làm tốt lắm!',
+  'Mistakes notebook':'Sổ lỗi sai','Every question you miss lands here with its explanation. Retry them until they stick, then tick them off.':'Mọi câu bạn làm sai đều được lưu ở đây kèm giải thích. Làm lại đến khi nhớ, rồi đánh dấu đã hiểu.',
+  'Got it':'Đã hiểu','Your notebook is empty. Mistakes from your tests will appear here.':'Sổ lỗi sai đang trống. Các câu sai trong bài làm sẽ hiện ở đây.','Take a test':'Làm một đề',
+  'Accuracy trend':'Xu hướng độ chính xác','Reading and Listening tests, oldest to newest':'Các đề Đọc và Nghe, từ cũ đến mới','Test':'Đề','Date':'Ngày','Score':'Điểm','Time':'Thời gian',
+  'practice':'luyện tập','mistakes retry':'làm lại câu sai','writing':'viết','speaking':'nói',"You haven't taken a test yet.":'Bạn chưa làm đề nào.','Find a test':'Tìm đề',
+  'Welcome back':'Chào mừng trở lại','Create your account':'Tạo tài khoản','Name':'Họ tên','Email':'Email','Password':'Mật khẩu','Password (8+ characters)':'Mật khẩu (từ 8 ký tự)',
+  'Already have an account?':'Đã có tài khoản?','New here?':'Lần đầu đến đây?','Create an account':'Tạo tài khoản',
+  'Demo admin: admin@goielts.demo / admin12345. Demo accounts live in this browser only and are not secure.':'Quản trị demo: admin@goielts.demo / admin12345. Tài khoản demo chỉ lưu trong trình duyệt này và không bảo mật.',
+  'Essay submitted':'Đã nộp bài viết','Answer submitted':'Đã nộp bài nói','AI estimated band':'Band ước tính bởi AI','Words':'Số từ','Minimum':'Tối thiểu','Aim for':'Nên đạt',
+  'Get your band estimate':'Xem band ước tính','Get AI feedback':'Chấm bằng AI','Scoring…':'Đang chấm…','Check it yourself':'Tự kiểm tra',
+  'What worked':'Điểm tốt','Do this next time':'Lần sau hãy','Fix these sentences':'Sửa các câu này','Your weakest paragraph, rewritten':'Đoạn yếu nhất, được viết lại','Your opening, at band 7.5':'Phần mở đầu ở mức band 7.5',
+  'Model answer':'Bài mẫu','How a band 7+ answer is built':'Cách xây dựng câu trả lời band 7+','Try again':'Làm lại','Part 3: questions the examiner may ask next':'Part 3: câu hỏi giám khảo có thể hỏi tiếp',
+  'Strong answer':'Bài làm tốt','Solid work, with clear next steps':'Khá tốt, và đây là bước tiếp theo','Good start, here is how to improve':'Khởi đầu tốt, đây là cách cải thiện',
+  'Task':'Đề bài','Your answer':'Bài làm','Draft saved on this device':'Bản nháp đã lưu trên thiết bị','Spell-check is off, as in the real test.':'Kiểm tra chính tả đã tắt, giống bài thi thật.',
+  'Read':'Đọc','Prepare 1 min':'Chuẩn bị 1 phút','Speak 2 min':'Nói 2 phút','Ready':'Sẵn sàng','Hear the examiner read it':'Nghe giám khảo đọc đề','Start 1-minute preparation':'Bắt đầu 1 phút chuẩn bị',
+  'Or':'Hoặc','skip and speak now':'bỏ qua và nói ngay','Your notes (only you see these)':'Ghi chú (chỉ bạn thấy)',"I'm ready, start speaking":'Tôi sẵn sàng, bắt đầu nói','My notes':'Ghi chú của tôi',
+  'Listening… tap to pause':'Đang nghe… chạm để tạm dừng','Tap to continue speaking':'Chạm để nói tiếp','Tap the microphone and start speaking':'Chạm vào micro và bắt đầu nói',
+  'Your answer (you can also edit or type)':'Câu trả lời (bạn có thể sửa hoặc gõ thêm)',"I've finished, get feedback":'Xong rồi, xem nhận xét','words':'từ','· minimum reached':'· đã đủ số từ tối thiểu',
+  'Ask AI':'Hỏi AI','GoIELTS assistant':'Trợ lý GoIELTS','AI · can look up tests and your progress':'AI · tra cứu đề và tiến độ của bạn','Quick answers':'Trả lời nhanh','Send':'Gửi',
+  'Ask a question…':'Đặt câu hỏi…','AI can make mistakes. Need a person?':'AI có thể nhầm. Cần người hỗ trợ?','Contact us':'Liên hệ với chúng tôi',
+  'The AI assistant works when this page is opened on claude.ai.':'Trợ lý AI hoạt động khi mở trang này trên claude.ai.',
+  'Questions about a test, your account or GoIELTS Pro? Send a message and the team replies by email. For quick answers, try':'Có câu hỏi về đề thi, tài khoản hoặc gói GoIELTS Pro? Gửi lời nhắn, đội ngũ sẽ trả lời qua email. Muốn trả lời nhanh, hãy thử',
+  'the AI assistant':'trợ lý AI','Topic':'Chủ đề','Message':'Lời nhắn','How can we help?':'Chúng tôi có thể giúp gì?','Send message':'Gửi lời nhắn','Or email':'Hoặc email','Your messages':'Lời nhắn của bạn',
+  'A question about a test':'Câu hỏi về đề thi','My account':'Tài khoản','GoIELTS Pro':'Gói GoIELTS Pro','30-day Band 7 plan':'Lộ trình Band 7 trong 30 ngày','Report a problem':'Báo lỗi','Something else':'Khác',
+  'Promotion':'Ưu đãi','GoIELTS Pro: unlimited AI Writing and Speaking feedback':'GoIELTS Pro: chấm Viết và Nói bằng AI không giới hạn',
+  'Every essay and answer scored on all four criteria, a weekly study plan, and full mock tests.':'Chấm mọi bài viết và bài nói theo đủ bốn tiêu chí, lộ trình học hằng tuần và đề thi thử đầy đủ.',
+  'Ask about Pro':'Tìm hiểu gói Pro','A guided month of short daily tests, drills on your weak spots and writing feedback.':'Một tháng có hướng dẫn: đề ngắn mỗi ngày, luyện điểm yếu và chấm bài viết.',
+  'Get the plan':'Nhận lộ trình','Hide':'Ẩn','Hide this promotion':'Ẩn ưu đãi này',
+  'Demo · Scores are practice estimates · IELTS is a trademark of its owners; GoIELTS is not affiliated.':'Demo · Điểm chỉ mang tính ước tính · IELTS là nhãn hiệu của chủ sở hữu; GoIELTS không liên kết với họ.',
+  'English meanings, Vietnamese translations, pronunciation and IELTS tips. Tip: in Practice mode and on result pages, double-click any word to look it up.':'Nghĩa tiếng Anh, nghĩa tiếng Việt, phát âm và mẹo IELTS. Mẹo: ở chế độ Luyện tập và trang kết quả, nhấp đúp vào một từ để tra.',
+  'Type a word, e.g. infrastructure':'Nhập một từ, ví dụ infrastructure','Look up':'Tra từ','Recent:':'Gần đây:','Try one of these IELTS words:':'Thử một trong các từ IELTS sau:',
+  'Tap a card to flip it.':'Chạm vào thẻ để lật.','Clear my words':'Xoá danh sách từ','Words you save appear here as flashcards.':'Từ bạn lưu sẽ hiện ở đây dưới dạng thẻ ghi nhớ.',
+  'Log in to save words as flashcards.':'Đăng nhập để lưu từ thành thẻ ghi nhớ.','Open in Dictionary':'Mở trong Từ điển','Word to look up':'Từ cần tra',
+  'Study roadmaps, book picks and free materials from the GoIELTS team.':'Lộ trình học, sách nên đọc và tài liệu miễn phí từ đội ngũ GoIELTS.','Put it into practice':'Áp dụng ngay',
+  'Take a free test and get your band in minutes.':'Làm một đề miễn phí và biết band chỉ sau vài phút.','← Blog':'← Blog',
+  'Import a test':'Nhập đề thi','Validate and publish':'Kiểm tra và đăng','Load an example':'Tải ví dụ','Imported tests':'Đề đã nhập','Remove':'Xoá',
+  'Leave test (progress is saved)':'Rời bài (đã lưu tiến độ)','Leave (progress is saved)':'Rời bài (đã lưu tiến độ)','Leave (your draft is saved)':'Rời bài (bản nháp đã lưu)',
+  'Smaller text':'Chữ nhỏ hơn','Larger text':'Chữ lớn hơn','Main':'Chính','Close assistant':'Đóng trợ lý','Ask the GoIELTS assistant':'Hỏi trợ lý GoIELTS','Your question':'Câu hỏi của bạn',
+  '5 minutes left':'Còn 5 phút','1 minute left':'Còn 1 phút','Preparation time is up. Start speaking.':'Hết thời gian chuẩn bị. Bắt đầu nói.','Dark mode':'Chế độ tối','Light mode':'Chế độ sáng','Theme follows your device':'Giao diện theo thiết bị',
+  'Tiếng Việt':'Tiếng Việt','English':'English','Saved to My words':'Đã lưu vào Từ của tôi','Untimed':'Tự do',
+};
+const RULES = [
+  [/^Good (morning|afternoon|evening), (.+)$/, (_,p,n) => `${{morning:'Chào buổi sáng',afternoon:'Chào buổi chiều',evening:'Chào buổi tối'}[p]}, ${n}`],
+  [/^Hi, (.+)$/, (_,n) => `Chào, ${n}`],
+  [/^(\d+)-day streak\. Keep it going with one test today\.$/, (_,n) => `Chuỗi ${n} ngày. Hãy giữ chuỗi bằng một đề hôm nay.`],
+  [/^([\d.]+) below your goal\.$/, (_,n) => `Còn thiếu ${n} so với mục tiêu.`],
+  [/Your weakest area is (.+?); start there\./, (_,t) => `Phần yếu nhất của bạn là ${VI[t[0].toUpperCase()+t.slice(1)]?.toLowerCase() || t}; hãy bắt đầu từ đó.`],
+  [/^Practise (.+)$/, (_,t) => `Luyện ${VI[t[0].toUpperCase()+t.slice(1)]?.toLowerCase() || t}`],
+  [/^(.+): (\d+)%$/, (_,t,p) => `${VI[t] || t}: ${p}%`],
+  [/^(\d+) min$/, (_,n) => `${n} phút`], [/^(\d+) minutes$/, (_,n) => `${n} phút`], [/^(\d+) questions$/, (_,n) => `${n} câu hỏi`], [/^(\d+) min read$/, (_,n) => `${n} phút đọc`],
+  [/^Task (\d) · (\d+)\+ words$/, (_,t,n) => `Task ${t} · từ ${n} từ`], [/^Part 2 · 2-minute talk$/, () => 'Part 2 · nói 2 phút'],
+  [/^Questions \((\d+)\/(\d+)\)$/, (_,a,b) => `Câu hỏi (${a}/${b})`], [/^Page (\d+) of (\d+)$/, (_,a,b) => `Trang ${a}/${b}`],
+  [/^Wrong \((\d+)\)$/, (_,n) => `Sai (${n})`], [/^Skipped \((\d+)\)$/, (_,n) => `Bỏ qua (${n})`], [/^Retry these (\d+)$/, (_,n) => `Làm lại ${n} câu này`],
+  [/(\d+) questions? added to your notebook\./, (_,n) => `Đã thêm ${n} câu vào sổ lỗi sai.`], [/Fix them while they're fresh\./, () => 'Hãy sửa ngay khi còn nhớ.'], [/Your misses are in your notebook\./, () => 'Các câu sai đã có trong sổ lỗi sai.'], [/· Correct:/, () => '· Đáp án:'],
+  [/^My words \((\d+)\)$/, (_,n) => `Từ của tôi (${n})`], [/^My words$/, () => 'Từ của tôi'],
+  [/^Your (essay|answer) \((\d+) words\)$/, (_,k,n) => `${k==='essay'?'Bài viết':'Câu trả lời'} của bạn (${n} từ)`],
+  [/^· (\d+) more to reach (\d+)$/, (_,a,b) => `· còn ${a} từ nữa để đạt ${b}`],
+  [/^Real exam conditions: all sections, (\d+)-minute timer(.*)\.$/, (_,n,l) => `Điều kiện thi thật: tất cả các phần, đồng hồ ${n} phút${l ? ', bản ghi chỉ phát một lần' : ''}.`],
+  [/That's ([\d.]+) below your goal of ([\d.]+)\./, (_,a,b) => `Còn thiếu ${a} so với mục tiêu ${b}.`], [/That's at or above your goal of ([\d.]+)\./, (_,a) => `Đã đạt hoặc vượt mục tiêu ${a}.`],
+  [/Most points were lost on (.+?) questions\./, (_,t) => `Bạn mất nhiều điểm nhất ở dạng ${VI[t[0].toUpperCase()+t.slice(1)]?.toLowerCase() || t}.`],
+  [/Time ran out, so your saved answers were graded\./, () => 'Hết giờ, các đáp án đã lưu được chấm điểm.'],
+  [/^Theme: (\w+)\. Switch theme$/, (_,t) => `Giao diện: ${VI[t[0].toUpperCase()+t.slice(1)] || t}. Đổi giao diện`],
+  [/^Question (\d+)(, answered)?(, flagged)?$/, (_,n,a,f) => `Câu ${n}${a?', đã làm':''}${f?', đã đánh dấu':''}`],
+];
+let LANG = ls.get('lang', 'en') === 'vi' ? 'vi' : 'en';
+const SKIP_I18N = '[data-noi18n],.ptext,.q,.taskp,.expl,.bub,.cuecard,.dentry,.postbody,textarea,code,script,style';
+function tr(str){
+  if (LANG !== 'vi' || !str) return str;
+  const t = str.trim(); if (!t) return str;
+  let out = VI[t];
+  if (out === undefined) { let hit = false; out = t; for (const [re, fn] of RULES) { if (re.test(out)) { out = out.replace(re, fn); hit = true; } } if (!hit) return str; }
+  return str.replace(t, out);
+}
+function translate(root){
+  if (LANG !== 'vi' || !root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) { if (n.parentElement?.closest(SKIP_I18N)) continue; const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el => { if (el.closest('.ptext,.q,.bub')) return;
+    for (const a of ['placeholder','aria-label','title']) { const v = el.getAttribute(a); if (v) { const x = tr(v); if (x !== v) el.setAttribute(a, x); } } });
+}
+const GLOBE = '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>';
+const langBtn = () => `<button class="btn sm ghost" data-lang aria-label="${LANG==='vi'?'Switch to English':'Chuyển sang Tiếng Việt'}" title="${LANG==='vi'?'English':'Tiếng Việt'}" data-noi18n>${GLOBE}<span>${LANG==='vi'?'VI':'EN'}</span></button>`;
+function setLang(l){ LANG = l; ls.set('lang', l); document.documentElement.lang = l; render(); toast(l==='vi' ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English'); }
+document.documentElement.lang = LANG;
+const aiLangNote = () => LANG==='vi' ? '\nWrite every comment, strength, improvement, "why" note and tip in Vietnamese. Keep quoted English text, corrections and rewrites in English.' : '';
+
+/* ---------- derived learner stats ---------- */
+function learnerStats(){
+  const h = history(), byType = {};
+  h.forEach(r => Object.entries(r.byType||{}).forEach(([t,[c,n]]) => { const x = byType[t] ||= [0,0]; x[0]+=c; x[1]+=n; }));
+  const days = new Set(h.map(r => r.date.slice(0,10)));
+  let streak = 0; const d = new Date();
+  if (!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while (days.has(d.toISOString().slice(0,10))) { streak++; d.setDate(d.getDate()-1); }
+  const answered = h.reduce((n,r)=>n+r.total,0), right = h.reduce((n,r)=>n+r.correct,0);
+  const weak = Object.entries(byType).filter(([,[,n]])=>n>=3).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
+  const banded = h.filter(r => r.type==='IELTS' && !isNaN(Number(r.score))); const lastIelts = banded.find(r => r.mode==='FULL') || banded[0];
+  return { tests:h.length, acc: answered ? Math.round(right/answered*100) : null, streak, weak, lastIelts, byType };
+}
+
+/* ---------- routing: plain #names only ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  if ((S.attempt && S.view==='room') || (S.task && S.view==='task')) return;
+  if (h.startsWith('test-') && findExam(h.slice(5))) { S.view='detail'; S.exam=findExam(h.slice(5)); }
+  else if (h.startsWith('post-') && POSTS.some(p=>p.slug===h.slice(5))) { S.view='post'; S.post=POSTS.find(p=>p.slug===h.slice(5)); }
+  else if (['history','login','admin','notebook','library','today','contact','dictionary','blog','more'].includes(h)) S.view=h;
+  else S.view = user() ? 'today' : 'library';
+  if (['history','admin','notebook','today'].includes(S.view) && !user()) { S.next=S.view; S.view= S.view==='today' ? 'library' : 'login'; }
+  if (S.view==='admin' && !user()?.admin) S.view='today';
+  S.err=''; S.pop=null; if (S.view!=='contact') S.ok=''; document.body.classList.remove('inroom'); render(); scrollTo(0,0);
+}
+const go = h => { if (location.hash === '#'+h) route(); else location.hash = h; };
+
+/* ---------- shared chrome ---------- */
+function topbar(){
+  const u = user(), v = S.view;
+  const items = [['today','Today'],['library','Tests'],['dictionary','Dictionary'],['blog','Blog'],['notebook','Notebook'],['history','Results']];
+  const tabs = [['today','Today'],['library','Tests'],['dictionary','Dictionary'],['notebook','Notebook'],['more','More']];
+  const on = k => v===k || (k==='library' && v==='detail') || (k==='blog' && v==='post') || (k==='more' && ['history','blog','post','contact','admin'].includes(v));
+  return `<header class="top"><button class="logo" data-go="${u?'today':'library'}" aria-label="GoIELTS home">Go<b>IELTS</b></button>
+  <nav class="nav" aria-label="Main">${items.map(([k,l])=>`<a href="#${k}" class="${on(k)?'on':''}">${l}</a>`).join('')}<a href="#contact" class="${v==='contact'?'on':''}">Contact</a>${u?.admin?`<a href="#admin" class="${v==='admin'?'on':''}">Admin</a>`:''}</nav>
+  <div class="who">${langBtn()}${themeBtn()}${u?`<span>Hi, ${esc(u.name)}</span><button class="btn sm" data-logout>Log out</button>`:`<button class="btn sm" data-auth="login">Log in</button><button class="btn sm primary" data-auth="register">Sign up</button>`}</div></header>
+  <nav class="tabbar" aria-label="Main">${tabs.map(([k,l])=>`<a href="#${k}" class="${on(k)?'on':''}">${ICON[{library:'tests',history:'results'}[k]||k]}${l}</a>`).join('')}</nav>`;
+}
+function resumeBanner(){
+  const a = ls.get(ukey('open'), null);
+  if (!a || !findExam(a.slug)) return '';
+  const left = a.endsAt ? Math.round((a.endsAt-Date.now())/1000) : null;
+  return `<div class="banner"><span>Unfinished: <b>${esc(findExam(a.slug).title)}</b>${left!==null?` · ${left>0?clock(left)+' left':'time is up'}`:''}</span><button class="btn sm primary" data-resume>${left!==null&&left<=0?'See result':'Continue'}</button></div>`;
+}
+
+/* ---------- Today ---------- */
+function today(){
+  const u = user(), st = learnerStats(), p = profile(), nb = notebook(), hour = new Date().getHours();
+  const greet = hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+  const band = st.lastIelts ? Number(st.lastIelts.score) : null, gap = band!==null ? +(p.goal - band).toFixed(1) : null;
+  const next = exams().find(e => !history().some(h=>h.slug===e.slug)) || exams()[0];
+  return topbar() + `<main class="wrap">${resumeBanner()}
+  <h1>${greet}, ${esc(u.name)}</h1>
+  <p class="muted" style="margin:8px 0 0">${st.tests ? (st.streak>1 ? `${st.streak}-day streak. Keep it going with one test today.` : 'One focused test a day adds up fast.') : 'Take your first test to get a band estimate and a study plan.'}</p>
+  <div class="dash">
+    <section class="card span8"><div class="goal">
+      <div><div class="k">Latest IELTS band</div><div class="bignum">${band!==null?band.toFixed(1):'—'}</div></div>
+      <div><div class="k">Your goal</div><select id="goal" aria-label="Goal band" style="width:auto;font:700 22px Fraunces,serif;padding:4px 10px">${[5,5.5,6,6.5,7,7.5,8,8.5].map(g=>`<option ${g===p.goal?'selected':''}>${g.toFixed(1)}</option>`).join('')}</select></div>
+      <p style="flex:1 1 220px;margin:0" class="muted">${band===null?'Your band appears after an IELTS test.':gap>0?`<b style="color:var(--ink)">${gap.toFixed(1)} below your goal.</b> ${st.weak?`Your weakest area is ${label[st.weak[0]].toLowerCase()}; start there.`:'Keep practising full tests.'}`:'<b style="color:var(--ok)">At or above your goal.</b> Try a harder test or a full timed run.'}</p></div>
+      <div class="gauge" aria-hidden="true"><i style="width:${band!==null?band/9*100:0}%"></i><b style="left:calc(${p.goal/9*100}% - 1px)"></b></div>
+      <div class="note" style="display:flex;justify-content:space-between"><span>0</span><span>Band 9</span></div></section>
+    <section class="card span4"><div class="kpis">
+      <div class="kpi"><div class="k">Tests</div><div class="v">${st.tests}</div></div>
+      <div class="kpi"><div class="k">Accuracy</div><div class="v">${st.acc===null?'—':st.acc+'%'}</div></div>
+      <div class="kpi"><div class="k">Streak</div><div class="v">${st.streak}d</div></div></div>
+      <a class="btn" href="#history" style="width:100%;margin-top:16px">See progress</a></section>
+    <section class="card span6"><div class="k">Next up</div><h2 style="font-size:22px;margin:6px 0">${esc(next.title)}</h2>
+      <div class="meta"><span>${next.examType} · ${next.skill.toLowerCase()}</span><span>${next.durationMinutes} min</span><span>${sizeLabel(next)}</span></div>
+      <a class="btn primary" href="#test-${esc(next.slug)}">Start</a></section>
+    <section class="card span6"><div class="k">Weak spot drill</div>
+      ${st.weak?`<h2 style="font-size:22px;margin:6px 0">${label[st.weak[0]]}: ${Math.round(st.weak[1][0]/st.weak[1][1]*100)}%</h2><p class="muted" style="margin:0 0 14px">A short untimed set of just this question type, with answers shown as you go.</p><button class="btn dark" data-drill="${st.weak[0]}">Practise ${label[st.weak[0]].toLowerCase()}</button>`
+      :`<p class="muted">After a few tests, this finds the question type you miss most and builds a short drill for it.</p>`}
+      <p class="note" style="margin-top:14px">${nb.length?`${nb.length} question${nb.length>1?'s':''} in your <a href="#notebook">mistakes notebook</a>.`:'Questions you get wrong are saved to your notebook automatically.'}</p></section>
+    <div class="span12">${promo(1)}</div>
+  </div></main>`;
+}
+
+/* ---------- Library / detail ---------- */
+function library(){
+  const all = exams(), tags = [...new Set(all.flatMap(e=>e.tags))], done = new Set(history().map(h=>h.slug));
+  const list = all.filter(e => (!S.type || e.examType===S.type) && (!S.skill || e.skill===S.skill) && (!S.tag || e.tags.includes(S.tag)) && (!S.q || e.title.toLowerCase().includes(S.q.toLowerCase())));
+  const pages = Math.max(1, Math.ceil(list.length/PAGE)); S.page = Math.min(S.page, pages-1);
+  const chip = (k,v,l) => `<button class="chip ${S[k]===v?'on':''}" data-set="${k}" data-val="${esc(v)}">${esc(l)}</button>`;
+  return topbar() + `<main class="wrap">${user()?resumeBanner():''}
+  ${user()?`<h1 style="margin-bottom:18px">Practice tests</h1>`:`<section class="hero"><div><h1>Practise IELTS and TOEIC. Know your band in seconds.</h1>
+    <p class="muted" style="max-width:56ch">Timed tests, instant scoring, a reason for every answer, and a study plan that targets your weak spots.</p>
+    <div class="chips" style="margin-top:16px"><button class="btn primary" data-auth="register">Start free</button><a class="btn" href="#test-${esc(all[0].slug)}">Try a test</a></div>
+    <p class="note">Demo: runs in your browser. Accounts and results stay on this device. All tests are original sample content.</p></div>
+    <div class="sheet" aria-hidden="true">${Array.from({length:24},(_,i)=>`<span class="${[0,1,2,4,5,7,9,10,13,14,17,20].includes(i)?'f':''} ${i===6||i===15?'x':''}">${i+1}</span>`).join('')}</div></section>`}
+  <div class="chips">${chip('type','','All exams')}${chip('type','IELTS','IELTS')}${chip('type','TOEIC','TOEIC')}<span class="sep"></span>${chip('skill','','All skills')}${chip('skill','LISTENING','Listening')}${chip('skill','READING','Reading')}${chip('skill','WRITING','Writing')}${chip('skill','SPEAKING','Speaking')}</div>
+  <div class="chips" style="margin-top:10px"><input type="search" id="search" placeholder="Search tests" value="${esc(S.q)}" aria-label="Search tests" style="flex:1 1 220px;max-width:380px">
+    ${tags.map(t=>`<button class="chip ${S.tag===t?'on':''}" data-set="tag" data-val="${S.tag===t?'':esc(t)}">#${esc(t)}</button>`).join('')}</div>
+  <div class="grid" style="margin-top:18px">${list.slice(S.page*PAGE, S.page*PAGE+PAGE).map(e=>`<article class="card t"><div class="tag" style="color:${e.examType==='IELTS'?'var(--accentInk)':'var(--ok)'}">${e.examType} · ${e.skill.toLowerCase()}${done.has(e.slug)?' · <span style="color:var(--soft)">done</span>':''}</div>
+    <h3 style="font-size:20px;margin-top:8px">${esc(e.title)}</h3>
+    <div class="meta"><span>${e.durationMinutes} min</span><span>${sizeLabel(e)}</span>${isTask(e)?'<span style="color:var(--ok);font-weight:600">AI feedback</span>':''}</div>
+    <a class="btn" href="#test-${esc(e.slug)}">${isTask(e)?'View task':'View test'}</a></article>`).join('') || '<p class="muted">No tests match these filters.</p>'}</div>
+  ${promo(0)}
+  ${pages>1?`<div class="pager"><button class="btn sm" data-page="-1" ${S.page===0?'disabled':''}>Previous</button><span class="note" style="margin:0">Page ${S.page+1} of ${pages}</span><button class="btn sm" data-page="1" ${S.page>=pages-1?'disabled':''}>Next</button></div>`:''}</main>`;
+}
+function detail(){
+  const e = S.exam, mine = history().filter(h=>h.slug===e.slug);
+  S.mode ||= 'FULL';
+  return topbar() + `<main class="wrap">${user()?resumeBanner():''}<a href="#library" style="font-size:14px">← All tests</a>
+  <div class="two" style="margin-top:14px"><div>
+    <div class="tag" style="color:var(--accentInk)">${e.examType} · ${e.skill.toLowerCase()}</div>
+    <h1 style="font-size:clamp(26px,3.6vw,36px);margin-top:8px">${esc(e.title)}</h1>
+    <div class="meta"><span>${e.durationMinutes} minutes</span><span>${sizeLabel(e)}</span>${e.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+    <p style="max-width:66ch">${esc(e.description)}</p>
+    <h2 style="font-size:20px;margin:24px 0 8px">${isTask(e)?'The task':'Sections'}</h2>
+    ${isTask(e)?`<div class="card taskp">${taskPromptHtml(taskOf(e), true)}</div>`:`<ul class="list card" style="padding:4px 18px">${e.sections.map(s=>`<li><span>${esc(s.title)}</span><span class="muted">${s.groups.reduce((n,g)=>n+g.questions.length,0)} questions</span></li>`).join('')}</ul>`}
+    ${mine.length?`<h2 style="font-size:20px;margin:24px 0 8px">Your attempts</h2><ul class="list card" style="padding:4px 18px">${mine.map(h=>`<li><span>${esc(when(h.date))}</span><b>${h.total?`${h.correct}/${h.total} · `:''}${esc(h.score)}</b></li>`).join('')}</ul>`:''}
+  </div>
+  <aside class="card">${isTask(e)?taskAside(e):`
+    <div class="chips" role="radiogroup" aria-label="Mode" style="display:grid;grid-template-columns:1fr 1fr">${['FULL','PRACTICE'].map(m=>`<button class="chip ${S.mode===m?'on':''}" role="radio" aria-checked="${S.mode===m}" data-mode="${m}">${m==='FULL'?'Full test':'Practice'}</button>`).join('')}</div>
+    ${S.mode==='FULL'?`<p style="font-size:14px" class="muted">Real exam conditions: all sections, ${e.durationMinutes}-minute timer${e.skill==='LISTENING'?', the recording plays once':''}.</p>`
+    :`${e.sections.length>1?`<label class="l">Sections (none ticked = all)</label>${e.sections.map((s,i)=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px"><input type="checkbox" data-sec="${i}" ${S.secs?.includes(i)?'checked':''}> ${esc(s.title)}</label>`).join('')}`:''}
+      <label class="l" for="limit">Time limit</label><select id="limit">${[['','No limit'],...[5,10,15,20,30].map(m=>[m,m+' minutes'])].map(([v,l])=>`<option value="${v}" ${String(S.limit||'')===String(v)?'selected':''}>${l}</option>`).join('')}</select>
+      <label class="toggle"><input type="checkbox" id="instant" ${S.instant!==false?'checked':''}><span>Show the answer after each question<br><span class="note">Learn as you go instead of waiting for the end.</span></span></label>`}
+    <button class="btn primary" style="width:100%;margin-top:16px" data-start>${user()?'Start test':'Log in to start'}</button>
+    <p class="note" style="text-align:center">Shortcuts in the test: <span class="kbd">A</span>–<span class="kbd">D</span> answer, <span class="kbd">J</span>/<span class="kbd">K</span> move, <span class="kbd">F</span> flag</p>`}
+  </aside></div></main>`;
+}
+function auth(){
+  const reg = S.authMode==='register';
+  return topbar() + `<main class="wrap" style="max-width:460px"><div class="card" style="padding:clamp(20px,5vw,32px)">
+  <h1 style="font-size:28px">${reg?'Create your account':'Welcome back'}</h1>
+  <form id="authform" novalidate>${reg?`<label class="l" for="name">Name</label><input id="name" type="text" autocomplete="name" required>`:''}
+    <label class="l" for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <label class="l" for="pass">Password${reg?' (8+ characters)':''}</label><input id="pass" type="password" autocomplete="${reg?'new-password':'current-password'}" required>
+    ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+    <button class="btn primary" style="width:100%;margin-top:18px">${reg?'Sign up':'Log in'}</button></form>
+  <p style="text-align:center;font-size:14px;margin:18px 0 0" class="muted">${reg?'Already have an account?':'New here?'} <button class="btn sm ghost" data-auth="${reg?'login':'register'}" style="color:var(--accentInk)">${reg?'Log in':'Create an account'}</button></p>
+  <p class="note" style="text-align:center">Demo admin: admin@goielts.demo / admin12345. Demo accounts live in this browser only and are not secure.</p></div></main>`;
+}
+
+/* ---------- Exam room ---------- */
+function roomQuestions(){
+  const e=S.exam, A=S.attempt;
+  return A.secs.flatMap(i => e.sections[i].groups.flatMap(g => g.questions.filter(q => !A.only || A.only.includes(q.number))));
+}
+function feedback(q){
+  const A=S.attempt, a=A.answers[q.number]||[];
+  if (!A.instant || !A.checked?.[q.number]) return '';
+  const ok = isCorrect(q,a);
+  return `<div class="fb ${ok?'good':'bad'}" role="status">${ok?'Correct.':`Not quite. Answer: <b>${esc(q.correctAnswer.join(' / '))}</b>.`} ${q.explanationHtml||''}</div>`;
+}
+function question(q){
+  const A=S.attempt, a = A.answers[q.number] || [], f = A.flags[q.number], locked = A.instant && A.checked?.[q.number];
+  const body = q.type==='FILL_BLANK'
+    ? `<div class="fillrow"><input type="text" data-fill="${q.number}" value="${esc(a[0]||'')}" aria-label="Answer ${q.number}" autocomplete="off" spellcheck="false" ${locked?'disabled':''}>${A.instant&&!locked?`<button class="btn sm" data-check="${q.number}">Check</button>`:''}</div>`
+    : `<div class="opts">${q.options.map(o=>{ const sel=a.includes(o.key), cls = locked ? (q.correctAnswer.includes(o.key)?'good':sel?'bad':'') : (sel?'sel':'');
+        return `<label class="opt ${cls}"><input type="${q.type==='MULTI_CHOICE'?'checkbox':'radio'}" name="q${q.number}" data-opt="${q.number}" value="${esc(o.key)}" ${sel?'checked':''} ${locked?'disabled':''}>${o.key!==o.text?`<b>${esc(o.key)}</b>`:''}<span>${esc(o.text)}</span></label>`; }).join('')}</div>`;
+  return `<div class="q ${S.cur===q.number?'cur':''}" id="q${q.number}" data-q="${q.number}"><div class="qh"><span class="num">${q.number}</span><div>${q.promptHtml}</div>
+    <button class="flag ${f?'on':''}" data-flag="${q.number}" aria-pressed="${!!f}" aria-label="Flag question ${q.number}">⚑</button></div>${body}${feedback(q)}</div>`;
+}
+function room(){
+  const e = S.exam, A = S.attempt, secs = A.secs.map(i=>e.sections[i]), qs = roomQuestions();
+  const qset = new Set(qs.map(q=>q.number));
+  const done = qs.filter(q => (A.answers[q.number]||[]).length).length;
+  const left = A.endsAt ? (A.endsAt-Date.now())/1000 : null;
+  const hasLeft = secs.some(s => s.passageHtml || s.transcript);
+  const leftHtml = A.secs.map(i => { const s=e.sections[i]; return s.transcript
+    ? `<div class="player"><button class="btn sm" data-speak ${A.mode==='FULL'&&S.speech.started?'disabled':''}>${S.speech.ended&&A.mode==='FULL'?'Finished':S.speech.started&&A.mode==='FULL'?'Playing…':'▶ Play recording'}</button><div class="ptrack"><i id="ptrack"></i></div><span style="font-size:12px;opacity:.75">${A.mode==='FULL'?'Plays once':'Replay any time'}</span></div>
+       <p class="muted">${esc(s.instructions||'')}</p><p class="note">${CAP.tts && s.lines ? 'Read aloud by two Claude voices.' : "Read aloud by your device's voice."} The real app plays an uploaded audio file.</p>`
+    : s.passageHtml ? `<div class="ptext" data-sec="${i}">${A.ph?.[i] ?? s.passageHtml}</div><p class="note">Tip: select words to highlight them. Click a highlight to remove it.</p>` : ''; }).join('');
+  const qsHtml = secs.map(s => `${s.instructions&&!s.transcript?`<p style="font-size:14px;font-style:italic" class="muted">${esc(s.instructions)}</p>`:''}` +
+    s.groups.filter(g=>g.questions.some(q=>qset.has(q.number))).map(g=>`<h3 style="font:600 15px Inter,sans-serif;margin:16px 0 6px">${esc(g.instructions)}</h3>${g.questions.filter(q=>qset.has(q.number)).map(question).join('')}`).join('')).join('');
+  const unanswered = qs.filter(q=>!(A.answers[q.number]||[]).length).map(q=>q.number), flagged = qs.filter(q=>A.flags[q.number]).map(q=>q.number);
+  return `<div class="room" style="--fs:${S.fs||16}px;--split:${S.split||50}%"><div class="bar"><button class="btn sm" data-leave aria-label="Leave test (progress is saved)" title="Leave (progress is saved)">✕</button>
+    <div class="title">${esc(e.title)}<div class="saved">${A.only?'Mistakes retry · ':''}Saved on this device</div></div>
+    <div class="tools"><button class="btn sm ghost" data-fs="-1" aria-label="Smaller text">A−</button><button class="btn sm ghost" data-fs="1" aria-label="Larger text">A+</button><button class="btn sm ghost hide-sm hide-md" data-help aria-label="Keyboard shortcuts">?</button>${langBtn()}${themeBtn()}</div>
+    ${left!==null?`<div class="clock ${left<120?'low':''}" id="clock">${clock(left)}</div>`:'<div class="clock">Untimed</div>'}
+    <button class="btn primary sm" data-confirm>Submit</button></div>
+  <div class="tabs" role="tablist" style="${hasLeft?'':'display:none'}">${['passage','questions'].map(p=>`<button role="tab" aria-selected="${S.pane===p}" class="${S.pane===p?'on':''}" data-pane="${p}">${p==='passage'?(e.skill==='LISTENING'?'Recording':'Passage'):`Questions (${done}/${qs.length})`}</button>`).join('')}</div>
+  <div class="panes ${hasLeft?'':'one'}">${hasLeft?`<section class="pane passage ${S.pane==='passage'?'':'hide'}" id="leftpane">${leftHtml}</section><div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></div>`:''}
+    <section class="pane ${hasLeft&&S.pane!=='questions'?'hide':''}" id="qpane"><div style="${hasLeft?'':'max-width:780px;margin:0 auto'}">${qsHtml}</div></section></div>
+  <footer class="palette"><span class="cnt muted" style="flex:none;font-size:14px">${done}/${qs.length}<b style="font-weight:400"> answered</b></span>
+    <div class="pnums">${qs.map(q=>`<button class="p ${(A.answers[q.number]||[]).length?'f':''} ${A.flags[q.number]?'x':''} ${S.cur===q.number?'c':''}" data-jump="${q.number}" aria-label="Question ${q.number}">${q.number}</button>`).join('')}</div></footer>
+  ${S.confirm?`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="card" style="max-width:420px"><h2 id="ct" style="font-size:24px">Submit your test?</h2>
+    ${unanswered.length?`<p class="muted" style="margin-bottom:6px">Unanswered:</p><div class="chips">${unanswered.map(n=>`<button class="p" data-jump="${n}" data-close>${n}</button>`).join('')}</div>`:'<p class="muted">All questions are answered.</p>'}
+    ${flagged.length?`<p class="muted" style="margin-bottom:6px">Flagged for review:</p><div class="chips">${flagged.map(n=>`<button class="p x" data-jump="${n}" data-close>${n}</button>`).join('')}</div>`:''}
+    <p class="note">You can't change answers after submitting.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button class="btn" data-cancel>Keep working</button><button class="btn primary" data-submit>Submit now</button></div></div></div>`:''}
+  ${S.help?`<div class="modal" role="dialog" aria-modal="true"><div class="card" style="max-width:380px"><h2 style="font-size:22px;margin-bottom:10px">Keyboard shortcuts</h2>
+    <ul class="list">${[['A–D or 1–4','Choose an option'],['J or ↓','Next question'],['K or ↑','Previous question'],['F','Flag / unflag'],['Enter','Next (in a text answer)'],['?','Show this help']].map(([k,d])=>`<li><span class="kbd">${k}</span><span>${d}</span></li>`).join('')}</ul>
+    <button class="btn" data-help style="width:100%;margin-top:12px">Close</button></div></div>`:''}</div>`;
+}
+
+/* ---------- Result / history / notebook / admin ---------- */
+function result(){
+  const e = S.exam, r = S.result, skipped = r.review.filter(x=>x.outcome==='SKIPPED').length, wrong = r.total-r.correct-skipped;
+  const byType = {}; r.review.forEach(x=>{ const t=byType[x.q.type] ||= [0,0]; t[1]++; if(x.outcome==='CORRECT') t[0]++; });
+  const weakest = Object.entries(byType).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
+  const items = r.review.filter(x => S.filter==='ALL' || x.outcome===S.filter);
+  const transcript = e.sections.find(s=>s.transcript)?.transcript, goal = profile().goal;
+  const misses = r.review.filter(x=>x.outcome!=='CORRECT').map(x=>x.q.number);
+  return topbar() + `<main class="wrap"><a href="#test-${esc(e.slug)}" style="font-size:14px">← ${esc(e.title)}</a><h1 style="margin-top:10px">${r.correct===r.total?'Perfect score':r.correct/r.total>=.7?'Strong work':'Good effort'}</h1>
+  <p class="muted" style="margin:8px 0 0">${e.examType==='IELTS'&&!r.only?(Number(r.score)>=goal?`That's at or above your goal of ${goal.toFixed(1)}.`:`That's ${(goal-Number(r.score)).toFixed(1)} below your goal of ${goal.toFixed(1)}.`):''} ${weakest&&weakest[1][0]<weakest[1][1]?`Most points were lost on ${label[weakest[0]].toLowerCase()} questions.`:''}${r.expired?' Time ran out, so your saved answers were graded.':''}</p>
+  <div class="stats"><div class="card stat big"><div class="k">${r.only?'Mistakes retry':e.examType==='IELTS'?'Estimated band':'Estimated score'}</div><div class="v">${r.only?`${r.correct}/${r.total}`:r.score}</div></div>
+    <div class="card stat"><div class="k">Correct</div><div class="v">${r.correct}/${r.total}</div></div>
+    <div class="card stat"><div class="k">Wrong · skipped</div><div class="v">${wrong} · ${skipped}</div></div>
+    <div class="card stat"><div class="k">Time spent</div><div class="v">${clock(r.spent)}</div></div></div>
+  ${misses.length?`<div class="banner"><span>${r.added?`${r.added} question${r.added>1?'s':''} added to your notebook.`:'Your misses are in your notebook.'} Fix them while they're fresh.</span><span class="chips"><button class="btn sm primary" data-retry="${misses.join(',')}">Retry my mistakes</button><a class="btn sm" href="#notebook">Open notebook</a></span></div>`:''}
+  <section class="card"><h2 style="font-size:20px;margin-bottom:8px">Accuracy by question type</h2>
+    ${Object.entries(byType).map(([t,[c,n]])=>{const p=Math.round(c/n*100);return `<div class="row"><span class="lb">${label[t]}</span><div class="track"><i style="width:${p}%;background:${p>=70?'var(--ok)':p>=40?'var(--warn)':'var(--accent)'}"></i></div><span class="ct">${c}/${n}</span></div>`}).join('')}</section>
+  <div class="chips" style="margin:24px 0 12px"><h2 style="font-size:22px;margin-right:8px">Answer review</h2>
+    ${[['ALL','All'],['WRONG',`Wrong (${wrong})`],['SKIPPED',`Skipped (${skipped})`]].map(([v,l])=>`<button class="chip ${S.filter===v?'on':''}" data-filter="${v}">${l}</button>`).join('')}</div>
+  ${items.map(x=>`<div class="card" style="margin-bottom:10px;padding:14px 16px"><div class="rv"><span class="num">${x.q.number}</span>
+    <span style="font-size:14px;flex:1 1 200px">Yours: <b>${esc(x.given.join(', ')||'—')}</b> · Correct: <b style="color:var(--ok)">${esc(x.q.correctAnswer.join(' / '))}</b></span>
+    <span class="badge ${x.outcome}">${x.outcome.toLowerCase()}</span></div><div class="expl"><div style="color:var(--ink);margin-bottom:4px">${x.q.promptHtml}</div>${x.q.explanationHtml||''}</div></div>`).join('') || '<p class="muted">Nothing here. Nice work!</p>'}
+  ${transcript?`<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:32px">Show transcript</summary><p class="muted">${esc(transcript)}</p></details>`:''}
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn primary" href="#test-${esc(e.slug)}">Try the full test again</a><a class="btn" href="#today">Back to Today</a></div>${promo(0)}</main>`;
+}
+function historyView(){
+  const h = history(), done = h.slice().reverse(), st = learnerStats();
+  return topbar() + `<main class="wrap"><h1>Results</h1>
+  ${h.length ? `<div class="dash">
+    <div class="card span6"><h2 style="font-size:20px">Accuracy trend</h2><p class="note">Reading and Listening tests, oldest to newest</p><div class="fig" id="trend"></div></div>
+    <div class="card span6"><h2 style="font-size:20px;margin-bottom:8px">Accuracy by question type</h2>${Object.entries(st.byType).map(([t,[c,n]])=>{const p=Math.round(c/n*100);return `<div class="row"><span class="lb">${label[t]}</span><div class="track"><i style="width:${p}%;background:var(--ink)"></i></div><span class="ct">${p}%</span></div>`}).join('')}</div></div>
+  <div class="card tbl" style="margin-top:16px;overflow-x:auto"><table><thead><tr><th>Test</th><th>Date</th><th class="n">Correct</th><th class="n">Score</th><th class="n">Time</th></tr></thead><tbody>
+  ${h.map(r=>`<tr><td>${esc(r.title)}${r.mode!=='FULL'?` <span class="note">${r.mode==='RETRY'?'mistakes retry':r.mode==='TASK'?r.kind:'practice'}</span>`:''}</td><td style="white-space:nowrap">${esc(when(r.date))}</td><td class="n">${r.total?`${r.correct}/${r.total}`:(r.words? r.words+' words':'—')}</td><td class="n"><b>${esc(r.score)}</b></td><td class="n">${clock(r.spent||0)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card cards" style="margin-top:16px;padding:4px 16px"><ul class="list">${h.map(r=>`<li><div><div style="font-weight:500">${esc(r.title)}</div><div class="note">${esc(when(r.date))}${r.mode!=='FULL'?' · '+(r.mode==='RETRY'?'mistakes retry':'practice'):''}</div></div><div style="text-align:right;flex:none"><div style="font:700 20px Fraunces,serif">${esc(r.score)}</div><div class="note" style="margin:0">${r.total?`${r.correct}/${r.total}`:esc(r.kind||'')}</div></div></li>`).join('')}</ul></div>`
+  : `<div class="card" style="margin-top:18px;text-align:center"><p class="muted">You haven't taken a test yet.</p><a class="btn primary" href="#library">Find a test</a></div>`}</main>`;
+}
+function notebookView(){
+  const nb = notebook(), bySlug = {};
+  nb.forEach(n => (bySlug[n.slug] ||= []).push(n));
+  return topbar() + `<main class="wrap" style="max-width:900px"><h1>Mistakes notebook</h1>
+  <p class="muted" style="margin:8px 0 18px">Every question you miss lands here with its explanation. Retry them until they stick, then tick them off.</p>
+  ${nb.length ? Object.entries(bySlug).map(([slug, items]) => { const e = findExam(slug); if(!e) return ''; return `<section class="card" style="margin-bottom:16px">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:20px">${esc(e.title)}</h2><button class="btn sm primary" data-nbretry="${esc(slug)}">Retry these ${items.length}</button></div>
+    ${items.map(n=>{ const q = allQ(e).find(q=>q.number===n.number); if(!q) return ''; return `<div class="expl" style="margin-top:14px"><div class="rv"><span class="num">${q.number}</span><span style="flex:1 1 220px;color:var(--ink)">${q.promptHtml}</span><button class="btn sm" data-nbdone="${esc(slug)}:${q.number}">Got it</button></div>
+      <p style="margin:8px 0 4px">You said <b>${esc(n.given.join(', ')||'nothing')}</b> · Answer <b style="color:var(--ok)">${esc(q.correctAnswer.join(' / '))}</b></p>${q.explanationHtml||''}</div>`; }).join('')}</section>`; }).join('')
+  : `<div class="card" style="text-align:center"><p class="muted">Your notebook is empty. Mistakes from your tests will appear here.</p><a class="btn primary" href="#library">Take a test</a></div>`}</main>`;
+}
+function adminView(){
+  const imported = ls.get('imported', []);
+  return topbar() + `<main class="wrap" style="max-width:860px"><h1>Import a test</h1>
+  <p class="muted">Paste a test in the JSON format the real app's <code>POST /api/v1/admin/exams/import</code> accepts. It's validated, then published to the library in this browser.</p>
+  <textarea id="json" rows="12" spellcheck="false" style="font:13px/1.5 ui-monospace,monospace" aria-label="Test JSON">${esc(S.draft||'')}</textarea>
+  ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}${S.ok?`<p class="note" style="color:var(--ok)">${esc(S.ok)}</p>`:''}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-import>Validate and publish</button><button class="btn" data-sample>Load an example</button></div><div id="inbox"></div>
+  ${imported.length?`<h2 style="font-size:20px;margin:28px 0 8px">Imported tests</h2><ul class="list card" style="padding:4px 18px">${imported.map(e=>`<li><a href="#test-${esc(e.slug)}">${esc(e.title)}</a><button class="btn sm" data-remove="${esc(e.slug)}">Remove</button></li>`).join('')}</ul>`:''}</main>`;
+}
+function validate(t){
+  const need = (c, m) => { if (!c) throw new Error(m); };
+  need(t && typeof t==='object', 'The JSON must be one test object.');
+  need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug||''), 'slug: lowercase letters, numbers and hyphens only.');
+  need(!findExam(t.slug), 'A test with slug "'+t.slug+'" already exists.');
+  need(t.title, 'title is required.'); need(['IELTS','TOEIC'].includes(t.examType), 'examType must be IELTS or TOEIC.');
+  need(['READING','LISTENING'].includes(t.skill), 'skill must be READING or LISTENING.');
+  need(t.durationMinutes>=1 && t.durationMinutes<=300, 'durationMinutes must be 1–300.');
+  need(Array.isArray(t.sections) && t.sections.length, 'sections must be a non-empty list.');
+  const nums = new Set();
+  t.sections.forEach(s => { need(s.title, 'Every section needs a title.'); need(Array.isArray(s.groups)&&s.groups.length, 'Section "'+s.title+'" has no groups.');
+    s.groups.forEach(g => { need(Array.isArray(g.questions)&&g.questions.length, 'A group has no questions.');
+      g.questions.forEach(q => { const w='Question '+q.number+': '; need(Number.isInteger(q.number)&&!nums.has(q.number), w+'numbers must be unique integers.'); nums.add(q.number);
+        need(['SINGLE_CHOICE','MULTI_CHOICE','FILL_BLANK'].includes(q.type), w+'unknown type.'); need(Array.isArray(q.correctAnswer)&&q.correctAnswer.length, w+'correctAnswer is required.');
+        if (q.type!=='FILL_BLANK'){ need(Array.isArray(q.options)&&q.options.length>=2, w+'needs at least 2 options.'); const keys=q.options.map(o=>o.key); need(q.correctAnswer.every(a=>keys.includes(a)), w+'correct answer must be an option key.'); }
+        q.promptHtml = esc(q.promptHtml||''); q.explanationHtml = esc(q.explanationHtml||''); }); });
+    s.passageHtml = s.passageHtml ? `<p>${esc(s.passageHtml.replace(/<[^>]*>/g,' '))}</p>` : ''; s.transcript = s.transcript ? String(s.transcript) : undefined; });
+  t.tags = (t.tags||[]).map(String); t.description = String(t.description||'');
+  return t;
+}
+
+/* ---------- attempt lifecycle ---------- */
+function saveOpen(){ ls.set(ukey('open'), {...S.attempt, slug:S.exam.slug}); }
+function startTimer(){
+  clearInterval(S.timer);
+  S.timer = setInterval(()=>{ if(!S.attempt?.endsAt) return; const left=(S.attempt.endsAt-Date.now())/1000, c=document.getElementById('clock');
+    if(c){ c.textContent=clock(left); c.classList.toggle('low', left<120); }
+    for (const t of [300,60]) if (left<=t && left>t-2 && !S.warned[t]) { S.warned[t]=true; toast(t===300?'5 minutes left':'1 minute left'); }
+    if(left<=0) submit(true); }, 1000);
+}
+function begin(attempt){
+  S.attempt = attempt; S.warned = {}; S.speech={started:false,ended:false}; S.confirm=false; S.help=false;
+  S.pane = S.exam.sections.some(s=>s.passageHtml||s.transcript) ? 'passage' : 'questions';
+  S.cur = roomQuestions()[0]?.number ?? null;
+  saveOpen(); S.view='room'; document.body.classList.add('inroom'); render(); scrollTo(0,0); startTimer();
+}
+function start(){
+  const e = S.exam, secs = (S.mode==='PRACTICE' && S.secs?.length ? S.secs.slice().sort() : e.sections.map((_,i)=>i));
+  const mins = S.mode==='FULL' ? e.durationMinutes : (Number(S.limit)||0);
+  begin({ mode:S.mode, secs, answers:{}, flags:{}, checked:{}, ph:{}, instant: S.mode==='PRACTICE' && S.instant!==false, startedAt:Date.now(), endsAt: mins ? Date.now()+mins*60000 : null });
+}
+function retry(slug, numbers){
+  S.exam = findExam(slug);
+  begin({ mode:'RETRY', only:numbers, secs:S.exam.sections.map((_,i)=>i), answers:{}, flags:{}, checked:{}, ph:{}, instant:true, startedAt:Date.now(), endsAt:null });
+}
+function drill(type){
+  const best = exams().map(e=>({e, qs:allQ(e).filter(q=>q.type===type).map(q=>q.number)})).sort((a,b)=>b.qs.length-a.qs.length)[0];
+  if (best?.qs.length) retry(best.e.slug, best.qs);
+}
+function resume(){
+  const a = ls.get(ukey('open'), null); if(!a) return;
+  S.exam = findExam(a.slug); S.attempt = a; S.warned={}; S.speech={started:false,ended:false}; S.pane='passage'; S.cur = roomQuestions()[0]?.number ?? null;
+  if (a.endsAt && a.endsAt <= Date.now()) { submit(true); return; }
+  S.view='room'; document.body.classList.add('inroom'); render(); startTimer();
+}
+function submit(expired){
+  clearInterval(S.timer); try{ speechSynthesis.cancel(); }catch{} try{ CAP.tts?.stop(); }catch{}
+  const e = S.exam, A = S.attempt, qs = roomQuestions();
+  const review = qs.map(q => { const given = A.answers[q.number]||[]; const ok = isCorrect(q, given); return { q, given, outcome: ok?'CORRECT':(given.length?'WRONG':'SKIPPED') }; });
+  const correct = review.filter(r=>r.outcome==='CORRECT').length;
+  const end = A.endsAt ? Math.min(Date.now(), A.endsAt) : Date.now();
+  const byType = {}; review.forEach(x=>{ const t=byType[x.q.type] ||= [0,0]; t[1]++; if(x.outcome==='CORRECT') t[0]++; });
+  // Notebook: add misses, drop questions answered correctly this time.
+  let nb = notebook().filter(n => !(n.slug===e.slug && review.some(x=>x.q.number===n.number && x.outcome==='CORRECT')));
+  let added = 0;
+  review.filter(x=>x.outcome!=='CORRECT').forEach(x => { if(!nb.some(n=>n.slug===e.slug&&n.number===x.q.number)){ nb.unshift({slug:e.slug, number:x.q.number, given:x.given, date:new Date().toISOString()}); added++; } });
+  ls.set(ukey('notebook'), nb.slice(0,300));
+  S.result = { review, correct, total: qs.length, score: A.only ? `${correct}/${qs.length}` : scale(e, correct, qs.length), spent: Math.round((end-A.startedAt)/1000), expired: !!expired, only: !!A.only, added };
+  const h = history(); h.unshift({ slug:e.slug, title:e.title, type:e.examType, mode:A.only?'RETRY':A.mode, date:new Date().toISOString(), correct, total:qs.length, score:S.result.score, spent:S.result.spent, byType });
+  ls.set(ukey('history'), h.slice(0,100)); ls.set(ukey('open'), null);
+  S.attempt=null; S.view='result'; S.filter='ALL'; S.confirm=false; document.body.classList.remove('inroom'); render(); scrollTo(0,0);
+}
+let ttsBound = false;
+function speak(){
+  const sec = S.attempt.secs.map(i=>S.exam.sections[i]).find(s=>s.transcript); if(!sec) return;
+  const t = CAP.tts;
+  if (t && sec.lines) {
+    const pool = ['airy','rounded','glassy','buttery'], voice = {};
+    const lines = sec.lines.map((l,i) => ({ text:l.text, voice: voice[l.who] ||= pool[Object.keys(voice).length % pool.length], language:'en', id:String(i) }));
+    if (!ttsBound) { ttsBound = true; t.onLine(({id}) => { const el=document.getElementById('ptrack'); if (el) el.style.width = Math.round((Number(id)+1)/lines.length*100)+'%'; }); }
+    S.speech={started:true, ended:false}; render();
+    t.speak(lines).then(() => { S.speech.ended=true; const el=document.getElementById('ptrack'); if(el) el.style.width='100%'; if(S.view==='room') render(); })
+      .catch(err => { S.speech.ended=true; if (err?.code==='rate_limited') toast('The voice is busy. Try again in a moment.'); if(S.view==='room') render(); });
+    return;
+  }
+  if (!('speechSynthesis' in window)) { toast('This browser cannot read the recording aloud. The transcript appears after you submit.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(sec.transcript); u.lang='en-GB'; u.rate=0.95;
+  u.onboundary = ev => { const t=document.getElementById('ptrack'); if(t) t.style.width = Math.round(ev.charIndex/sec.transcript.length*100)+'%'; };
+  u.onend = () => { S.speech.ended=true; const t=document.getElementById('ptrack'); if(t) t.style.width='100%'; if(S.view==='room') render(); };
+  S.speech={started:true, ended:false}; speechSynthesis.speak(u); render();
+}
+function answer(n, values){ const A=S.attempt; A.answers[n]=values; S.cur=Number(n); if(A.instant && values.length && roomQuestions().find(q=>q.number==n)?.type!=='FILL_BLANK') A.checked[n]=true; saveOpen(); render(); }
+function move(d){ const qs=roomQuestions(), i=qs.findIndex(q=>q.number===S.cur), nx=qs[Math.max(0,Math.min(qs.length-1,(i<0?0:i)+d))]; if(!nx) return; S.cur=nx.number; S.pane='questions'; render(); document.getElementById('q'+nx.number)?.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+
+
+/* ================= Writing & Speaking ================= */
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+function chartHtml(c){
+  const max = Math.max(...c.series.flatMap(s=>s.values)), colors = ['var(--ink)','var(--accent)'];
+  return `<figure class="chart"><figcaption style="font-weight:600;margin-bottom:10px">${esc(c.title)}</figcaption>
+    ${c.categories.map((cat,i)=>`<div class="row"><span class="lb">${esc(cat)}</span><div class="bar2">${c.series.map((s,j)=>`<div class="track"><i style="width:${s.values[i]/max*100}%;background:${colors[j]}">${s.values[i]}${esc(c.unit)}</i></div>`).join('')}</div></div>`).join('')}
+    <div class="legend">${c.series.map((s,j)=>`<span style="--c:${colors[j]}">${esc(s.label)}</span>`).join('')}</div><p class="note">${esc(c.note||'')}</p></figure>`;
+}
+function taskPromptHtml(t, short){
+  if (t.kind==='cuecard') return `<p style="font-weight:600;margin-top:0">${esc(t.prompt)}</p><p class="muted" style="margin:6px 0 0">You should say:</p><ul style="margin:6px 0;padding-left:22px">${t.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p style="margin:0">${esc(t.finale)}</p>`;
+  return `<p>${esc(t.prompt)}</p>${t.chart?chartHtml(t.chart):''}${short?'':`<p class="note">Write at least ${t.minWords} words.</p>`}`;
+}
+function taskAside(e){
+  const t = taskOf(e), draft = ls.get(ukey('draft:'+e.slug), null);
+  const what = e.skill==='WRITING'
+    ? `<p class="muted" style="font-size:14px">${e.durationMinutes} minutes, at least ${t.minWords} words. When you submit, AI gives an estimated band for each IELTS criterion, fixes your weakest sentences and rewrites one paragraph.</p>`
+    : `<p class="muted" style="font-size:14px">1 minute to prepare, up to 2 minutes to speak. Speak into your microphone or type what you would say. AI scores fluency, vocabulary and grammar from your words.</p>`;
+  return `<div class="tag" style="color:var(--ok)">AI feedback</div>${what}
+    ${draft&&draft.text?`<p class="note">You have a saved draft (${wc(draft.text)} words). Starting continues it.</p>`:''}
+    <button class="btn primary" style="width:100%;margin-top:12px" data-start>${user()?(draft&&draft.text?'Continue':'Start task'):'Log in to start'}</button>
+    <p class="note" style="text-align:center">AI scores are estimates for practice, not official IELTS results.</p>`;
+}
+function saveDraft(){ if (S.task) ls.set(ukey('draft:'+S.exam.slug), { text:S.task.text, notes:S.task.notes, endsAt:S.task.endsAt, startedAt:S.task.startedAt }); }
+function startTask(){
+  const e = S.exam, d = ls.get(ukey('draft:'+e.slug), null), resume = d && d.text;
+  S.task = { text: resume ? d.text : '', notes: (d && d.notes) || '', startedAt: (resume && d.startedAt) || Date.now(),
+             endsAt: e.skill==='WRITING' ? (resume && d.endsAt > Date.now() ? d.endsAt : Date.now()+e.durationMinutes*60000) : null,
+             phase: resume ? 'speak' : 'ready' };
+  S.pane = 'passage'; S.view='task'; document.body.classList.add('inroom'); saveDraft(); render(); scrollTo(0,0); startTaskTimer();
+}
+function leaveTask(){ saveDraft(); clearInterval(S.timer); stopListening(); try{ CAP.tts?.stop(); }catch{} const slug=S.exam.slug; S.task=null; document.body.classList.remove('inroom'); S.view='detail'; go('test-'+slug); }
+function startTaskTimer(){
+  clearInterval(S.timer);
+  S.timer = setInterval(() => {
+    const T = S.task; if (!T || S.view!=='task') return;
+    const t = taskOf(S.exam), now = Date.now();
+    let end = T.endsAt; if (t.kind==='cuecard') end = T.phase==='prep' ? T.prepEndsAt : T.phase==='speak' ? T.speakEndsAt : null;
+    const c = document.getElementById('clock'); if (c && end) { const left=(end-now)/1000; c.textContent=clock(left); c.classList.toggle('low', left<60); }
+    if (!end || now < end) return;
+    if (t.kind==='cuecard' && T.phase==='prep') { T.phase='speak'; T.prepEndsAt=null; render(); toast('Preparation time is up. Start speaking.'); }
+    else submitTask(true);
+  }, 500);
+}
+let dictBound = false;
+function startListening(){
+  const d = CAP.dictation, T = S.task, t = taskOf(S.exam); if (!d || !T) return;
+  if (!dictBound) { dictBound = true;
+    d.onPartial(({text}) => { const el=document.getElementById('partial'); if (el) el.textContent = text; });
+    d.onFinal(({text}) => { if (!S.task) return; S.task.text = (S.task.text + ' ' + text).trim(); saveDraft(); const ta=document.getElementById('answer'); if (ta) ta.value = S.task.text; const p=document.getElementById('partial'); if (p) p.textContent=''; updateCount(); });
+    d.onState(({state}) => { if (!S.task) return; const on = state==='listening'; if (on!==S.task.listening){ S.task.listening = on; if (S.view==='task') render(); } });
+  }
+  d.start().catch(err => toast(err?.code==='not_granted' ? 'Microphone not allowed. You can type your answer instead.' : 'Could not start the microphone. You can type instead.'));
+  if (!T.speakEndsAt) { T.speakEndsAt = Date.now() + t.speakSeconds*1000; T.phase='speak'; }
+}
+function stopListening(){ try { if (S.task?.listening) CAP.dictation?.stop(); } catch {} }
+function updateCount(){
+  const T=S.task, t=taskOf(S.exam), n=wc(T.text), el=document.getElementById('wcount'); if (!el) return;
+  el.innerHTML = `<b>${n}</b>&nbsp;words <span class="${n>=t.minWords?'ok':'low'}">${n>=t.minWords?'· minimum reached':`· ${t.minWords-n} more to reach ${t.minWords}`}</span>`;
+}
+function taskView(){
+  const e=S.exam, T=S.task, t=taskOf(e);
+  const bar = (clockHtml) => `<div class="bar"><button class="btn sm" data-leave aria-label="Leave (your draft is saved)" title="Leave (your draft is saved)">✕</button>
+    <div class="title">${esc(e.title)}<div class="saved">Draft saved on this device</div></div>
+    <div class="tools"><button class="btn sm ghost" data-fs="-1" aria-label="Smaller text">A−</button><button class="btn sm ghost" data-fs="1" aria-label="Larger text">A+</button>${themeBtn()}</div>
+    ${clockHtml}<button class="btn primary sm" data-tsubmit>Submit</button></div>`;
+  if (t.kind==='cuecard') {
+    const phaseEnd = T.phase==='prep' ? T.prepEndsAt : T.phase==='speak' ? T.speakEndsAt : null;
+    const steps = [['ready','Read'],['prep','Prepare 1 min'],['speak','Speak 2 min']];
+    return `<div class="room" style="--fs:${S.fs||16}px;grid-template-rows:auto minmax(0,1fr)">${bar(phaseEnd?`<div class="clock" id="clock">${clock((phaseEnd-Date.now())/1000)}</div>`:`<div class="clock">${T.phase==='speak'?'2:00':'Ready'}</div>`)}
+    <div style="overflow-y:auto;grid-row:2"><div class="cue">
+      <div class="phase">${steps.map(([k,l],i)=>`<span>${i?'→ ':''}${T.phase===k?`<b>${l}</b>`:l}</span>`).join(' ')}</div>
+      <div class="cuecard" style="font-size:var(--fs)"><div class="k" style="margin-bottom:8px">${esc(t.part)} · cue card</div>${taskPromptHtml(t)}</div>
+      ${CAP.tts?`<div class="chips" style="justify-content:center;margin:16px 0"><button class="btn sm" data-examiner>Hear the examiner read it</button></div>`:'<div style="height:16px"></div>'}
+      ${T.phase==='ready' ? `<div style="text-align:center"><button class="btn primary" data-prep>Start 1-minute preparation</button><p class="note">Or <button class="btn sm ghost" data-skipprep style="color:var(--accentInk)">skip and speak now</button></p></div>` : ''}
+      ${T.phase==='prep' ? `<label class="l" for="notes">Your notes (only you see these)</label><textarea id="notes" rows="4" placeholder="Key words, a short plan…">${esc(T.notes)}</textarea>
+         <div style="text-align:center;margin-top:12px"><button class="btn" data-skipprep>I'm ready, start speaking</button></div>` : ''}
+      ${T.phase==='speak' ? `${T.notes?`<details class="card" style="margin-bottom:14px;padding:12px 16px"><summary style="cursor:pointer;font-weight:600">My notes</summary><p class="muted" style="white-space:pre-line">${esc(T.notes)}</p></details>`:''}
+         ${CAP.dictation ? `<button class="mic ${T.listening?'on':''}" data-mic aria-label="${T.listening?'Pause recording':'Start recording'}">${MIC}</button>
+           <p style="text-align:center;font-weight:600;margin:10px 0 0">${T.listening?'Listening… tap to pause':T.speakEndsAt?'Tap to continue speaking':'Tap the microphone and start speaking'}</p>`
+         : `<p class="note" style="text-align:center">Voice input isn't available in this browser, so type what you would say.</p>`}
+         <p class="partial" id="partial" aria-live="polite"></p>
+         <label class="l" for="answer">Your answer${CAP.dictation?' (you can also edit or type)':''}</label>
+         <textarea id="answer" class="essay" style="min-height:180px" placeholder="What you say appears here…">${esc(T.text)}</textarea>
+         <div class="wcbar" style="margin-top:8px" id="wcount"></div>
+         <div style="text-align:center;margin-top:16px"><button class="btn primary" data-tsubmit>I've finished, get feedback</button></div>` : ''}
+    </div></div></div>`;
+  }
+  const left = T.endsAt ? (T.endsAt-Date.now())/1000 : null;
+  return `<div class="room" style="--fs:${S.fs||16}px;--split:${S.split||45}%">${bar(left!==null?`<div class="clock ${left<120?'low':''}" id="clock">${clock(left)}</div>`:'')}
+  <div class="tabs" role="tablist">${[['passage','Task'],['questions','Your answer']].map(([p,l])=>`<button role="tab" aria-selected="${S.pane===p}" class="${S.pane===p?'on':''}" data-pane="${p}">${l}</button>`).join('')}</div>
+  <div class="panes"><section class="pane passage taskp ${S.pane==='passage'?'':'hide'}" id="leftpane"><div class="k">${esc(t.part)}</div>${taskPromptHtml(t)}</section>
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></div>
+    <section class="pane ${S.pane==='questions'?'':'hide'}"><textarea id="answer" class="essay" placeholder="Start writing your answer here…" spellcheck="false" aria-label="Your answer">${esc(T.text)}</textarea></section></div>
+  <footer class="palette"><div class="wcbar" id="wcount"></div><span class="note hide-sm" style="margin:0 0 0 auto">Spell-check is off, as in the real test.</span></footer></div>`;
+}
+function submitTask(timeUp){
+  clearInterval(S.timer); stopListening(); try{ CAP.tts?.stop(); }catch{}
+  const e=S.exam, T=S.task, words=wc(T.text);
+  const entry = { id: Date.now(), slug:e.slug, title:e.title, type:e.examType, mode:'TASK', kind:e.skill==='WRITING'?'writing':'speaking', date:new Date().toISOString(), correct:0, total:0, score:'—', words, spent:Math.round((Date.now()-T.startedAt)/1000) };
+  const h = history(); h.unshift(entry); ls.set(ukey('history'), h.slice(0,100)); ls.set(ukey('draft:'+e.slug), null);
+  S.fb = { id:entry.id, text:T.text, words, spent:entry.spent, timeUp:!!timeUp, ai:null, loading:false, error:null };
+  S.task=null; S.view='feedback'; document.body.classList.remove('inroom'); render(); scrollTo(0,0);
+}
+const half = x => { if (x===null || x===undefined || x==='') return null; const n = Number(x); return Number.isFinite(n) ? Math.max(0, Math.min(9, Math.round(n*2)/2)) : null; };
+const strs = (a, n) => (Array.isArray(a) ? a : []).filter(x => typeof x==='string' && x.trim()).slice(0,n).map(x=>x.trim());
+function cleanAI(v){
+  if (!v || typeof v!=='object') throw new Error('bad');
+  const criteria = (Array.isArray(v.criteria)?v.criteria:[]).slice(0,4).map(c => ({ name:String(c?.name||''), band:half(c?.band), comment:String(c?.comment||'') })).filter(c=>c.name);
+  const scored = criteria.map(c=>c.band).filter(b=>b!==null);
+  const overall = half(v.overall) ?? (scored.length ? half(scored.reduce((a,b)=>a+b,0)/scored.length) : null);
+  if (overall===null || !criteria.length) throw new Error('bad');
+  return { overall, criteria, strengths:strs(v.strengths,3), improvements:strs(v.improvements,4),
+    corrections:(Array.isArray(v.corrections)?v.corrections:[]).slice(0,3).map(c=>({original:String(c?.original||''), better:String(c?.better||''), why:String(c?.why||'')})).filter(c=>c.original&&c.better),
+    improved:String(v.improvedParagraph||'') };
+}
+function aiPrompt(e, F){
+  const t = taskOf(e), Q = '"'.repeat(3);
+  if (e.skill==='WRITING') return `You are an experienced, strict but encouraging IELTS Writing examiner. Assess this IELTS Academic Writing ${t.part} response using the public IELTS band descriptors for: ${t.part==='Task 1'?'Task Achievement':'Task Response'}, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy. Bands use 0.5 steps from 0 to 9. Do not inflate. A response under ${t.minWords} words must be penalised as the descriptors require. Overall = average of the four criteria rounded to the nearest 0.5.
+
+TASK:
+${t.prompt}${t.chart?`\nCHART DATA (${t.chart.title}): `+t.chart.categories.map((c,i)=>`${c}: `+t.chart.series.map(s=>`${s.label} ${s.values[i]}${t.chart.unit}`).join(', ')).join('; '):''}
+
+CANDIDATE RESPONSE (${F.words} words):
+${Q}${F.text}${Q}
+
+Reply with JSON only, no other text:
+{"overall": number, "criteria": [{"name": string, "band": number, "comment": string (2 sentences, specific to this response)} x4],
+ "strengths": [2-3 short strings], "improvements": [3-4 short, actionable strings],
+ "corrections": [up to 3 {"original": exact phrase or sentence copied from the response, "better": corrected version, "why": short reason}],
+ "improvedParagraph": the response's weakest paragraph rewritten at about band 7.5, keeping the candidate's ideas}${aiLangNote()}`;
+  return `You are an experienced IELTS Speaking examiner. Below is a speech-to-text transcript of a candidate's Part 2 long turn. Transcripts lack punctuation and may contain recognition errors: do not penalise punctuation, spelling or obvious mis-hearings. Assess using the public IELTS Speaking band descriptors for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy (0.5 steps, 0 to 9, do not inflate). Pronunciation cannot be judged from text: include it with band null and a comment saying so. Overall = average of the three scored criteria rounded to the nearest 0.5. A very short answer (under about 120 words for two minutes) shows limited fluency.
+
+CUE CARD: ${t.prompt} You should say: ${t.bullets.join('; ')}; ${t.finale}
+
+TRANSCRIPT (${F.words} words, ${F.spent} seconds):
+${Q}${F.text}${Q}
+
+Reply with JSON only, no other text:
+{"overall": number, "criteria": [{"name": string, "band": number or null, "comment": string (2 sentences, specific)} x4],
+ "strengths": [2-3 short strings], "improvements": [3-4 short, actionable strings],
+ "corrections": [up to 3 {"original": exact words from the transcript, "better": a more natural or accurate way to say it, "why": short reason}],
+ "improvedParagraph": a band 7.5 version of the opening 3-4 sentences, keeping the candidate's ideas}${aiLangNote()}`;
+}
+async function runAI(){
+  const F = S.fb, s = CAP.sample; if (!s || F.loading) return;
+  F.loading = true; F.error = null; render();
+  try {
+    F.ai = cleanAI(await s.json(aiPrompt(S.exam, F), { modelTier:'default' }));
+    ls.set(ukey('history'), history().map(r => r.id===F.id ? {...r, score: F.ai.overall.toFixed(1)} : r));
+  } catch (err) {
+    F.error = err?.code==='rate_limited' ? 'Too many requests right now. Please try again in a minute.'
+      : err?.code==='not_granted' ? 'AI feedback was not allowed for this page. You can still compare your answer with the model answer below.'
+      : 'Feedback could not be generated this time. Please try again.';
+  }
+  F.loading = false; if (S.view==='feedback') render();
+}
+function feedbackView(){
+  const e=S.exam, F=S.fb, t=taskOf(e), writing=e.skill==='WRITING', A=F.ai;
+  const tooShort = F.words < (writing ? 30 : 15);
+  const checklist = writing
+    ? [t.part==='Task 1'?'An overview sentence states the main trends.':'Your position is clear in the introduction and conclusion.', t.part==='Task 1'?'Key numbers are compared, not just listed.':'Each body paragraph has one main idea with an example.','Linking words vary (however, as a result, in contrast).',`At least ${t.minWords} words.`]
+    : ['You covered every bullet point on the card.','You spoke for close to two minutes without long pauses.','You used a few precise words instead of very common ones.','You told the story in a clear order, with an example.'];
+  return topbar() + `<main class="wrap" style="max-width:980px"><a href="#test-${esc(e.slug)}" style="font-size:14px">← ${esc(e.title)}</a>
+  <h1 style="margin-top:10px">${A ? (A.overall>=7?'Strong answer':A.overall>=6?'Solid work, with clear next steps':'Good start, here is how to improve') : writing ? 'Essay submitted' : 'Answer submitted'}</h1>
+  ${F.timeUp?'<p class="note">Time ran out, so your answer was submitted automatically.</p>':''}
+  <div class="stats"><div class="card stat big"><div class="k">AI estimated band</div><div class="v">${A?A.overall.toFixed(1):'—'}</div></div>
+    <div class="card stat"><div class="k">Words</div><div class="v">${F.words}</div></div>
+    <div class="card stat"><div class="k">${writing?'Minimum':'Aim for'}</div><div class="v">${writing?t.minWords:'200+'}</div></div>
+    <div class="card stat"><div class="k">Time spent</div><div class="v">${clock(F.spent)}</div></div></div>
+  ${A ? `
+  <section class="crit">${A.criteria.map(c=>`<div class="card"><div class="k">${esc(c.name)}</div><div class="b">${c.band===null?'n/a':c.band.toFixed(1)}</div><p class="muted" style="margin:6px 0 0;font-size:15px">${esc(c.comment)}</p></div>`).join('')}</section>
+  <div class="dash">
+    <section class="card span6"><h2 style="font-size:20px">What worked</h2><ul>${A.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+    <section class="card span6"><h2 style="font-size:20px">Do this next time</h2><ul>${A.improvements.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+    ${A.corrections.length?`<section class="card span12"><h2 style="font-size:20px">Fix these sentences</h2>${A.corrections.map(c=>`<div class="fix"><del>${esc(c.original)}</del><br><ins>${esc(c.better)}</ins><div class="note">${esc(c.why)}</div></div>`).join('')}</section>`:''}
+    ${A.improved?`<section class="card span12"><h2 style="font-size:20px">${writing?'Your weakest paragraph, rewritten':'Your opening, at band 7.5'}</h2><p style="line-height:1.8;white-space:pre-line">${esc(A.improved)}</p></section>`:''}
+  </div><p class="note">AI estimates are for practice and can differ from an official examiner's score.${writing?'':' Pronunciation needs a human listener or audio analysis.'}</p>`
+  : `<section class="card" style="margin-top:4px">
+      ${tooShort ? `<p class="muted">Your answer is too short to score. ${writing?'Write a full response':'Speak for longer'} and try again.</p>`
+      : CAP.sample ? `<h2 style="font-size:20px">Get your band estimate</h2><p class="muted">AI reads your ${writing?'essay':'answer'} like an IELTS examiner: a band for each criterion, the sentences to fix, and a rewrite of your weakest part. It takes about 20 seconds.</p>
+        ${F.error?`<p class="err" role="alert">${esc(F.error)}</p>`:''}
+        <button class="btn primary" data-ai ${F.loading?'disabled':''}>${F.loading?'<span class="spin"></span> Scoring…':'Get AI feedback'}</button>`
+      : `<h2 style="font-size:20px">Check it yourself</h2><p class="muted">AI scoring runs when this page is opened on claude.ai. Meanwhile, check your answer against these points, then read the model answer below.</p>
+        <ul>${checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+    </section>`}
+  <details class="card" style="margin-top:16px" ${A?'':'open'}><summary style="cursor:pointer;font-weight:600;min-height:32px">Your ${writing?'essay':'answer'} (${F.words} words)</summary><p style="white-space:pre-line;line-height:1.8">${esc(F.text||'(empty)')}</p></details>
+  <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px">${writing?'Model answer':'How a band 7+ answer is built'}</summary><p style="white-space:pre-line;line-height:1.8">${esc(t.model)}</p></details>
+  ${t.followUps?`<section class="card" style="margin-top:12px"><h2 style="font-size:20px">Part 3: questions the examiner may ask next</h2><ul>${t.followUps.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`:''}
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn primary" href="#test-${esc(e.slug)}">Try again</a><a class="btn" href="#today">Back to Today</a></div></main>`;
+}
+
+/* ================= AI assistant, Contact, Promotions, Footer ================= */
+const CHAT = { open:false, msgs:[], busy:false, err:null };
+const chatRoot = document.createElement('div'); chatRoot.id = 'chatroot'; document.body.appendChild(chatRoot);
+const CHAT_SUGGEST_EN = ['Which test should I take next?', 'How is my progress?', 'Explain True / False / Not Given', 'Give me 5 useful words for an education essay'];
+const CHAT_SUGGEST_VI = ['Mình nên làm đề nào tiếp theo?', 'Tiến độ của mình thế nào?', 'Giải thích dạng True / False / Not Given', 'Cho mình 5 từ hay cho bài luận về giáo dục'];
+const FAQ = [
+  ['How is my band calculated?', 'Reading and Listening bands come from the number of correct answers, converted with a table like the one IELTS publishes. Writing and Speaking bands are AI estimates. All GoIELTS scores are practice estimates, not official results.'],
+  ['What does Practice mode do?', 'Practice lets you pick sections, choose a time limit (or none) and see the answer and explanation right after each question.'],
+  ['Where are my mistakes?', 'Every question you miss is saved in your Notebook. Open Notebook and tap "Retry these" to practise only those questions.'],
+  ['I found a problem or need help', 'Use the Contact page and choose a topic. Messages go to the GoIELTS team.'],
+];
+const plain = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.trim(); };
+
+const CHAT_TOOLS = [
+  { name:'search_tests', description:'Find practice tests in the GoIELTS library. All filters optional.',
+    inputSchema:{ type:'object', properties:{ examType:{type:'string', enum:['IELTS','TOEIC']}, skill:{type:'string', enum:['READING','LISTENING','WRITING','SPEAKING']}, query:{type:'string', description:'words in the title'} } },
+    execute: ({examType, skill, query}={}) => { const done = new Set(history().map(h=>h.slug));
+      return exams().filter(e => (!examType||e.examType===examType) && (!skill||e.skill===skill) && (!query||e.title.toLowerCase().includes(String(query).toLowerCase())))
+        .map(e => ({ slug:e.slug, title:e.title, examType:e.examType, skill:e.skill, minutes:e.durationMinutes, size:sizeLabel(e), alreadyTaken:done.has(e.slug) })); } },
+  { name:'open_test', description:'Open a test\'s page for the learner so they can start it. Use a slug from search_tests.',
+    inputSchema:{ type:'object', properties:{ slug:{type:'string'} }, required:['slug'] },
+    execute: ({slug}) => { if (!findExam(slug)) throw new Error('No test with that slug'); if (innerWidth < 768) { CHAT.open = false; } go('test-'+slug); return { opened:true }; } },
+  { name:'my_progress', description:'The learner\'s progress: tests taken, accuracy, streak, latest IELTS band, goal band, weakest question type, recent results.',
+    inputSchema:{ type:'object', properties:{} },
+    execute: () => { if (!user()) return { error:'The learner is not logged in.' }; const st = learnerStats();
+      return { name:user().name, testsTaken:st.tests, accuracyPercent:st.acc, streakDays:st.streak, latestIeltsBand: st.lastIelts ? st.lastIelts.score : null, goalBand:profile().goal,
+        weakestQuestionType: st.weak ? { type:label[st.weak[0]], accuracyPercent: Math.round(st.weak[1][0]/st.weak[1][1]*100) } : null,
+        recent: history().slice(0,5).map(r => ({ title:r.title, date:r.date.slice(0,10), score:r.score, correct:r.total?`${r.correct}/${r.total}`:undefined, kind:r.kind })) }; } },
+  { name:'my_mistakes', description:'Questions the learner got wrong (from their notebook), with the correct answer and explanation.',
+    inputSchema:{ type:'object', properties:{} },
+    execute: () => { if (!user()) return { error:'The learner is not logged in.' };
+      return notebook().slice(0,10).map(n => { const e = findExam(n.slug), q = e && allQ(e).find(q=>q.number===n.number); return q ? { test:e.title, question:plain(q.promptHtml), learnerAnswer:n.given.join(', ')||'(blank)', correctAnswer:q.correctAnswer.join(' / '), explanation:plain(q.explanationHtml) } : null; }).filter(Boolean); } },
+  { name:'start_weak_spot_drill', description:'Start a short untimed drill of the learner\'s weakest question type, with answers shown as they go.',
+    inputSchema:{ type:'object', properties:{} },
+    execute: () => { if (!user()) return { error:'The learner is not logged in.' }; const st = learnerStats(); if (!st.weak) return { error:'Not enough results yet to find a weak spot.' };
+      CHAT.open = false; drill(st.weak[0]); return { started: label[st.weak[0]] }; } },
+];
+function chatSystem(){
+  return `You are the GoIELTS study assistant, inside a practice website for IELTS and TOEIC learners (many are in Vietnam).
+- Reply in the learner's language (English or Vietnamese). Be warm, practical and brief: under 150 words unless they ask for more. Plain text; short "-" lists are fine; no tables.
+- Use the tools to look up tests, the learner's progress and mistakes, to open a test page, or to start a drill. Only recommend tests that search_tests returns.
+- GoIELTS scores are practice estimates. Never invent official IELTS rules, dates or fees; for those, point to ielts.org.
+- For accounts, payments, GoIELTS Pro or problems with the site, suggest the Contact page.
+- The site is currently shown in ${LANG==='vi'?'Vietnamese, so reply in Vietnamese unless the learner writes in English':'English'}.
+- The learner is ${user() ? 'logged in as ' + user().name : 'not logged in'}; they are currently on the "${S.view}" page.`;
+}
+function chatBubbles(){
+  return CHAT.msgs.map((m,i) => `<div class="bub ${m.role}" ${i===CHAT.msgs.length-1?'id="lastbub"':''}>${m.content ? esc(m.content) : '<span class="spin"></span>'}</div>`).join('');
+}
+function renderChat(){
+  if (['room','task'].includes(S.view)) { chatRoot.innerHTML = ''; return; }
+  if (!CHAT.open) { chatRoot.innerHTML = `<button class="fab" data-chat="open" aria-label="Ask the GoIELTS assistant"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><span>Ask AI</span></button>`; return; }
+  const ai = !!CAP.sample;
+  chatRoot.innerHTML = `<section class="chat" role="dialog" aria-label="GoIELTS assistant">
+    <header><div><b>GoIELTS assistant</b><div class="note" style="margin:0">${ai?'AI · can look up tests and your progress':'Quick answers'}</div></div><button class="btn sm ghost" data-chat="close" aria-label="Close assistant">✕</button></header>
+    <div class="msgs" id="msgs" aria-live="polite">
+      ${ai ? (CHAT.msgs.length ? chatBubbles() : `<div class="bub assistant">${LANG==='vi' ? `Chào${user()?' '+esc(user().name):''}! Hỏi mình bất cứ điều gì về IELTS, TOEIC hoặc kết quả của bạn nhé.` : `Hi${user()?' '+esc(user().name):''}! Ask me anything about IELTS or TOEIC, or about your results here.`}</div><div class="chips">${(LANG==='vi'?CHAT_SUGGEST_VI:CHAT_SUGGEST_EN).map(q=>`<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`)
+        : `${FAQ.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}<p class="note">The AI assistant works when this page is opened on claude.ai.</p>`}
+      ${CHAT.err?`<p class="err">${esc(CHAT.err)}</p>`:''}
+    </div>
+    ${ai ? `<form id="chatform" class="chatin"><textarea id="chatq" rows="1" placeholder="Ask a question…" aria-label="Your question" ${CHAT.busy?'disabled':''}></textarea><button class="btn primary sm" ${CHAT.busy?'disabled':''}>Send</button></form>` : ''}
+    <footer class="note">AI can make mistakes. Need a person? <a href="#contact" data-chat="close">Contact us</a></footer></section>`;
+  translate(chatRoot);
+  const m = document.getElementById('msgs'); if (m) m.scrollTop = m.scrollHeight;
+  if (ai && !CHAT.busy) document.getElementById('chatq')?.focus();
+}
+async function sendChat(text){
+  text = String(text||'').trim(); if (!text || CHAT.busy || !CAP.sample) return;
+  const past = CHAT.msgs.slice(-10).map(m => `${m.role==='user'?'Learner':'Assistant'}: ${m.content}`).join('\n');
+  CHAT.msgs.push({ role:'user', content:text }, { role:'assistant', content:'' }); CHAT.busy = true; CHAT.err = null; renderChat();
+  const last = CHAT.msgs[CHAT.msgs.length-1];
+  const input = `${chatSystem()}\n\n${past ? 'Conversation so far:\n'+past+'\n\n' : ''}Learner: ${text}\n\nReply as the assistant.`;
+  try {
+    const r = await CAP.sample(input, { tools: CHAT_TOOLS, cache:false, onText: ({text}) => { last.content = text; const b = document.getElementById('lastbub'); if (b) b.textContent = text; const m=document.getElementById('msgs'); if (m) m.scrollTop = m.scrollHeight; } });
+    last.content = r.text || last.content || '…';
+  } catch (err) {
+    CHAT.msgs.pop();
+    CHAT.err = err?.code==='rate_limited' ? 'The assistant is busy. Try again in a minute.' : err?.code==='not_granted' ? 'The assistant was not allowed on this page.' : 'Something went wrong. Please try again.';
+  }
+  CHAT.busy = false; renderChat();
+}
+chatRoot.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-chat],[data-ask]'); if (!b) return;
+  if (b.dataset.chat==='open') { CHAT.open = true; renderChat(); }
+  else if (b.dataset.chat==='close') { CHAT.open = false; renderChat(); }
+  else if (b.dataset.ask) sendChat(b.dataset.ask);
+});
+chatRoot.addEventListener('submit', ev => { ev.preventDefault(); const q = document.getElementById('chatq'); sendChat(q.value); });
+chatRoot.addEventListener('keydown', ev => { if (ev.target.id==='chatq' && ev.key==='Enter' && !ev.shiftKey) { ev.preventDefault(); sendChat(ev.target.value); } if (ev.key==='Escape') { CHAT.open=false; renderChat(); } });
+
+/* ---------- Contact ---------- */
+const TOPICS = ['A question about a test', 'My account', 'GoIELTS Pro', '30-day Band 7 plan', 'Report a problem', 'Something else'];
+function contactView(){
+  const u = user(), mine = ls.get(ukey('contact'), []);
+  return topbar() + `<main class="wrap" style="max-width:760px"><h1>Contact us</h1>
+  <p class="muted" style="margin:8px 0 18px">Questions about a test, your account or GoIELTS Pro? Send a message and the team replies by email. For quick answers, try <button class="btn sm ghost" data-openchat style="color:var(--accentInk);padding:0 4px;min-height:0">the AI assistant</button>.</p>
+  <form id="contactform" class="card" novalidate>
+    <div class="dash" style="margin:0"><div class="span6"><label class="l" for="cname" style="margin-top:0">Name</label><input id="cname" type="text" autocomplete="name" value="${esc(u?.name||'')}" required></div>
+    <div class="span6"><label class="l" for="cemail" style="margin-top:0">Email</label><input id="cemail" type="email" autocomplete="email" value="${esc(u?.email||'')}" required></div></div>
+    <label class="l" for="ctopic">Topic</label><select id="ctopic">${TOPICS.map(t=>`<option ${S.contactTopic===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <label class="l" for="cmsg">Message</label><textarea id="cmsg" rows="6" required placeholder="How can we help?"></textarea>
+    ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}${S.ok?`<p class="note" role="status" style="color:var(--ok);font-size:15px">${esc(S.ok)}</p>`:''}
+    <button class="btn primary" style="margin-top:14px">Send message</button>
+  </form>
+  <p class="note">Or email <b>support@goielts.com</b></p>
+  ${mine.length?`<h2 style="font-size:20px;margin:24px 0 8px">Your messages</h2><ul class="list card" style="padding:4px 18px">${mine.map(m=>`<li style="display:block"><div class="note" style="margin:0">${esc(when(m.at))} · ${esc(m.topic)} · ${m.delivered?'sent to the team':'saved on this device'}</div><div style="white-space:pre-line">${esc(m.text)}</div></li>`).join('')}</ul>`:''}
+  </main>`;
+}
+async function sendContact(){
+  const name = document.getElementById('cname').value.trim(), email = document.getElementById('cemail').value.trim(), topic = document.getElementById('ctopic').value, text = document.getElementById('cmsg').value.trim();
+  S.ok=''; S.err='';
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || text.length < 5) { S.err = 'Please add your name, a valid email and a message.'; render(); return; }
+  const msg = { name, email, topic, text, at:new Date().toISOString(), delivered:false };
+  try {
+    const db = await capUse('db'), u = await capUse('user'), uid = u && await u.id();
+    if (db && uid) {
+      const mine = ls.get(ukey('contact'), []).filter(m=>m.delivered).concat([{...msg, delivered:true}]);
+      await db.doc('messages/'+uid).set({ name, email, items: mine.map(({name,email,topic,text,at})=>({name,email,topic,text,at})) });
+      msg.delivered = true;
+    }
+  } catch { /* keep it on this device below */ }
+  const list = ls.get(ukey('contact'), []); list.unshift(msg); ls.set(ukey('contact'), list.slice(0,30));
+  S.ok = msg.delivered ? 'Thanks! Your message was sent. We usually reply within one working day.' : 'Saved on this device. In the demo, messages are not sent anywhere: please also email support@goielts.com. In the real app this form goes to the team\'s inbox.';
+  S.contactTopic = null; render();
+}
+async function inboxHtml(){
+  const u = await capUse('user'), db = await capUse('db');
+  if (!u || !db || !(await u.isOwner())) return '';
+  try {
+    const res = await db.collection('messages').get();
+    const docs = Array.isArray(res) ? res : (res?.docs || []);
+    const rows = docs.flatMap(d => { const v = typeof d?.data==='function' ? d.data() : (d?.data ?? d); return (v?.items||[]).map(i => i); }).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+    return `<h2 style="font-size:20px;margin:28px 0 8px">Contact inbox (${rows.length})</h2>${rows.length?`<ul class="list card" style="padding:4px 18px">${rows.map(r=>`<li style="display:block"><div class="note" style="margin:0">${esc(when(r.at))} · ${esc(r.topic)} · ${esc(r.name)} &lt;${esc(r.email)}&gt;</div><div style="white-space:pre-line">${esc(r.text)}</div></li>`).join('')}</ul>`:'<p class="muted">No messages yet.</p>'}`;
+  } catch { return '<p class="note">The inbox could not be loaded.</p>'; }
+}
+
+/* ---------- Promotions (GoIELTS's own offers, clearly labelled) ---------- */
+const PROMOS = [
+  { id:'pro', title:'GoIELTS Pro: unlimited AI Writing and Speaking feedback', text:'Every essay and answer scored on all four criteria, a weekly study plan, and full mock tests.', cta:'Ask about Pro', topic:'GoIELTS Pro' },
+  { id:'plan', title:'30-day Band 7 plan', text:'A guided month of short daily tests, drills on your weak spots and writing feedback.', cta:'Get the plan', topic:'30-day Band 7 plan' },
+];
+function promo(i){
+  const p = PROMOS[i % PROMOS.length], hidden = ls.get('promo-hidden', []);
+  if (hidden.includes(p.id)) return '';
+  return `<aside class="promo" aria-label="Promotion"><div><div class="k">Promotion</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>
+    <div class="chips"><button class="btn primary sm" data-promo="${esc(p.topic)}">${esc(p.cta)}</button><button class="btn sm ghost" data-hidepromo="${p.id}" aria-label="Hide this promotion">Hide</button></div></aside>`;
+}
+function siteFooter(){
+  return `<footer class="site"><div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center">
+    <b style="font-family:Fraunces,serif">Go<span style="color:var(--accent)">IELTS</span></b>
+    <a href="#library">Practice tests</a><a href="#contact">Contact</a><button class="btn sm ghost" data-openchat style="padding:0;min-height:0;color:var(--accentInk);font-weight:500">Ask AI</button>
+    <span class="note" style="margin:0 0 0 auto">Demo · Scores are practice estimates · IELTS is a trademark of its owners; GoIELTS is not affiliated.</span></div></footer>`;
+}
+
+
+/* ================= Dictionary ================= */
+// Starter entries written for GoIELTS (used offline and for instant results). Everything else comes from AI.
+const GLOSSARY = {
+  decline:{ ipaUK:'/dɪˈklaɪn/', ipaUS:'/dɪˈklaɪn/', entries:[{pos:'noun', cefr:'B2', definition:'a continuous decrease in the amount, quality or importance of something', vi:'sự suy giảm, sự sa sút', examples:['Night trains were in decline for decades.','a sharp decline in sales']},{pos:'verb', cefr:'B2', definition:'to become smaller, weaker or less important', vi:'giảm, suy giảm; từ chối (lịch sự)', examples:['Bus use declined after 2010.']}], collocations:['sharp decline','in decline','decline steadily'], synonyms:['decrease','fall','drop'], tip:'In Writing Task 1, "declined sharply / gradually" is a precise way to describe a falling line.' },
+  revival:{ ipaUK:'/rɪˈvaɪvl/', ipaUS:'/rɪˈvaɪvl/', entries:[{pos:'noun', cefr:'C1', definition:'the process of becoming popular, active or important again', vi:'sự phục hưng, sự hồi sinh', examples:['The revival of night trains surprised many experts.']}], collocations:['enjoy a revival','economic revival'], synonyms:['comeback','resurgence'], tip:'Useful in Task 2 for trends: "Cycling is enjoying a revival in many cities."' },
+  infrastructure:{ ipaUK:'/ˈɪnfrəstrʌktʃə(r)/', ipaUS:'/ˈɪnfrəstrʌktʃər/', entries:[{pos:'noun', cefr:'C1', definition:'the basic systems and services a country or organization needs, such as transport, power and water', vi:'cơ sở hạ tầng', examples:['Governments should invest in rail infrastructure.']}], collocations:['public infrastructure','invest in infrastructure','transport infrastructure'], synonyms:['facilities','public works'], tip:'A high-value word for Task 2 topics on cities, transport and government spending.' },
+  bottleneck:{ ipaUK:'/ˈbɒtlnek/', ipaUS:'/ˈbɑːtlnek/', entries:[{pos:'noun', cefr:'C1', definition:'a problem or point that slows down progress', vi:'điểm nghẽn, nút thắt', examples:['A shortage of carriages is the main bottleneck.']}], collocations:['a major bottleneck','create a bottleneck'], synonyms:['obstacle','hold-up'], tip:'' },
+  persevere:{ ipaUK:'/ˌpɜːsɪˈvɪə(r)/', ipaUS:'/ˌpɜːrsəˈvɪr/', entries:[{pos:'verb', cefr:'C1', definition:'to keep trying to do something difficult', vi:'kiên trì, bền bỉ', examples:['I persevered even when I kept failing.']}], collocations:['persevere with something'], synonyms:['keep going','persist'], tip:'Great for Speaking Part 2 stories about learning a skill.' },
+  plateau:{ ipaUK:'/ˈplætəʊ/', ipaUS:'/plæˈtoʊ/', entries:[{pos:'noun', cefr:'C1', definition:'a period when there is little or no progress after a time of growth', vi:'giai đoạn chững lại', examples:['My score hit a plateau at 6.0.']},{pos:'verb', cefr:'C1', definition:'to stop increasing and stay at the same level', vi:'chững lại, đi ngang', examples:['Car use plateaued in the 2010s.']}], collocations:['reach a plateau','hit a plateau'], synonyms:['level off','stabilise'], tip:'In Task 1, "levelled off / plateaued" describes a flat line after a rise.' },
+  compulsory:{ ipaUK:'/kəmˈpʌlsəri/', ipaUS:'/kəmˈpʌlsəri/', entries:[{pos:'adjective', cefr:'B2', definition:'required by a rule or law', vi:'bắt buộc', examples:['Should some courses be compulsory for all students?']}], collocations:['compulsory course','make something compulsory'], synonyms:['mandatory','required','obligatory'], tip:'Use it instead of repeating "required" in education essays.' },
+  commute:{ ipaUK:'/kəˈmjuːt/', ipaUS:'/kəˈmjuːt/', entries:[{pos:'verb', cefr:'B2', definition:'to travel regularly between home and work', vi:'đi lại (giữa nhà và nơi làm việc)', examples:['Most people commute by bus.']},{pos:'noun', cefr:'B2', definition:'the journey to and from work', vi:'quãng đường đi làm', examples:['a long commute']}], collocations:['daily commute','commute to work'], synonyms:['travel to work'], tip:'' },
+  significant:{ ipaUK:'/sɪɡˈnɪfɪkənt/', ipaUS:'/sɪɡˈnɪfɪkənt/', entries:[{pos:'adjective', cefr:'B2', definition:'large or important enough to have an effect or be noticed', vi:'đáng kể, quan trọng', examples:['a significant rise in cycling']}], collocations:['significant increase','statistically significant'], synonyms:['considerable','substantial','notable'], tip:'Pair with numbers in Task 1: "a significant rise of 13 percentage points".' },
+  consequently:{ ipaUK:'/ˈkɒnsɪkwəntli/', ipaUS:'/ˈkɑːnsəkwentli/', entries:[{pos:'adverb', cefr:'B2', definition:'as a result', vi:'do đó, vì vậy', examples:['Fares rose; consequently, fewer people took the train.']}], collocations:[], synonyms:['as a result','therefore'], tip:'Vary your linking words: as a result, therefore, consequently.' },
+};
+const dictKey = w => String(w||'').trim().toLowerCase().replace(/[^a-z' -]/g,'').slice(0,40);
+function cleanEntry(v, word){
+  if (!v || typeof v!=='object') throw new Error('bad');
+  const entries = (Array.isArray(v.entries)?v.entries:[]).slice(0,4).map(e => ({ pos:String(e?.pos||''), cefr:String(e?.cefr||''), definition:String(e?.definition||''), vi:String(e?.vi||''), examples:strs(e?.examples,3) })).filter(e=>e.definition);
+  if (!entries.length) throw new Error('bad');
+  return { word, ipaUK:String(v.ipaUK||''), ipaUS:String(v.ipaUS||''), entries, collocations:strs(v.collocations,6), synonyms:strs(v.synonyms,6), tip:String(v.tip||''), ai:true };
+}
+async function lookup(raw, key='dict'){
+  const word = dictKey(raw); if (!word) return;
+  const D = S[key] = { word, loading:true, entry:null, error:null }; render();
+  const cache = ls.get('dict-cache', {});
+  let entry = GLOSSARY[word] ? { word, ...GLOSSARY[word] } : cache[word];
+  if (!entry && CAP.sample) {
+    try {
+      const v = await CAP.sample.json(`You are a learner's dictionary for Vietnamese students of English (IELTS/TOEIC level). Write an original entry (do not copy any published dictionary) for the English word or phrase: "${word}".
+If it is not a real English word, reply {"entries":[]}.
+Reply with JSON only:
+{"ipaUK": "/…/", "ipaUS": "/…/", "entries": [up to 3 {"pos": "noun|verb|adjective|adverb|phrase…", "cefr": "A1-C2", "definition": "simple English definition", "vi": "nghĩa tiếng Việt ngắn gọn", "examples": [2 natural example sentences]}],
+ "collocations": [up to 5], "synonyms": [up to 5], "tip": "one short tip on using it in IELTS Writing or Speaking, or empty"}`, { modelTier:'quick' });
+      entry = cleanEntry(v, word);
+      cache[word] = entry; const keys = Object.keys(cache); if (keys.length > 200) delete cache[keys[0]]; ls.set('dict-cache', cache);
+    } catch (err) { D.error = err?.code==='rate_limited' ? 'The dictionary is busy. Try again in a minute.' : err?.message==='bad' ? 'No entry found. Check the spelling.' : 'Lookup failed. Try again.'; }
+  } else if (!entry) D.error = 'Full lookups use AI, which runs when this page is opened on claude.ai. Use the dictionary links below meanwhile.';
+  D.loading = false; D.entry = entry || null;
+  const hist = ls.get('dict-recent', []).filter(w=>w!==word); hist.unshift(word); ls.set('dict-recent', hist.slice(0,12));
+  render();
+}
+function sayWord(w){
+  if (CAP.tts) { CAP.tts.speak(w, { language:'en' }).catch(()=>{}); return; }
+  try { const u = new SpeechSynthesisUtterance(w); u.lang='en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { toast('Audio is not available in this browser.'); }
+}
+const myWords = () => ls.get(ukey('words'), []);
+const lt = (en, vi) => LANG==='vi' ? vi : en;
+function entryHtml(D, compact){
+  const w = D.word, E = D.entry, enc = encodeURIComponent(w.replace(/ /g,'-'));
+  const links = `<div class="chips dlinks"><span class="note" style="margin:0">${lt('Also see:','Xem thêm:')}</span>
+    <a class="chip" href="https://www.oxfordlearnersdictionaries.com/definition/english/${enc}" target="_blank" rel="noopener">Oxford Learner's</a>
+    <a class="chip" href="https://dictionary.cambridge.org/dictionary/english/${enc}" target="_blank" rel="noopener">Cambridge</a>
+    <a class="chip" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/${enc}" target="_blank" rel="noopener">Cambridge Anh–Việt</a></div>`;
+  if (D.loading) return `<div class="card dentry"><span class="spin"></span> <span class="muted">${lt('Looking up','Đang tra')} “${esc(w)}”…</span></div>`;
+  if (!E) return `<div class="card dentry"><h2 style="font-size:28px">${esc(w)}</h2>${D.error?`<p class="muted">${esc(D.error)}</p>`:''}${links}</div>`;
+  const saved = myWords().some(x=>x.word===w);
+  return `<article class="card dentry" data-noi18n>
+    <div class="dhead"><h2 style="font-size:clamp(28px,4vw,36px)">${esc(w)}</h2>
+      <button class="btn sm" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">▶ UK ${esc(E.ipaUK)}</button>${E.ipaUS&&E.ipaUS!==E.ipaUK?`<span class="note" style="margin:0">US ${esc(E.ipaUS)}</span>`:''}
+      ${user()?`<button class="btn sm ${saved?'':'dark'}" data-saveword="${esc(w)}" style="margin-left:auto">${saved?lt('Saved ✓','Đã lưu ✓'):lt('Save word','Lưu từ')}</button>`:''}</div>
+    ${E.entries.map(x=>`<div class="sense"><div class="pos"><i>${esc(x.pos)}</i>${x.cefr?` <span class="cefr">${esc(x.cefr)}</span>`:''}</div>
+      <p style="margin:6px 0 2px;font-size:17px">${esc(x.definition)}</p><p class="vi"><span class="vitag">VI</span> ${esc(x.vi)}</p>
+      ${x.examples.length?`<ul class="ex">${x.examples.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+    ${compact?'':`${E.collocations.length?`<p><b>${lt('Collocations','Cụm từ hay đi kèm')}:</b> ${E.collocations.map(esc).join(' · ')}</p>`:''}${E.synonyms.length?`<p><b>${lt('Synonyms','Từ đồng nghĩa')}:</b> ${E.synonyms.map(s=>`<button class="linkish" data-lookup="${esc(s)}">${esc(s)}</button>`).join(' · ')}</p>`:''}
+    ${E.tip?`<p class="tipbox"><b>${lt('IELTS tip:','Mẹo IELTS:')}</b> ${esc(E.tip)}</p>`:''}`}
+    ${E.ai?`<p class="note">${lt('Entry written by AI for GoIELTS. Check important words in a published dictionary.','Mục từ do AI soạn cho GoIELTS. Hãy kiểm tra các từ quan trọng trong từ điển đã xuất bản.')}</p>`:''}
+    ${links}</article>`;
+}
+function dictView(){
+  const recent = ls.get('dict-recent', []), words = myWords();
+  return topbar() + `<main class="wrap" style="max-width:860px"><h1>Dictionary</h1>
+  <p class="muted" style="margin:8px 0 16px">English meanings, Vietnamese translations, pronunciation and IELTS tips. Tip: in Practice mode and on result pages, double-click any word to look it up.</p>
+  <form id="dictform" class="chips" role="search"><input type="search" id="dq" placeholder="Type a word, e.g. infrastructure" value="${esc(S.dict?.word||'')}" aria-label="Word to look up" style="flex:1 1 240px" autocomplete="off"><button class="btn primary">Look up</button></form>
+  ${recent.length?`<div class="chips" style="margin-top:10px"><span class="note" style="margin:0">Recent:</span>${recent.map(w=>`<button class="chip" data-lookup="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}
+  <div style="margin-top:18px">${S.dict ? entryHtml(S.dict) : `<div class="card"><p class="muted" style="margin:0 0 10px">Try one of these IELTS words:</p><div class="chips">${Object.keys(GLOSSARY).map(w=>`<button class="chip" data-lookup="${w}">${w}</button>`).join('')}</div></div>`}</div>
+  <h2 style="font-size:22px;margin:28px 0 10px">My words${words.length?` (${words.length})`:''}</h2>
+  ${words.length ? `<div class="grid">${words.map((x,i)=>`<button class="card flash ${S.flip===i?'on':''}" data-flip="${i}" aria-label="Flashcard for ${esc(x.word)}"><span class="fw">${esc(x.word)}</span><span class="fb2">${esc(x.vi)}<br><span class="note">${esc(x.definition)}</span></span></button>`).join('')}</div>
+    <p class="note">Tap a card to flip it. <button class="linkish" data-clearwords>Clear my words</button></p>`
+  : `<p class="muted">${user()?'Words you save appear here as flashcards.':'Log in to save words as flashcards.'}</p>`}
+  </main>`;
+}
+function dictPopup(){
+  if (!S.pop) return '';
+  return `<div class="modal" role="dialog" aria-modal="true" aria-label="Dictionary"><div style="width:min(560px,100%);max-height:85dvh;overflow:auto">${entryHtml(S.pop, true)}
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" data-dictfull="${esc(S.pop.word)}">Open in Dictionary</button><button class="btn dark" data-closepop>Close</button></div></div></div>`;
+}
+function popLookup(word){ const w = dictKey(word); if (w && w.length > 1) lookup(w, 'pop'); }
+
+/* ================= Blog (original GoIELTS articles, English + Vietnamese) ================= */
+const POSTS = [
+ { slug:'ielts-roadmap-45-to-65', cat:{en:'Study roadmap', vi:'Lộ trình học'}, minutes:7, date:'2026-11-20',
+   title:{ en:'From band 4.5 to 6.5 in 6 months: a week-by-week IELTS plan', vi:'Lộ trình IELTS từ 4.5 lên 6.5 trong 6 tháng' },
+   summary:{ en:'A realistic plan for busy students: about 90 minutes a day, built around your weakest skill.', vi:'Kế hoạch thực tế cho người bận rộn: khoảng 90 phút mỗi ngày, xoay quanh kỹ năng yếu nhất của bạn.' },
+   body:{
+    en:[['p','Going from 4.5 to 6.5 means roughly one band every two months. That is achievable if you study a little every day and measure progress honestly. Here is the plan we recommend.'],
+        ['h','Month 1: Foundation'],['ul',['Take one full Reading and one Listening test to get a starting band.','Grammar: 20 minutes a day on tenses, articles and sentence structure.','Learn 10 topic words a day and save them in your word list.']],
+        ['h','Months 2–3: Skills'],['ul',['Reading: one passage a day in Practice mode with answers shown, then review every mistake.','Listening: one section a day; read the transcript afterwards and note words you missed.','Writing: one Task 2 essay a week with AI feedback; rewrite it using the corrections.']],
+        ['h','Months 4–5: Exam technique'],['ul',['Switch to Full test mode with the real timer, twice a week.','Speaking: record a Part 2 answer every two days and fix the three sentences the feedback points out.','Use the weak-spot drill on your lowest question type every weekend.']],
+        ['h','Month 6: Mock tests'],['ul',['One full mock test each week, in the same conditions as the real exam.','Revise your mistakes notebook instead of learning new material.','Sleep well before the test. Tired brains read slowly.']],
+        ['p','Track your band on the Today page. If it stops rising for three weeks, change one thing: more Writing feedback, or more Listening with transcripts.']],
+    vi:[['p','Từ 4.5 lên 6.5 nghĩa là tăng khoảng một band mỗi hai tháng. Điều này hoàn toàn làm được nếu bạn học đều mỗi ngày và đo tiến bộ một cách trung thực. Đây là lộ trình chúng tôi gợi ý.'],
+        ['h','Tháng 1: Nền tảng'],['ul',['Làm một đề Reading và một đề Listening đầy đủ để biết band khởi điểm.','Ngữ pháp: 20 phút mỗi ngày cho các thì, mạo từ và cấu trúc câu.','Học 10 từ theo chủ đề mỗi ngày và lưu vào danh sách Từ của tôi.']],
+        ['h','Tháng 2–3: Kỹ năng'],['ul',['Reading: mỗi ngày một bài ở chế độ Luyện tập có hiện đáp án, sau đó xem lại mọi câu sai.','Listening: mỗi ngày một phần; đọc lời thoại sau khi nghe và ghi lại từ bị bỏ lỡ.','Writing: mỗi tuần một bài Task 2 được AI chấm; viết lại bài theo các câu đã sửa.']],
+        ['h','Tháng 4–5: Kỹ thuật làm bài'],['ul',['Chuyển sang chế độ Thi thật với đồng hồ thật, hai lần mỗi tuần.','Speaking: hai ngày một lần ghi âm câu trả lời Part 2 và sửa ba câu mà nhận xét chỉ ra.','Cuối tuần dùng Luyện điểm yếu cho dạng câu hỏi bạn làm kém nhất.']],
+        ['h','Tháng 6: Thi thử'],['ul',['Mỗi tuần một đề thi thử đầy đủ, trong điều kiện giống kỳ thi thật.','Ôn sổ lỗi sai thay vì học kiến thức mới.','Ngủ đủ trước ngày thi. Não mệt sẽ đọc chậm.']],
+        ['p','Theo dõi band của bạn ở trang Hôm nay. Nếu band không tăng trong ba tuần, hãy thay đổi một điều: thêm bài Writing được chấm, hoặc nghe nhiều hơn kèm lời thoại.']] } },
+ { slug:'toeic-roadmap-450-to-750', cat:{en:'Study roadmap', vi:'Lộ trình học'}, minutes:5, date:'2026-11-18',
+   title:{ en:'TOEIC 450 to 750 in 12 weeks', vi:'Lộ trình TOEIC 450 lên 750 trong 12 tuần' },
+   summary:{ en:'Part 5 grammar first, then reading speed, then full timed tests.', vi:'Ngữ pháp Part 5 trước, rồi tốc độ đọc, rồi làm đề tính giờ.' },
+   body:{
+    en:[['h','Weeks 1–4: Grammar for Part 5'],['ul',['Do one Part 5 mini test a day; most points here come from word forms, prepositions and connectors.','Write every wrong answer in your notebook with the rule in your own words.']],
+        ['h','Weeks 5–8: Speed'],['ul',['Part 5 target: under 30 seconds per question.','Read short business emails and notices daily to get used to TOEIC vocabulary.']],
+        ['h','Weeks 9–12: Full tests'],['ul',['Two timed tests a week; review mistakes the same day.','Skip a hard question after 40 seconds and come back to it later.']]],
+    vi:[['h','Tuần 1–4: Ngữ pháp cho Part 5'],['ul',['Mỗi ngày làm một đề Part 5 ngắn; phần lớn điểm ở đây đến từ từ loại, giới từ và từ nối.','Ghi mọi câu sai vào sổ lỗi sai kèm quy tắc theo cách hiểu của bạn.']],
+        ['h','Tuần 5–8: Tốc độ'],['ul',['Mục tiêu Part 5: dưới 30 giây mỗi câu.','Đọc email và thông báo công việc ngắn mỗi ngày để quen từ vựng TOEIC.']],
+        ['h','Tuần 9–12: Làm đề đầy đủ'],['ul',['Hai đề tính giờ mỗi tuần; xem lại lỗi sai ngay trong ngày.','Bỏ qua câu khó sau 40 giây và quay lại sau.']]] } },
+ { slug:'books-to-improve-english', cat:{en:'Books', vi:'Sách'}, minutes:6, date:'2026-11-15',
+   title:{ en:'Books worth buying to improve your English and IELTS score', vi:'Sách nên có để nâng trình tiếng Anh và điểm IELTS' },
+   summary:{ en:'Official practice tests, a grammar classic, vocabulary builders and easy reading for daily practice.', vi:'Đề luyện chính thức, một cuốn ngữ pháp kinh điển, sách từ vựng và sách đọc dễ để luyện mỗi ngày.' },
+   body:{
+    en:[['p','You do not need many books. Pick one from each group below and finish it.'],
+        ['h','Official practice tests'],['ul',['Cambridge IELTS (Cambridge University Press): a long-running series of authentic past papers with answer keys. Use the newest volumes for full mock tests.','The Official Cambridge Guide to IELTS: explains each part of the test with practice tasks.','For TOEIC: the official practice books from ETS, the organisation that makes the test.']],
+        ['h','Grammar'],['ul',['English Grammar in Use by Raymond Murphy (intermediate) or Advanced Grammar in Use: short explanations on the left page, exercises on the right. One unit a day is plenty.']],
+        ['h','Vocabulary'],['ul',['Collins Vocabulary for IELTS: words organised by common IELTS topics.','Oxford Word Skills: vocabulary in context, good for building collocations.']],
+        ['h','Easy reading for daily practice'],['ul',['Graded readers such as Oxford Bookworms or Penguin Readers: real stories written at your level. Reading 15 minutes a day for pleasure improves speed more than any trick.']],
+        ['p','Buy books from official sellers so you get the audio files and answer keys.']],
+    vi:[['p','Bạn không cần nhiều sách. Chọn một cuốn ở mỗi nhóm dưới đây và học hết cuốn đó.'],
+        ['h','Đề luyện chính thức'],['ul',['Cambridge IELTS (Cambridge University Press): bộ sách đề thi thật nhiều tập, có đáp án. Dùng các tập mới nhất để thi thử.','The Official Cambridge Guide to IELTS: giải thích từng phần của bài thi kèm bài luyện.','Với TOEIC: sách luyện chính thức của ETS, tổ chức ra đề TOEIC.']],
+        ['h','Ngữ pháp'],['ul',['English Grammar in Use của Raymond Murphy (trung cấp) hoặc Advanced Grammar in Use: trang trái giải thích ngắn, trang phải bài tập. Mỗi ngày một bài là đủ.']],
+        ['h','Từ vựng'],['ul',['Collins Vocabulary for IELTS: từ vựng theo các chủ đề hay gặp trong IELTS.','Oxford Word Skills: từ vựng trong ngữ cảnh, tốt để học cụm từ (collocation).']],
+        ['h','Sách đọc dễ để luyện mỗi ngày'],['ul',['Sách đọc phân cấp như Oxford Bookworms hoặc Penguin Readers: truyện thật viết theo trình độ của bạn. Đọc 15 phút mỗi ngày giúp đọc nhanh hơn mọi mẹo.']],
+        ['p','Hãy mua sách ở nơi bán chính hãng để có file nghe và đáp án.']] } },
+ { slug:'free-english-materials', cat:{en:'Free materials', vi:'Tài liệu miễn phí'}, minutes:4, date:'2026-11-10',
+   title:{ en:'The best free materials for IELTS and everyday English', vi:'Tài liệu miễn phí tốt nhất cho IELTS và tiếng Anh hằng ngày' },
+   summary:{ en:'Official sample tests, short daily listening and real conversations, all free.', vi:'Đề mẫu chính thức, bài nghe ngắn hằng ngày và hội thoại thật, tất cả miễn phí.' },
+   body:{
+    en:[['h','Official IELTS practice'],['ul',['ielts.org: free sample questions for every part of the test.','British Council (takeielts.britishcouncil.org) and IDP (ielts.idp.com): free practice tests, tips and webinars.']],
+        ['h','Daily listening'],['ul',['BBC Learning English: short programmes such as 6 Minute English, with transcripts.','VOA Learning English: news read at a slower speed.','TED Talks: turn on English subtitles, then watch again without them.']],
+        ['h','How to use them'],['ul',['Listen once without the transcript, then once with it, and save five new words to your word list.','Shadowing: repeat a sentence right after the speaker to practise rhythm for Speaking.']]],
+    vi:[['h','Luyện IELTS chính thức'],['ul',['ielts.org: câu hỏi mẫu miễn phí cho mọi phần thi.','British Council (takeielts.britishcouncil.org) và IDP (ielts.idp.com): đề luyện, mẹo và hội thảo trực tuyến miễn phí.']],
+        ['h','Nghe mỗi ngày'],['ul',['BBC Learning English: chương trình ngắn như 6 Minute English, có lời thoại.','VOA Learning English: tin tức đọc chậm.','TED Talks: bật phụ đề tiếng Anh, sau đó xem lại không phụ đề.']],
+        ['h','Cách dùng'],['ul',['Nghe một lần không xem lời thoại, rồi nghe lại có lời thoại, và lưu năm từ mới vào Từ của tôi.','Shadowing: nhắc lại câu ngay sau người nói để luyện ngữ điệu cho Speaking.']]] },
+   links:[['ielts.org','https://ielts.org'],['British Council LearnEnglish','https://learnenglish.britishcouncil.org'],['BBC Learning English','https://www.bbc.co.uk/learningenglish'],['VOA Learning English','https://learningenglish.voanews.com'],['TED','https://www.ted.com']] },
+];
+const L = o => (o && (o[LANG] || o.en)) || '';
+function blogView(){
+  return topbar() + `<main class="wrap"><h1>Blog</h1><p class="muted" style="margin:8px 0 20px">Study roadmaps, book picks and free materials from the GoIELTS team.</p>
+  <div class="grid">${POSTS.map(p=>`<article class="card t post"><div class="tag" style="color:var(--accentInk)" data-noi18n>${esc(L(p.cat))}</div>
+    <h2 style="font-size:21px;margin:8px 0" data-noi18n>${esc(L(p.title))}</h2><p class="muted" style="margin:0 0 14px" data-noi18n>${esc(L(p.summary))}</p>
+    <div class="meta" style="margin:0 0 12px"><span>${p.minutes} min read</span><span>${esc(new Date(p.date).toLocaleDateString(LANG==='vi'?'vi-VN':undefined,{dateStyle:'medium'}))}</span></div>
+    <a class="btn" href="#post-${p.slug}">Read</a></article>`).join('')}</div>
+  ${promo(1)}</main>`;
+}
+function postView(){
+  const p = S.post, blocks = L(p.body);
+  return topbar() + `<main class="wrap" style="max-width:760px"><a href="#blog" style="font-size:14px">← Blog</a>
+  <article class="postbody" style="margin-top:12px"><div class="tag" style="color:var(--accentInk)">${esc(L(p.cat))} · ${p.minutes} ${LANG==='vi'?'phút đọc':'min read'}</div>
+  <h1 style="margin:10px 0 16px">${esc(L(p.title))}</h1>
+  ${blocks.map(([t,v]) => t==='h' ? `<h2 style="font-size:22px;margin:26px 0 8px">${esc(v)}</h2>` : t==='ul' ? `<ul class="plist">${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : `<p style="line-height:1.8">${esc(v)}</p>`).join('')}
+  ${p.links?`<p><b>${LANG==='vi'?'Liên kết':'Links'}:</b> ${p.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>`:''}
+  <p class="note">${LANG==='vi'?'Mẹo: nhấp đúp vào một từ để tra nghĩa.':'Tip: double-click any word to look it up.'}</p></article>
+  <div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span><b>Put it into practice</b><br><span class="muted">Take a free test and get your band in minutes.</span></span><a class="btn primary" href="#library">Practice tests</a></div>
+  </main>`;
+}
+function moreView(){
+  const u = user();
+  const links = [['history','Results'],['dictionary','Dictionary'],['blog','Blog'],['contact','Contact'], ...(u?.admin?[['admin','Admin']]:[])];
+  return topbar() + `<main class="wrap" style="max-width:560px"><h1>More</h1>
+  <ul class="list card" style="padding:4px 18px;margin-top:16px">${links.map(([h,l])=>`<li><a href="#${h}" style="font-size:17px;text-decoration:none;color:var(--ink);flex:1;min-height:40px;display:flex;align-items:center">${l}</a><span class="muted">›</span></li>`).join('')}</ul>
+  <div class="card" style="margin-top:16px;display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span>Language</span>${langBtn()}</div><div style="display:flex;justify-content:space-between;align-items:center"><span>Theme</span>${themeBtn()}</div></div>
+  ${u?`<button class="btn" data-logout style="width:100%;margin-top:16px">Log out</button>`:''}</main>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const act = document.activeElement, focusFill = act?.dataset?.fill, pos = act?.selectionStart, searching = act?.id==='search', focusId = ['answer','notes'].includes(act?.id) ? act.id : null;
+  const panes = [...document.querySelectorAll('.pane')].map(p=>p.scrollTop);
+  const views = { dictionary:dictView, blog:blogView, post:postView, more:moreView, task:taskView, feedback:feedbackView, contact:contactView, room, result, history:historyView, detail, login:auth, admin:adminView, notebook:notebookView, today, library };
+  app.innerHTML = (views[S.view] || library)();
+  document.querySelectorAll('.pane').forEach((p,i)=>{ if(panes[i]) p.scrollTop = panes[i]; });
+  if (focusFill){ const el = document.querySelector(`[data-fill="${focusFill}"]`); if(el && !el.disabled){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch{} } }
+  if (focusId){ const el=document.getElementById(focusId); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch{} } }
+  if (searching){ const s=document.getElementById('search'); if(s){ s.focus(); s.setSelectionRange(s.value.length,s.value.length); } }
+  if (!['room','task'].includes(S.view)) app.insertAdjacentHTML('beforeend', siteFooter());
+  app.insertAdjacentHTML('beforeend', dictPopup());
+  if (S.view==='history') drawTrend();
+  if (S.view==='task' && S.task) updateCount();
+  if (S.view==='admin') inboxHtml().then(h => { const el=document.getElementById('inbox'); if (el) el.innerHTML = h; });
+  renderChat();
+  translate(app);
+}
+function drawTrend(){
+  const fig = document.getElementById('trend'); if(!fig) return;
+  const pts = history().filter(r=>r.total>0).slice().reverse().map(r => Math.round(r.correct/r.total*100));
+  const draw = () => { const W=fig.clientWidth, H=fig.clientHeight, p=24, x=i=>pts.length===1?W/2:p+i*(W-p-8)/(pts.length-1), y=v=>H-14-(v/100)*(H-28);
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy per test over time">${[0,50,100].map(v=>`<line x1="${p}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+4}" font-size="11" fill="var(--faint)">${v}%</text>`).join('')}
+      <polyline fill="none" stroke="#e4572e" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#e4572e"><title>${v}%</title></circle>`).join('')}</svg>`; };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(fig);
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click', ev => {
+  const mk = ev.target.closest('mark');
+  if (mk && S.view==='room'){ const box = mk.closest('.ptext'); mk.replaceWith(...mk.childNodes); box.normalize(); S.attempt.ph[box.dataset.sec]=box.innerHTML; saveOpen(); return; }
+  const qEl = ev.target.closest('.q'); if (qEl && S.view==='room' && !ev.target.closest('button,input,label')) { S.cur=Number(qEl.dataset.q); render(); return; }
+  const t = ev.target.closest('button'); if(!t) return;
+  const d = t.dataset;
+  if ('themeNext' in d){ const t = THEMES[(THEMES.indexOf(ls.get('theme','system'))+1)%3]; ls.set('theme', t); applyTheme(t); render(); toast(t==='system'?'Theme follows your device':t==='dark'?'Dark mode':'Light mode'); return; }
+  if ('lang' in d){ setLang(LANG==='vi'?'en':'vi'); return; }
+  if (d.lookup){ if (S.view==='dictionary') lookup(d.lookup); else popLookup(d.lookup); return; }
+  if (d.say){ sayWord(d.say); return; }
+  if (d.saveword){ const D = S.pop?.word===d.saveword ? S.pop : S.dict; const E = D?.entry; if (!E) return; const list = myWords(); if (!list.some(x=>x.word===d.saveword)) { list.unshift({ word:d.saveword, vi:E.entries[0].vi, definition:E.entries[0].definition }); ls.set(ukey('words'), list.slice(0,300)); toast('Saved to My words'); } render(); return; }
+  if (d.flip!==undefined){ S.flip = S.flip===Number(d.flip) ? null : Number(d.flip); render(); return; }
+  if ('clearwords' in d){ ls.set(ukey('words'), []); render(); return; }
+  if ('closepop' in d){ S.pop=null; render(); return; }
+  if (d.dictfull){ S.pop=null; go('dictionary'); lookup(d.dictfull); return; }
+  if ('tsubmit' in d){ if (S.task) submitTask(false); return; }
+  if ('prep' in d){ const t=taskOf(S.exam); S.task.phase='prep'; S.task.prepEndsAt=Date.now()+t.prepSeconds*1000; saveDraft(); render(); return; }
+  if ('skipprep' in d){ S.task.phase='speak'; S.task.prepEndsAt=null; render(); return; }
+  if ('mic' in d){ if (S.task.listening) stopListening(); else startListening(); return; }
+  if ('examiner' in d){ const t=taskOf(S.exam); CAP.tts?.speak(`${t.prompt} You should say: ${t.bullets.join('; ')}; ${t.finale} You have one minute to prepare.`, {voice:'glassy', language:'en'}).catch(()=>{}); return; }
+  if ('ai' in d){ runAI(); return; }
+  if ('openchat' in d){ CHAT.open = true; renderChat(); return; }
+  if (d.promo){ S.contactTopic = d.promo; S.ok=''; go('contact'); return; }
+  if (d.hidepromo){ ls.set('promo-hidden', [...ls.get('promo-hidden', []), d.hidepromo]); render(); return; }
+  if (d.go){ go(d.go); }
+  else if (d.set){ S[d.set]=d.val; S.page=0; render(); }
+  else if (d.page){ S.page+=Number(d.page); render(); scrollTo(0,0); }
+  else if (d.mode){ S.mode=d.mode; render(); }
+  else if ('start' in d){ if(!user()){ S.next='test-'+S.exam.slug; S.authMode='login'; go('login'); } else if (isTask(S.exam)) startTask(); else start(); }
+  else if ('resume' in d){ resume(); }
+  else if ('leave' in d){ if (S.view==='task'){ leaveTask(); return; } try{ CAP.tts?.stop(); }catch{} saveOpen(); clearInterval(S.timer); try{ speechSynthesis.cancel(); }catch{} S.attempt=null; S.view='library'; document.body.classList.remove('inroom'); go('test-'+S.exam.slug); }
+  else if (d.flag){ S.attempt.flags[d.flag]=!S.attempt.flags[d.flag]; S.cur=Number(d.flag); saveOpen(); render(); }
+  else if (d.jump){ if('close' in d) S.confirm=false; S.cur=Number(d.jump); S.pane='questions'; render(); document.getElementById('q'+d.jump)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+  else if (d.pane){ S.pane=d.pane; render(); }
+  else if (d.fs){ S.fs=Math.max(14,Math.min(22,(S.fs||16)+2*Number(d.fs))); render(); }
+  else if ('help' in d){ S.help=!S.help; render(); }
+  else if (d.check){ S.attempt.checked[d.check]=true; S.cur=Number(d.check); saveOpen(); render(); }
+  else if ('hl' in d){ highlight(); }
+  else if ('speak' in d){ speak(); }
+  else if ('confirm' in d){ S.confirm=true; render(); }
+  else if ('cancel' in d){ S.confirm=false; render(); }
+  else if ('submit' in d){ submit(false); }
+  else if (d.filter){ S.filter=d.filter; render(); }
+  else if (d.retry){ retry(S.exam.slug, d.retry.split(',').map(Number)); }
+  else if (d.drill){ drill(d.drill); }
+  else if (d.nbretry){ retry(d.nbretry, notebook().filter(n=>n.slug===d.nbretry).map(n=>n.number)); }
+  else if (d.nbdone){ const [slug,num]=d.nbdone.split(':'); ls.set(ukey('notebook'), notebook().filter(n=>!(n.slug===slug&&n.number===Number(num)))); render(); }
+  else if (d.auth){ S.authMode=d.auth; S.err=''; if(location.hash!=='#login') go('login'); else render(); }
+  else if ('logout' in d){ ls.set('session', null); go('library'); }
+  else if ('sample' in d){ const ex = JSON.parse(JSON.stringify(BUILTIN[2])); ex.slug='my-first-import'; ex.title='My imported TOEIC test'; ex.sections[0].groups[0].questions=ex.sections[0].groups[0].questions.slice(0,3); S.draft=JSON.stringify(ex,null,2); S.err=''; S.ok=''; render(); }
+  else if ('import' in d){ S.draft=document.getElementById('json').value; S.ok=''; try { const t = validate(JSON.parse(S.draft)); const list=ls.get('imported',[]); list.push(t); ls.set('imported', list); S.err=''; S.ok='Published: '+t.title; S.draft=''; } catch(e){ S.err = e instanceof SyntaxError ? 'That is not valid JSON: '+e.message : e.message; } render(); }
+  else if (d.remove){ ls.set('imported', ls.get('imported',[]).filter(e=>e.slug!==d.remove)); render(); }
+});
+
+/* Highlighting: select text in the passage, then tap the floating button. */
+function highlight(){
+  const sel = getSelection(); document.querySelector('.hl')?.remove();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0), box = range.commonAncestorContainer.nodeType===1 ? range.commonAncestorContainer.closest('.ptext') : range.commonAncestorContainer.parentElement.closest('.ptext');
+  if (!box) return;
+  const mark = document.createElement('mark');
+  try { range.surroundContents(mark); } catch { mark.appendChild(range.extractContents()); range.insertNode(mark); }
+  sel.removeAllRanges(); S.attempt.ph[box.dataset.sec]=box.innerHTML; saveOpen();
+}
+function showHlButton(){
+  document.querySelector('.hl')?.remove();
+  const sel = getSelection(); if (S.view!=='room' || !sel.rangeCount || sel.isCollapsed || !sel.toString().trim()) return;
+  const r = sel.getRangeAt(0), host = (r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement).closest('.ptext');
+  if (!host) return;
+  const pane = document.getElementById('leftpane'), rect = r.getBoundingClientRect(), pr = pane.getBoundingClientRect();
+  const b = document.createElement('button'); b.className='btn sm dark hl'; b.dataset.hl=''; b.textContent='Highlight';
+  b.style.left = Math.max(60, Math.min(pr.width-60, rect.left - pr.left + rect.width/2)) + 'px'; b.style.top = (rect.top - pr.top + pane.scrollTop) + 'px';
+  b.addEventListener('mousedown', e => e.preventDefault()); pane.appendChild(b);
+}
+document.addEventListener('mouseup', () => setTimeout(showHlButton, 0));
+document.addEventListener('touchend', () => setTimeout(showHlButton, 250));
+
+/* Drag the divider to resize the two panes. */
+app.addEventListener('pointerdown', ev => {
+  if (ev.target.id!=='divider') return;
+  const panes = ev.target.parentElement, rect = panes.getBoundingClientRect();
+  ev.target.setPointerCapture(ev.pointerId);
+  const moveFn = e => { S.split = Math.round(Math.max(28, Math.min(72, (e.clientX-rect.left)/rect.width*100))); panes.closest('.room').style.setProperty('--split', S.split+'%'); };
+  const up = () => { ev.target.removeEventListener('pointermove', moveFn); };
+  ev.target.addEventListener('pointermove', moveFn); ev.target.addEventListener('pointerup', up, {once:true});
+});
+
+/* Keyboard shortcuts in the exam room. */
+document.addEventListener('keydown', ev => {
+  if (S.view!=='room' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName) && document.activeElement.type!=='radio' && document.activeElement.type!=='checkbox';
+  if (typing){ if (ev.key==='Enter'){ ev.preventDefault(); const n=document.activeElement.dataset.fill; if(n && S.attempt.instant){ S.attempt.checked[n]=true; saveOpen(); } move(1); } return; }
+  if (ev.key==='?'){ S.help=!S.help; render(); return; }
+  if (ev.key==='Escape'){ if(S.help||S.confirm){ S.help=false; S.confirm=false; render(); } return; }
+  if (S.help||S.confirm||S.pop) return;
+  if (ev.key==='j'||ev.key==='J'||ev.key==='ArrowDown'){ ev.preventDefault(); move(1); return; }
+  if (ev.key==='k'||ev.key==='K'||ev.key==='ArrowUp'){ ev.preventDefault(); move(-1); return; }
+  const q = roomQuestions().find(q=>q.number===S.cur); if(!q) return;
+  if (ev.key==='f'||ev.key==='F'){ S.attempt.flags[q.number]=!S.attempt.flags[q.number]; saveOpen(); render(); return; }
+  if (q.type==='FILL_BLANK'){ return; }
+  const idx = 'abcdefgh'.indexOf(ev.key.toLowerCase()) >= 0 ? 'abcdefgh'.indexOf(ev.key.toLowerCase()) : '12345678'.indexOf(ev.key);
+  const opt = q.options[idx]; if (!opt || (S.attempt.instant && S.attempt.checked[q.number])) return;
+  ev.preventDefault();
+  if (q.type==='MULTI_CHOICE'){ const cur=new Set(S.attempt.answers[q.number]||[]); cur.has(opt.key)?cur.delete(opt.key):cur.add(opt.key); answer(q.number,[...cur]); }
+  else answer(q.number,[opt.key]);
+});
+
+app.addEventListener('submit', ev => {
+  if (ev.target.id==='contactform'){ ev.preventDefault(); sendContact(); return; }
+  if (ev.target.id==='dictform'){ ev.preventDefault(); lookup(document.getElementById('dq').value); return; }
+  if (ev.target.id!=='authform') return; ev.preventDefault();
+  const email = norm(document.getElementById('email').value), pass = document.getElementById('pass').value, list = users();
+  const fail = m => { S.err=m; render(); };
+  if (S.authMode==='register'){
+    const name = document.getElementById('name').value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) return fail('Enter your name and a valid email.');
+    if (pass.length<8) return fail('Password must be at least 8 characters.');
+    if (list.some(u=>u.email===email)) return fail('That email is already registered.');
+    list.push({email, name, pass}); ls.set('users', list); ls.set('session', {email, name});
+  } else {
+    const u = list.find(u=>u.email===email && u.pass===pass); if(!u) return fail('Wrong email or password.');
+    ls.set('session', {email:u.email, name:u.name, admin:!!u.admin});
+  }
+  const next = S.next || 'today'; S.next=null; go(next);
+});
+app.addEventListener('change', ev => {
+  const el = ev.target;
+  if (el.id==='goal'){ ls.set(ukey('profile'), {...profile(), goal:Number(el.value)}); render(); return; }
+  if (el.dataset.sec!==undefined && S.view==='detail'){ const i=Number(el.dataset.sec), s=new Set(S.secs||[]); el.checked?s.add(i):s.delete(i); S.secs=[...s]; return; }
+  if (el.id==='limit'){ S.limit=el.value; return; }
+  if (el.id==='instant'){ S.instant=el.checked; return; }
+  if (!el.dataset.opt) return;
+  const n = el.dataset.opt, A = S.attempt;
+  if (el.type==='radio') answer(n, [el.value]);
+  else { const cur=new Set(A.answers[n]||[]); el.checked?cur.add(el.value):cur.delete(el.value); answer(n, [...cur]); }
+});
+let searchTimer;
+app.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.dataset.fill){ const A=S.attempt; A.answers[el.dataset.fill] = el.value.trim()?[el.value]:[]; S.cur=Number(el.dataset.fill); saveOpen();
+    const b=document.querySelector(`[data-jump="${el.dataset.fill}"]`); if(b) b.classList.toggle('f', !!el.value.trim()); }
+  if (el.id==='answer' && S.task){ S.task.text = el.value; saveDraft(); updateCount(); return; }
+  if (el.id==='notes' && S.task){ S.task.notes = el.value; saveDraft(); return; }
+  if (el.id==='search'){ clearTimeout(searchTimer); searchTimer=setTimeout(()=>{ S.q=el.value; S.page=0; render(); }, 250); }
+});
+applyTheme(ls.get('theme','system'));
+/* Double-click a word to look it up (not during timed full tests or writing tasks). */
+document.addEventListener('dblclick', ev => {
+  if (S.view==='task' || (S.view==='room' && S.attempt?.mode==='FULL')) return;
+  if (!ev.target.closest('.ptext,.expl,.postbody,.taskp,.q,.bub,.passage')) return;
+  const w = String(getSelection()?.toString()||'').trim(); if (/^[A-Za-z][A-Za-z'-]{1,30}$/.test(w)) popLookup(w);
+});
+document.addEventListener('keydown', ev => { if (ev.key==='Escape' && S.pop) { S.pop=null; render(); } });
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
