@@ -4,7 +4,6 @@
 #   web  goielts-web    nginx: serves the React app, proxies /api, /ws, /oauth2, /__seo to the API
 #   web  goielts-api    Spring Boot (free web services can't receive private-network traffic, so it has a public URL)
 #   postgres goielts-db
-#   keyvalue goielts-cache  Redis-compatible (cache, rate limits)
 #
 # Free limits: services sleep after 15 min idle (~1 min to wake), the free database expires after 30 days,
 # outgoing SMTP ports are blocked. To go paid later: plan → starter, goielts-api → type pserv, and on goielts-web
@@ -20,13 +19,6 @@ databases:
     ipAllowList: []            # private network only
 
 services:
-  - type: keyvalue
-    name: goielts-cache
-    region: singapore
-    plan: free                 # cache only (losing it is harmless); upgrade to starter for persistence
-    maxmemoryPolicy: allkeys-lru
-    ipAllowList: []
-
   - type: web
     name: goielts-api
     region: singapore
@@ -56,10 +48,12 @@ services:
       # Fit the JVM into 512 MB: smaller heap share, a light garbage collector, smaller thread stacks.
       - key: JAVA_OPTS
         value: "-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Xss512k -XX:ReservedCodeCacheSize=48m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
-      - key: REDIS_HOST
-        fromService: { type: keyvalue, name: goielts-cache, property: host }
-      - key: REDIS_PORT
-        fromService: { type: keyvalue, name: goielts-cache, property: port }
+      # Free setup runs without Redis (Render allows one free Key Value per workspace): in-memory cache and rate limits.
+      # To add Redis later: create a Key Value, set REDIS_HOST/REDIS_PORT from it, and remove these two lines.
+      - key: CACHE_TYPE
+        value: simple
+      - key: REDIS_HEALTH
+        value: "false"
       - key: JWT_SECRET
         generateValue: true    # Render creates a long random value
       - key: JWT_SECURE_COOKIE
