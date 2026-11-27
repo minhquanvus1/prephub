@@ -15,4 +15,6 @@ RUN useradd --system --uid 1001 app
 COPY --from=build /app/build/libs/prephub-api-*.jar app.jar
 USER 1001
 EXPOSE 8080
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
+# JAVA_OPTS lets each host size the JVM (render.yaml sets it for small instances).
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75"
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
