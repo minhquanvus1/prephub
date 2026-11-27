@@ -1,15 +1,19 @@
-# Render Blueprint — creates everything GoIELTS needs in Singapore (closest region to Vietnam). Budget setup: about $20/month.
+# Render Blueprint — GoIELTS in Singapore (closest region to Vietnam). FREE setup ($0, no card needed).
 # Render dashboard → New → Blueprint → pick this repo. Secrets marked "sync: false" are asked for once.
 #
-#   web (public)  goielts-web   nginx: serves the React app, proxies /api, /ws, /oauth2 to the API
-#   pserv         goielts-api   Spring Boot (private network only; nothing reaches it except through goielts-web)
-#   postgres      goielts-db
-#   keyvalue      goielts-cache Redis-compatible (cache, rate limits, counters)
+#   web  goielts-web    nginx: serves the React app, proxies /api, /ws, /oauth2, /__seo to the API
+#   web  goielts-api    Spring Boot (free web services can't receive private-network traffic, so it has a public URL)
+#   postgres goielts-db
+#   keyvalue goielts-cache  Redis-compatible (cache, rate limits)
+#
+# Free limits: services sleep after 15 min idle (~1 min to wake), the free database expires after 30 days,
+# outgoing SMTP ports are blocked. To go paid later: plan → starter, goielts-api → type pserv, and on goielts-web
+# replace BACKEND_URL with BACKEND_HOSTPORT (fromService pserv hostport). See docs/DEPLOY.md.
 
 databases:
   - name: goielts-db
     region: singapore
-    plan: basic-256mb          # ~$6/month to start; upgrade to basic-1gb (daily backups, more room) as you grow
+    plan: free                 # expires after 30 days; upgrade to basic-256mb (~$6/month) to keep it
     databaseName: goielts
     user: goielts
     postgresMajorVersion: "16"
@@ -23,17 +27,20 @@ services:
     maxmemoryPolicy: allkeys-lru
     ipAllowList: []
 
-  - type: pserv
+  - type: web
     name: goielts-api
     region: singapore
     runtime: docker
-    plan: starter              # 512 MB, ~$7/month. Upgrade to standard (2 GB) when traffic grows, and remove JAVA_OPTS below
+    plan: free                 # 512 MB; upgrade to starter ($7) to stop it sleeping
+    healthCheckPath: /actuator/health
     rootDir: backend
     dockerfilePath: ./Dockerfile
     numInstances: 1            # live games are kept in memory; see docs/DEPLOY.md before scaling out
     envVars:
       - key: APP_PRODUCTION
         value: "true"
+      - key: PORT
+        value: "8080"
       - key: DB_HOST
         fromDatabase: { name: goielts-db, property: host }
       - key: DB_PORT
@@ -64,7 +71,7 @@ services:
       - key: ADMIN_PASSWORD
         sync: false            # 12+ characters; the server refuses to start with the dev default
       - key: PUBLIC_BASE_URL
-        sync: false            # e.g. https://goielts.com (used in emails, sitemap, OAuth redirects)
+        value: https://goielts-web.onrender.com   # change to https://yourdomain once it is connected
       - key: MEDIA_BASE_URL
         sync: false
       # Email (Resend, SendGrid, SES…). Without these, emails are only written to the log.
@@ -106,13 +113,13 @@ services:
     name: goielts-web
     region: singapore
     runtime: docker
-    plan: starter
+    plan: free
     rootDir: frontend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
-      - key: BACKEND_HOSTPORT
-        fromService: { type: pserv, name: goielts-api, property: hostport }
+      - key: BACKEND_URL
+        value: https://goielts-api.onrender.com   # the API's public address (shown on its Render page)
       - key: VITE_OPERATOR_NAME
         sync: false
       - key: VITE_CONTACT_EMAIL
