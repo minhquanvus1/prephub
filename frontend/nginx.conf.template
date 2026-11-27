@@ -33,6 +33,8 @@ server {
     proxy_pass ${BACKEND_URL};
     proxy_set_header Host ${BACKEND_HOST};
     proxy_set_header X-Forwarded-Host $host;
+    # SSI inlines this response verbatim, so it must not be gzip/br-compressed
+    proxy_set_header Accept-Encoding "";
     proxy_connect_timeout 2s;
     proxy_read_timeout 3s;
   }
