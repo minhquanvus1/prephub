@@ -73,7 +73,14 @@ public class SeoController {
                 Disallow: /tutor
                 Disallow: /live/
                 Disallow: /__seo/
-                Disallow: /api/
+                # Googlebot renders the React pages, so it must be able to read the public API.
+                Disallow: /api/v1/me
+                Disallow: /api/v1/auth/
+                Disallow: /api/v1/admin/
+                Disallow: /api/v1/billing/
+                Disallow: /api/v1/tutor/
+                Disallow: /api/v1/submissions/
+                Disallow: /api/v1/ai/
 
                 Sitemap: %s/sitemap.xml
                 """.formatted(seo.base());

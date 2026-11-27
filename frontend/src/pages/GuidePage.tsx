@@ -1,17 +1,20 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { guideApi } from '../api/endpoints';
-import { Spinner } from '../components/Feedback';
+import { ErrorBox, Spinner } from '../components/Feedback';
+import { ApiError } from '../api/client';
 import { usePageMeta } from '../lib/usePageMeta';
 import NotFoundPage from './NotFoundPage';
 
 /** Vietnamese guide pages (/luyen-thi-ielts, /de-thi-ielts-reading…). The server renders the same text for Google. */
 export default function GuidePage() {
   const { guide = '' } = useParams();
-  const q = useQuery({ queryKey: ['guide', guide], queryFn: () => guideApi.get(guide), retry: false, staleTime: 10 * 60_000 });
+  const q = useQuery({ queryKey: ['guide', guide], queryFn: () => guideApi.get(guide), retry: (n, e) => !(e instanceof ApiError && e.status === 404) && n < 2, staleTime: 10 * 60_000 });
   usePageMeta(q.data?.guide.title.replace(/ \| GoIELTS$/, ''), q.data?.guide.description);
 
   if (q.isLoading) return <Spinner label="Loading…" />;
+  // Only a real 404 is "not found"; a network or server error must not look like a missing page (Google reads it as a soft 404).
+  if (q.isError && !(q.error instanceof ApiError && q.error.status === 404)) return <ErrorBox error={q.error} />;
   if (!q.data) return <NotFoundPage />;
   const g = q.data.guide;
   const vi = g.lang === 'vi';
