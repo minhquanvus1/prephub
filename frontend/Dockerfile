@@ -1,9 +1,8 @@
 # ---- build ----
 FROM node:22-alpine AS build
 WORKDIR /app
-RUN corepack enable
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile || pnpm install
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY . .
 # Ads are configured at build time (Vite bakes VITE_* into the bundle). Pass with --build-arg.
 ARG VITE_ADSENSE_CLIENT=""
@@ -16,7 +15,7 @@ ARG VITE_SITE_NAME=""
 ARG VITE_OPERATOR_NAME=""
 ARG VITE_CONTACT_EMAIL=""
 ENV VITE_SITE_NAME=$VITE_SITE_NAME VITE_OPERATOR_NAME=$VITE_OPERATOR_NAME VITE_CONTACT_EMAIL=$VITE_CONTACT_EMAIL
-RUN pnpm build
+RUN npm run build
 
 # ---- serve ----
 FROM nginx:1.27-alpine
