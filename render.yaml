@@ -63,7 +63,7 @@ services:
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
-        sync: false            # 12+ characters; the server refuses to start with the dev default
+        generateValue: true    # random; reveal it under goielts-api → Environment to sign in as admin
       - key: PUBLIC_BASE_URL
         value: https://goielts-web.onrender.com   # change to https://yourdomain once it is connected
       - key: MEDIA_BASE_URL
