@@ -1,0 +1,71 @@
+# Production stack for ONE server (AWS Lightsail / EC2 / any VPS with Docker).
+#   caddy (80/443, automatic HTTPS) -> frontend nginx (React + SEO includes) -> backend (Spring Boot) -> postgres, redis
+# Secrets live in /opt/goielts/.env on the server (created by setup.sh), never in git.
+# Deploy: /opt/goielts/app/deploy/lightsail/deploy.sh   (a systemd timer runs it every 2 minutes)
+name: goielts
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: goielts
+      POSTGRES_USER: goielts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=50"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goielts -d goielts"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+
+  backend:
+    build: ../../backend
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    env_file: [/opt/goielts/.env]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/goielts
+      DB_USER: goielts
+      DB_POOL_SIZE: "15"
+      REDIS_HOST: redis
+      JAVA_OPTS: "-Xms256m -Xmx640m -XX:+UseSerialGC -Xss512k -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
+
+  frontend:
+    build:
+      context: ../../frontend
+      args:
+        VITE_ADSENSE_CLIENT: ${VITE_ADSENSE_CLIENT:-}
+        VITE_ADSENSE_SLOT_HOME: ${VITE_ADSENSE_SLOT_HOME:-}
+        VITE_ADSENSE_SLOT_LIBRARY: ${VITE_ADSENSE_SLOT_LIBRARY:-}
+        VITE_ADSENSE_SLOT_DETAIL: ${VITE_ADSENSE_SLOT_DETAIL:-}
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      # Use the templated nginx config: it forwards the visitor's host/protocol to the API (links, OAuth, cookies).
+      BACKEND_URL: http://backend:8080
+      PORT: "80"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [frontend]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
