@@ -166,7 +166,7 @@ function SiteHeader() {
     navigate('/');
   };
   const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'bg-ink/5 text-ink' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'}`;
+    `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition xl:px-3 ${isActive ? 'bg-ink/5 text-ink' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'}`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-ink/10 bg-paper/85 backdrop-blur">
