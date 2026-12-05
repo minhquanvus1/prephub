@@ -231,4 +231,11 @@ export const VI: Record<string, string> = {
   'Redo the red sentences tomorrow: spaced repetition makes the sounds stick.':
     'Ngày mai làm lại các câu màu đỏ: ôn lặp ngắt quãng giúp nhớ âm lâu hơn.',
   'Now try the full test': 'Giờ hãy thử đề đầy đủ',
+
+  // ---- cookie banner
+  'Cookie settings': 'Cài đặt cookie',
+  'We use cookies to understand how the site is used (Google Analytics) and to show ads. You can accept or decline analytics cookies.':
+    'Chúng tôi dùng cookie để hiểu cách trang được sử dụng (Google Analytics) và để hiển thị quảng cáo. Bạn có thể chấp nhận hoặc từ chối cookie phân tích.',
+  Decline: 'Từ chối',
+  Accept: 'Chấp nhận',
 };

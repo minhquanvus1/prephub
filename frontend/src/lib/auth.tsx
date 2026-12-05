@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { refreshSession, setAccessToken, subscribeAuth } from '../api/client';
 import { authApi } from '../api/endpoints';
+import { track } from './analytics';
 import type { AuthResponse, UserView } from '../api/schemas';
 
 type AuthState = {
@@ -36,8 +37,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       ready,
-      login: async (email, password) => apply(await authApi.login(email, password)),
-      register: async (email, password, displayName) => apply(await authApi.register(email, password, displayName)),
+      login: async (email, password) => {
+        apply(await authApi.login(email, password));
+        track('login', { method: 'email' });
+      },
+      register: async (email, password, displayName) => {
+        apply(await authApi.register(email, password, displayName));
+        track('sign_up', { method: 'email' });
+      },
       logout: async () => {
         await authApi.logout().catch(() => undefined);
         apply(null);

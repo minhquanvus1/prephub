@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { ThemeToggle } from '../lib/theme';
 import { LangToggle, useT } from '../lib/i18n';
 import NotificationBell from './NotificationBell';
+import CookieConsent from './CookieConsent';
 
 export default function Layout() {
   const { t } = useT();
@@ -12,6 +13,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
+      <CookieConsent />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">
         <Outlet />
       </main>

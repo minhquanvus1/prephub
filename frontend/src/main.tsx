@@ -6,6 +6,9 @@ import { ApiError } from './api/client';
 import App from './App';
 import { AuthProvider } from './lib/auth';
 import './index.css';
+import { initAnalytics } from './lib/analytics';
+
+initAnalytics();
 
 // Retry only what can succeed on a second try: network errors, 5xx and 429. Never retry other 4xx (bad input, not found).
 const retryable = (error: unknown) => !(error instanceof ApiError) || error.status >= 500 || error.status === 429;
