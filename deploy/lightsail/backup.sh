@@ -4,7 +4,8 @@
 # If BACKUP_S3_URI (e.g. s3://goielts-backups) is set in .env and the AWS CLI is configured, the dump is also uploaded there.
 set -euo pipefail
 . /opt/goielts/.env
-mkdir -p /opt/goielts/backups
+umask 077
+mkdir -p /opt/goielts/backups && chmod 700 /opt/goielts/backups
 F=/opt/goielts/backups/goielts-$(date +%F-%H%M).sql.gz
 docker compose -f /opt/goielts/app/deploy/lightsail/docker-compose.yml --env-file /opt/goielts/.env \
   exec -T postgres pg_dump -U goielts --no-owner goielts | gzip > "$F"
