@@ -102,13 +102,19 @@ export function DictationPage() {
   return <Practice key={`${id}-${mode}`} data={data} mode={mode} />;
 }
 
-type Result = { accuracy: number; tokens: DiffToken[]; answer: string };
+type Result = { accuracy: number; tokens: DiffToken[]; answer: string; correct: boolean; revealed: boolean; tries: number };
+type Shadow = { accuracy: number; tokens: DiffToken[]; said: string };
+
+/** Correct = every word right and nothing extra (case and punctuation are ignored). */
+const isPerfect = (d: { accuracy: number; tokens: DiffToken[] }) => d.accuracy === 100 && !d.tokens.some((t) => t.status === 'extra');
 
 function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
   useLang(); // re-render when the language changes
+  const total = data.sentences.length;
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState('');
   const [results, setResults] = useState<Record<number, Result>>({});
+  const [shadows, setShadows] = useState<Record<number, Shadow>>({});
   const [rate, setRate] = useState(1);
   const [accent, setAccentState] = useState<Accent>(getAccent);
   const [hint, setHint] = useState(false);
@@ -118,14 +124,20 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
   const recognition = useRef<{ stop: () => void } | null>(null);
   const sentence = data.sentences[index];
   const result = results[index];
-  const done = Object.keys(results).length;
-  const avg = done ? Math.round(Object.values(results).reduce((s, r) => s + r.accuracy, 0) / done) : 0;
+  const shadow = shadows[index];
+  const solved = mode === 'shadowing' ? !!shadow : !!result && (result.correct || result.revealed);
+  const last = index + 1 >= total;
+
+  const finished = data.sentences.filter((_, i) => (mode === 'shadowing' ? shadows[i] : results[i]?.correct || results[i]?.revealed)).length;
+  const scores = mode === 'shadowing' ? Object.values(shadows).map((x) => x.accuracy) : Object.values(results).filter((r) => r.correct || r.revealed).map((r) => (r.revealed ? 0 : r.accuracy));
+  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
 
   const play = (r = rate) => speak(sentence.text, accent, r);
 
   useEffect(() => {
     setAnswer(results[index]?.answer ?? '');
     setHint(false);
+    setMicMessage(null);
     const t = setTimeout(() => play(), 250);
     if (mode === 'dictation') input.current?.focus();
     return () => {
@@ -138,50 +150,54 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
   useEffect(() => {
     try {
       const all = readProgress();
-      all[`${mode}:${data.id}`] = { done, total: data.sentences.length, accuracy: avg };
+      all[`${mode}:${data.id}`] = { done: finished, total, accuracy: avg };
       localStorage.setItem(PROGRESS, JSON.stringify(all));
     } catch {
       // ignore
     }
-  }, [done, avg, mode, data]);
+  }, [finished, avg, mode, data, total]);
 
-  const check = (text = answer, force = false) => {
-    if (!text.trim() && !force) return;
-    const d = diffWords(sentence.text, text);
-    setResults((r) => ({ ...r, [index]: { ...d, answer: text } }));
+  const check = () => {
+    if (!answer.trim()) return;
+    const d = diffWords(sentence.text, answer);
+    setResults((r) => ({
+      ...r,
+      [index]: { ...d, answer, correct: isPerfect(d), revealed: r[index]?.revealed ?? false, tries: (r[index]?.tries ?? 0) + 1 },
+    }));
+    if (!isPerfect(d)) input.current?.focus();
   };
 
-  const next = () => setIndex((i) => Math.min(i + 1, data.sentences.length - 1));
+  const reveal = () => {
+    const d = diffWords(sentence.text, answer);
+    setResults((r) => ({ ...r, [index]: { ...d, answer, correct: false, revealed: true, tries: r[index]?.tries ?? 0 } }));
+  };
 
-  // Enter works anywhere on the page: once a sentence is checked, Enter goes to the next one
-  // (even after clicking "Check" or "Show answer", which moves focus away from the text box).
-  const keyState = useRef({ checked: false, last: false });
-  keyState.current = { checked: !!result, last: index + 1 >= data.sentences.length };
+  const next = () => {
+    if (!last) setIndex((i) => i + 1);
+  };
+  const go = (i: number) => setIndex(i);
+
+  // Enter = the main button (Check, or Next once solved), from anywhere on the page.
+  const enterAction = useRef<() => void>(() => undefined);
+  enterAction.current = () => (solved ? next() : mode === 'dictation' ? check() : undefined);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.defaultPrevented) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable)) return;
-      if (t && t.tagName === 'BUTTON' && !(t as HTMLButtonElement).disabled) return; // let Enter press a focused button
-      if (keyState.current.checked && !keyState.current.last) {
-        e.preventDefault();
-        setIndex((i) => Math.min(i + 1, data.sentences.length - 1));
-      }
+      if (t && t.tagName === 'BUTTON' && !(t as HTMLButtonElement).disabled) return;
+      e.preventDefault();
+      enterAction.current();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [data.sentences.length]);
-
-  // After checking with a button, put the cursor back in the box so the next Enter is never lost.
-  useEffect(() => {
-    if (mode === 'dictation' && result) input.current?.focus();
-  }, [result, mode]);
+  }, []);
 
   const record = () => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
     const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
     if (!Ctor) {
-      setMicMessage('Your browser cannot recognise speech. Shadowing works best in Chrome or Edge.');
+      setMicMessage(translate('Your browser cannot recognise speech. Shadowing works best in Chrome or Edge.'));
       return;
     }
     stopSpeaking();
@@ -189,15 +205,16 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
     r.lang = accent;
     r.interimResults = false;
     r.continuous = false;
+    const target = sentence.text;
+    const at = index;
     r.onresult = (e) => {
       const said = Array.from(e.results).map((x) => x[0].transcript).join(' ');
-      setAnswer(said);
-      check(said);
+      setShadows((s) => ({ ...s, [at]: { ...diffWords(target, said), said } }));
     };
     r.onend = () => setRecording(false);
     r.onerror = () => {
       setRecording(false);
-      setMicMessage('Microphone is blocked or no speech was heard. Allow the mic in the address bar and try again.');
+      setMicMessage(translate('Microphone is blocked or no speech was heard. Allow the mic in the address bar and try again.'));
     };
     recognition.current = r;
     setMicMessage(null);
@@ -210,184 +227,277 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
     .map((w) => w.replace(/(\p{L})[\p{L}'’-]*/u, '$1' + '_'.repeat(Math.max(0, w.replace(/[^\p{L}]/gu, '').length - 1))))
     .join(' ');
 
+  const dot = (i: number) => {
+    const r = results[i];
+    const sh = shadows[i];
+    if (mode === 'shadowing') return !sh ? 'idle' : sh.accuracy >= 90 ? 'ok' : sh.accuracy >= 60 ? 'warn' : 'bad';
+    if (!r) return 'idle';
+    if (r.correct) return r.tries <= 1 ? 'ok' : 'warn';
+    return r.revealed ? 'bad' : 'trying';
+  };
+  const DOT: Record<string, string> = {
+    idle: 'border-ink/15 bg-card text-ink-soft hover:border-ink/40',
+    trying: 'border-warn bg-warn/10 text-ink',
+    ok: 'border-ok bg-ok text-white',
+    warn: 'border-warn bg-warn text-white',
+    bad: 'border-accent bg-accent text-white',
+  };
+  const showText = mode === 'shadowing' || solved;
+
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <Link to={`/dictation?mode=${mode}`} className="text-sm text-ink-soft hover:text-ink">
-          ← All exercises
-        </Link>
-        <span className="ml-auto text-sm text-ink-soft">
-          {done}/{data.sentences.length} done · <b className="text-ink">{avg}%</b> accuracy
-        </span>
-      </div>
-      <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-accent">{mode === 'dictation' ? '✍️ Dictation' : '🗣️ Shadowing'}</div>
-        <h1 className="mt-1 text-2xl font-bold">{data.examTitle}</h1>
-        <p className="text-sm text-ink-soft">{data.title}</p>
-      </div>
+    <div className="mx-auto max-w-6xl">
+      <Link to={`/dictation?mode=${mode}`} className="text-sm text-ink-soft hover:text-ink">
+        ← {translate('All exercises')}
+      </Link>
 
-      {/* progress dots */}
-      <div className="flex flex-wrap gap-1.5" aria-label="Sentences">
-        {data.sentences.map((_, i) => {
-          const r = results[i];
-          return (
-            <button
-              key={i}
-              onClick={() => setIndex(i)}
-              className={`h-3 w-3 rounded-full transition ${i === index ? 'scale-125 ring-2 ring-accent ring-offset-2' : ''} ${
-                !r ? 'bg-ink/15' : r.accuracy >= 90 ? 'bg-ok' : r.accuracy >= 60 ? 'bg-warn' : 'bg-accent'
-              }`}
-              aria-label={`Sentence ${i + 1}${r ? `, ${r.accuracy}%` : ''}`}
-            />
-          );
-        })}
-      </div>
-
-      <div className="card space-y-5 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold">
-            Sentence {index + 1} of {data.sentences.length}
-            {sentence.speaker && <span className="ml-2 rounded-full bg-ink/5 px-2 py-0.5 text-xs font-normal">{sentence.speaker}</span>}
-          </span>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <select
-              className="rounded-lg border border-ink/15 bg-card px-2 py-1.5 text-xs"
-              value={accent}
-              onChange={(e) => {
-                setAccent(e.target.value as Accent);
-                setAccentState(e.target.value as Accent);
-              }}
-              aria-label="Accent"
-            >
-              {ACCENTS.map((a) => (
-                <option key={a.value} value={a.value}>
-                  {a.label}
-                </option>
-              ))}
-            </select>
-            <select className="rounded-lg border border-ink/15 bg-card px-2 py-1.5 text-xs" value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-label="Speed">
-              {[0.6, 0.75, 0.9, 1, 1.15].map((r) => (
-                <option key={r} value={r}>
-                  {r}×
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button className="btn-primary" onClick={() => play()} title="Ctrl + Space">
-            🔊 Play
-          </button>
-          <button className="btn-ghost" onClick={() => play(0.7)}>
-            🐢 Slow
-          </button>
-          {mode === 'dictation' && !result && (
-            <button className="btn-ghost" onClick={() => setHint((h) => !h)}>
-              💡 {hint ? 'Hide hint' : 'Hint'}
-            </button>
-          )}
-        </div>
-        {hint && !result && <p className="rounded-lg bg-paper-deep px-3 py-2 font-mono text-sm tracking-wide">{firstLetters}</p>}
-
-        {mode === 'dictation' ? (
-          <textarea
-            ref={input}
-            className="input min-h-[90px] text-lg leading-relaxed"
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                if (result) next();
-                else check();
-              }
-              if (e.key === ' ' && e.ctrlKey) {
-                e.preventDefault();
-                play();
-              }
-            }}
-            placeholder={translate('Type what you hear · Enter to check · Enter again for the next sentence')}
-            spellCheck={false}
-            autoComplete="off"
-            aria-label="What you heard"
-          />
-        ) : (
-          <div className="flex flex-col items-center gap-3 py-2">
-            <p className="text-center text-lg leading-relaxed">{sentence.text}</p>
-            <button
-              onClick={recording ? () => recognition.current?.stop() : record}
-              className={`relative flex h-20 w-20 items-center justify-center rounded-full text-3xl text-white shadow-xl transition ${recording ? 'bg-accent' : 'bg-ink hover:scale-105'}`}
-              aria-label={recording ? 'Stop recording' : 'Record yourself'}
-            >
-              {recording && <span className="absolute inset-0 animate-ping rounded-full bg-accent/40" />}
-              <span className="relative">🎙️</span>
-            </button>
-            <span className="text-sm text-ink-soft">{recording ? translate('Listening… say the sentence') : translate('Listen, then press the mic and repeat')}</span>
-            {micMessage && <p className="text-sm text-accent">{micMessage}</p>}
-          </div>
-        )}
-
-        {result && (
-          <div className="animate-rise space-y-3 rounded-xl border border-ink/10 p-4">
-            <div className="flex items-center justify-between">
-              <span className={`font-display text-2xl font-bold ${result.accuracy >= 90 ? 'text-ok' : result.accuracy >= 60 ? 'text-warn' : 'text-accent'}`}>
-                {result.accuracy}%
+      <div className="mt-4 grid gap-6 lg:grid-cols-[260px_1fr]">
+        {/* ---- sidebar: question circles */}
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          <div className="card p-4">
+            <div className="text-xs font-semibold uppercase tracking-wider text-accent">{mode === 'dictation' ? `✍️ ${translate('Dictation')}` : `🗣️ ${translate('Shadowing')}`}</div>
+            <h1 className="mt-1 font-display text-lg font-bold leading-snug">{data.examTitle}</h1>
+            <p className="text-xs text-ink-soft">{data.title}</p>
+            <div className="mt-4 flex items-end justify-between text-xs text-ink-soft">
+              <span>
+                {finished}/{total} {translate('done')}
               </span>
-              <span className="text-sm text-ink-soft">{result.accuracy === 100 ? translate('Perfect! 🎉') : result.accuracy >= 80 ? translate('Very close!') : translate('Listen again and compare.')}</span>
+              <span>
+                <b className="text-base text-ink">{avg}%</b> {translate('accuracy')}
+              </span>
             </div>
-            <p className="leading-loose">
-              {result.tokens.map((t, i) => (
-                <span key={i} className="mr-1.5 inline-block">
-                  {t.status === 'ok' && <span className="text-ok">{t.word}</span>}
-                  {t.status === 'missing' && <span className="rounded bg-warn/20 px-1 text-ink" title="Missed">{t.word}</span>}
-                  {t.status === 'extra' && <span className="text-ink-faint line-through" title="Not in the sentence">{t.word}</span>}
-                  {t.status === 'wrong' && (
-                    <span title={`You ${mode === 'dictation' ? 'wrote' : 'said'} “${t.word}”`}>
-                      <span className="text-accent line-through">{t.word}</span> <span className="font-semibold text-ok">{t.expected}</span>
-                    </span>
-                  )}
-                </span>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10">
+              <div className="h-full rounded-full bg-ok transition-all" style={{ width: `${(finished / total) * 100}%` }} />
+            </div>
+            <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible" aria-label={translate('Sentences')}>
+              {data.sentences.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => go(i)}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition ${DOT[dot(i)]} ${
+                    i === index ? 'ring-2 ring-ink ring-offset-2 ring-offset-card' : ''
+                  }`}
+                  aria-label={`${translate('Sentence')} ${i + 1}`}
+                  aria-current={i === index}
+                >
+                  {i + 1}
+                </button>
               ))}
-            </p>
-            {mode === 'dictation' && <p className="text-sm text-ink-soft">{translate('Full sentence:')} “{sentence.text}”</p>}
+            </div>
+            <ul className="mt-4 space-y-1 text-[11px] text-ink-soft">
+              <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-ok" /> {translate('Correct first try')}</li>
+              <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-warn" /> {translate('Correct after retries')}</li>
+              <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-accent" /> {translate('Answer shown')}</li>
+            </ul>
           </div>
-        )}
+        </aside>
 
-        <div className="flex flex-wrap justify-between gap-2">
-          <button className="btn-ghost" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>
-            ← {translate('Previous')}
-          </button>
-          <div className="flex gap-2">
-            {mode === 'dictation' && !result && (
-              <button className="btn-ghost" onClick={() => check('', true)}>
-                {translate('Show answer')}
-              </button>
-            )}
-            {mode === 'dictation' && !result ? (
-              <button className="btn-primary" onClick={() => check()} disabled={!answer.trim()}>
-                {translate('Check')} ↵
-              </button>
-            ) : (
-              <button className="btn-primary" onClick={next} disabled={index + 1 >= data.sentences.length}>
-                {translate('Next sentence')} →
-              </button>
-            )}
+        {/* ---- main panel */}
+        <section className="card space-y-5 p-5 sm:p-7">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold">
+              {translate('Sentence')} {index + 1} / {total}
+              {sentence.speaker && <span className="ml-2 rounded-full bg-ink/5 px-2 py-0.5 text-xs font-normal">{sentence.speaker}</span>}
+            </span>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <select
+                className="rounded-lg border border-ink/15 bg-card px-2 py-1.5 text-xs"
+                value={accent}
+                onChange={(e) => {
+                  setAccent(e.target.value as Accent);
+                  setAccentState(e.target.value as Accent);
+                }}
+                aria-label={translate('Accent')}
+              >
+                {ACCENTS.map((a) => (
+                  <option key={a.value} value={a.value}>
+                    {a.label}
+                  </option>
+                ))}
+              </select>
+              <select className="rounded-lg border border-ink/15 bg-card px-2 py-1.5 text-xs" value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-label={translate('Speed')}>
+                {[0.6, 0.75, 0.9, 1, 1.15].map((r) => (
+                  <option key={r} value={r}>
+                    {r}×
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-        </div>
+
+          {/* player */}
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-paper-deep p-4">
+            <button className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl text-white shadow-lg transition hover:scale-105" onClick={() => play()} title="Ctrl + Space" aria-label={translate('Play')}>
+              ▶
+            </button>
+            <button className="btn-ghost" onClick={() => play(0.7)}>
+              🐢 {translate('Slow')}
+            </button>
+            {mode === 'dictation' && !solved && (
+              <button className="btn-ghost" onClick={() => setHint((h) => !h)}>
+                💡 {hint ? translate('Hide hint') : translate('Hint')}
+              </button>
+            )}
+            <span className="ml-auto hidden text-xs text-ink-faint sm:inline">Ctrl + Space = {translate('replay')}</span>
+          </div>
+          {hint && !solved && <p className="rounded-lg bg-paper-deep px-3 py-2 font-mono text-sm tracking-wide">{firstLetters}</p>}
+
+          {/* dictation */}
+          {mode === 'dictation' && (
+            <div className="space-y-3">
+              <textarea
+                ref={input}
+                className={`input min-h-[90px] text-lg leading-relaxed ${result?.correct ? 'border-ok bg-ok/5' : result && !result.revealed ? 'border-warn' : ''}`}
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    enterAction.current();
+                  }
+                  if (e.key === ' ' && e.ctrlKey) {
+                    e.preventDefault();
+                    play();
+                  }
+                }}
+                readOnly={solved}
+                placeholder={translate('Type what you hear, then press Enter to check')}
+                spellCheck={false}
+                autoComplete="off"
+                aria-label={translate('What you heard')}
+              />
+
+              {result && !solved && (
+                <div className="animate-rise rounded-xl border border-warn/40 bg-warn/5 p-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <b>
+                      {result.accuracy}% · {translate('Not quite — fix the highlighted words and check again.')}
+                    </b>
+                    <span className="text-ink-soft">
+                      {translate('Try')} {result.tries}
+                    </span>
+                  </div>
+                  <DiffLine tokens={result.tokens} hideExpected />
+                </div>
+              )}
+
+              {result?.correct && (
+                <div className="animate-rise rounded-xl border border-ok/40 bg-ok/10 p-4 text-sm font-semibold text-ok">
+                  ✓ {result.tries <= 1 ? translate('Perfect! 🎉') : translate('Correct!')}
+                </div>
+              )}
+              {result?.revealed && (
+                <div className="animate-rise space-y-2 rounded-xl border border-ink/10 p-4">
+                  <div className="text-sm text-ink-soft">{translate('Answer:')}</div>
+                  <p className="text-lg font-medium">{sentence.text}</p>
+                  {answer.trim() && <DiffLine tokens={result.tokens} />}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* shadowing: the sentence + mic, available for every question */}
+          {showText && (
+            <div className="space-y-4 rounded-2xl border border-ink/10 p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-accent">🗣️ {translate('Shadow it')}</div>
+                  <p className="text-sm text-ink-soft">{translate('Listen, then press the mic and say the sentence the same way.')}</p>
+                </div>
+                <button
+                  onClick={recording ? () => recognition.current?.stop() : record}
+                  className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-2xl text-white shadow-lg transition ${recording ? 'bg-accent' : 'bg-ink hover:scale-105'}`}
+                  aria-label={recording ? translate('Stop recording') : translate('Record yourself')}
+                >
+                  {recording && <span className="absolute inset-0 animate-ping rounded-full bg-accent/40" />}
+                  <span className="relative">🎙️</span>
+                </button>
+              </div>
+              {mode === 'shadowing' && <p className="text-lg leading-relaxed">{sentence.text}</p>}
+              {recording && <p className="text-sm text-accent">{translate('Listening… say the sentence')}</p>}
+              {micMessage && <p className="text-sm text-accent">{micMessage}</p>}
+              {shadow && (
+                <div className="animate-rise space-y-2">
+                  <div className="flex items-center gap-3">
+                    <span className={`font-display text-2xl font-bold ${shadow.accuracy >= 90 ? 'text-ok' : shadow.accuracy >= 60 ? 'text-warn' : 'text-accent'}`}>{shadow.accuracy}%</span>
+                    <span className="text-sm text-ink-soft">
+                      {shadow.accuracy >= 90 ? translate('Clear and accurate!') : shadow.accuracy >= 60 ? translate('Good — repeat the highlighted words.') : translate('Listen again, slow down and try once more.')}
+                    </span>
+                  </div>
+                  <DiffLine tokens={shadow.tokens} said />
+                  <p className="text-xs text-ink-faint">
+                    {translate('We heard:')} “{shadow.said}”
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* actions */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-4">
+            <button className="btn-ghost" disabled={index === 0} onClick={() => go(index - 1)}>
+              ← {translate('Previous')}
+            </button>
+            <div className="flex gap-2">
+              {mode === 'dictation' && !solved && (
+                <button className="btn-ghost" onClick={reveal}>
+                  {translate('Show answer')}
+                </button>
+              )}
+              {solved ? (
+                <button className="btn-primary min-w-[160px]" onClick={next} disabled={last}>
+                  {last ? translate('Last sentence') : `${translate('Next question')} →`} {!last && <kbd className="ml-1 rounded bg-white/20 px-1 text-[10px]">↵</kbd>}
+                </button>
+              ) : mode === 'dictation' ? (
+                <button className="btn-primary min-w-[160px]" onClick={check} disabled={!answer.trim()}>
+                  {translate('Check')} <kbd className="ml-1 rounded bg-white/20 px-1 text-[10px]">↵</kbd>
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {finished === total && (
+            <div className="animate-rise rounded-2xl bg-gradient-to-r from-ok/10 to-accent/10 p-6 text-center">
+              <div className="text-4xl">🏁</div>
+              <h2 className="mt-2 text-xl font-semibold">
+                {translate('Exercise complete')} — {avg}% {translate('accuracy')}
+              </h2>
+              <p className="mt-1 text-sm text-ink-soft">{translate('Redo the red sentences tomorrow: spaced repetition makes the sounds stick.')}</p>
+              <Link to={`/tests/${data.examSlug}`} className="btn-primary mt-4">
+                {translate('Now try the full test')} →
+              </Link>
+            </div>
+          )}
+        </section>
       </div>
-
-      {done === data.sentences.length && (
-        <div className="card animate-rise p-6 text-center">
-          <div className="text-4xl">🏁</div>
-          <h2 className="mt-2 text-xl font-semibold">{translate('Exercise complete')} — {avg}% {translate('accuracy')}</h2>
-          <p className="mt-1 text-sm text-ink-soft">{translate('Redo the red sentences tomorrow: spaced repetition makes the sounds stick.')}</p>
-          <Link to={`/tests/${data.examSlug}`} className="btn-primary mt-4">
-            {translate('Now try the full test')} →
-          </Link>
-        </div>
-      )}
     </div>
+  );
+}
+
+function DiffLine({ tokens, hideExpected, said }: { tokens: DiffToken[]; hideExpected?: boolean; said?: boolean }) {
+  return (
+    <p className="mt-2 leading-loose">
+      {tokens.map((t, i) => (
+        <span key={i} className="mr-1.5 inline-block">
+          {t.status === 'ok' && <span className="text-ok">{t.word}</span>}
+          {t.status === 'missing' && (
+            <span className="rounded bg-warn/25 px-1 text-ink" title={translate('Missed')}>
+              {hideExpected ? '_'.repeat(Math.max(3, t.word.length)) : t.word}
+            </span>
+          )}
+          {t.status === 'extra' && (
+            <span className="text-ink-faint line-through" title={translate('Not in the sentence')}>
+              {t.word}
+            </span>
+          )}
+          {t.status === 'wrong' && (
+            <span title={said ? translate('You said') : translate('You wrote')}>
+              <span className="text-accent line-through">{t.word}</span>
+              {!hideExpected && <span className="ml-1 font-semibold text-ok">{t.expected}</span>}
+            </span>
+          )}
+        </span>
+      ))}
+    </p>
   );
 }
 
