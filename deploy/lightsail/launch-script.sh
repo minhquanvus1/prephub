@@ -3,8 +3,9 @@
 # Installs Docker, adds 2 GB swap, creates a GitHub deploy key and /opt/goielts/.env with random secrets.
 # Then: add /opt/goielts/deploy_key.pub to GitHub → repo Settings → Deploy keys (read-only),
 #       and run:  sudo /opt/goielts/first-deploy.sh
+# Lightsail runs launch scripts with /bin/sh, so this file must stay POSIX sh (no bash-only syntax).
 set -eux
-exec > >(tee -a /var/log/goielts-setup.log) 2>&1
+exec >>/var/log/goielts-setup.log 2>&1
 
 if [ ! -f /swapfile ]; then
   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
