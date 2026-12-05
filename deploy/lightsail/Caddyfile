@@ -1,7 +1,11 @@
 # SITE_ADDRESS in /opt/goielts/.env:
-#   ":80"                                         plain HTTP on the server's IP (before the domain is connected)
+#   ":80"                                           plain HTTP on the server's IP (before the domain is connected)
 #   "luyen-thi-ielts.com, www.luyen-thi-ielts.com"  Caddy gets and renews Let's Encrypt certificates automatically
 {$SITE_ADDRESS} {
+	# One canonical address for users and Google: www.example.com -> example.com
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} permanent
+
 	encode zstd gzip
 	reverse_proxy frontend:80
 	header -Server
