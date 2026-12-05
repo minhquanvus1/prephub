@@ -6,6 +6,7 @@ import type { ExamSummary, TaskSummary } from '../api/schemas';
 import { ErrorBox, Spinner } from '../components/Feedback';
 import { usePageMeta } from '../lib/usePageMeta';
 import AdSlot from '../components/AdSlot';
+import { translate, useLang } from '../lib/i18n';
 import Tilt3D from '../components/Tilt3D';
 
 const TYPES = [
@@ -22,6 +23,7 @@ const SKILLS = [
 ];
 
 export default function LibraryPage() {
+  useLang(); // re-render when the language changes
   // Filters live in the URL so results can be shared and survive a refresh.
   const [params, setParams] = useSearchParams();
   const type = params.get('type') ?? '';
@@ -81,9 +83,9 @@ export default function LibraryPage() {
   return (
     <div>
       <section className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Test library</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{translate('Test library')}</h1>
         <p className="mt-2 max-w-2xl text-ink-soft">
-          All four skills. Listening and Reading are scored instantly with explanations; Writing and Speaking get band feedback on every criterion.
+          {translate('All four skills. Listening and Reading are scored instantly with explanations; Writing and Speaking get band feedback on every criterion.')}
         </p>
       </section>
 
@@ -91,23 +93,23 @@ export default function LibraryPage() {
         <div className="flex flex-wrap gap-2">
           {TYPES.map((t) => (
             <button key={t.value} className={type === t.value ? 'chip-on' : 'chip-off'} onClick={() => update({ type: t.value })}>
-              {t.label}
+              {translate(t.label)}
             </button>
           ))}
           <span className="mx-2 hidden w-px bg-ink/10 sm:block" />
           {SKILLS.map((s) => (
             <button key={s.value} className={skill === s.value ? 'chip-on' : 'chip-off'} onClick={() => update({ skill: s.value, part: '', cat: '' })}>
-              <span aria-hidden>{s.icon}</span> {s.label}
+              <span aria-hidden>{s.icon}</span> {translate(s.label)}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input
             className="input w-full sm:max-w-sm"
-            placeholder="Search tests…"
+            placeholder={translate('Search tests…')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search tests"
+            aria-label={translate('Search tests')}
           />
           {tag && (
             <button className="chip-on" onClick={() => update({ tag: '' })}>
@@ -120,19 +122,19 @@ export default function LibraryPage() {
       {taskSkill && parts.length > 1 && (
         <div className="mb-6 space-y-2 rounded-2xl border border-ink/10 bg-card p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-20 text-xs font-semibold uppercase tracking-wider text-ink-soft">Part</span>
+            <span className="w-20 text-xs font-semibold uppercase tracking-wider text-ink-soft">{translate('Part')}</span>
             {['', ...parts].map((p) => (
               <button key={p || 'all'} className={part === p ? 'chip-on' : 'chip-off'} onClick={() => update({ part: p })}>
-                {p || 'All'}
+                {p || translate('All')}
               </button>
             ))}
           </div>
           {cats.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="w-20 text-xs font-semibold uppercase tracking-wider text-ink-soft">Topic</span>
+              <span className="w-20 text-xs font-semibold uppercase tracking-wider text-ink-soft">{translate('Topic')}</span>
               {['', ...cats].map((c) => (
                 <button key={c || 'all'} className={cat === c ? 'chip-on' : 'chip-off'} onClick={() => update({ cat: c })}>
-                  {c || 'All'}
+                  {c || translate('All')}
                 </button>
               ))}
             </div>
@@ -141,7 +143,7 @@ export default function LibraryPage() {
       )}
       {shownTasks.length > 0 && (
         <section className="mb-10">
-          {!taskSkill && <h2 className="mb-4 text-xl font-semibold">Writing & Speaking</h2>}
+          {!taskSkill && <h2 className="mb-4 text-xl font-semibold">{translate('Writing & Speaking')}</h2>}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {shownTasks.map((t) => (
               <TaskCard key={t.id} task={t} />
@@ -152,9 +154,9 @@ export default function LibraryPage() {
       {taskSkill ? (
         type === 'TOEIC' ? (
           <div className="py-16 text-center">
-            <p className="text-ink-soft">Writing and Speaking practice is for IELTS.</p>
+            <p className="text-ink-soft">{translate('Writing and Speaking practice is for IELTS.')}</p>
             <button className="btn-ghost mt-4" onClick={() => update({ type: 'IELTS' })}>
-              Show IELTS {taskSkill === 'WRITING' ? 'Writing' : 'Speaking'}
+              {translate('Show IELTS')} {translate(taskSkill === 'WRITING' ? 'Writing' : 'Speaking')}
             </button>
           </div>
         ) : tasks.isPending ? (
@@ -162,16 +164,16 @@ export default function LibraryPage() {
         ) : tasks.isError ? (
           <ErrorBox error={tasks.error} />
         ) : (
-          shownTasks.length === 0 && <p className="py-16 text-center text-ink-soft">No tasks match these filters.</p>
+          shownTasks.length === 0 && <p className="py-16 text-center text-ink-soft">{translate('No tasks match these filters.')}</p>
         )
       ) : (
       <>
-      {!skill && shownTasks.length > 0 && <h2 className="mb-4 text-xl font-semibold">Listening & Reading tests</h2>}
+      {!skill && shownTasks.length > 0 && <h2 className="mb-4 text-xl font-semibold">{translate('Listening & Reading tests')}</h2>}
       {error && <ErrorBox error={error} />}
       {isPending ? (
         <Spinner />
       ) : data && data.items.length === 0 ? (
-        <p className="py-16 text-center text-ink-soft">No tests match these filters.</p>
+        <p className="py-16 text-center text-ink-soft">{translate('No tests match these filters.')}</p>
       ) : (
         data && (
           <>
@@ -208,6 +210,7 @@ export default function LibraryPage() {
 }
 
 export function TaskCard({ task }: { task: TaskSummary }) {
+  useLang(); // re-render when the language changes
   const writing = task.skill === 'WRITING';
   return (
     <Tilt3D className="h-full rounded-2xl" max={8}>
@@ -226,11 +229,11 @@ export function TaskCard({ task }: { task: TaskSummary }) {
       {task.description && <p className="mb-4 line-clamp-2 text-sm text-ink-soft">{task.description}</p>}
       <div className="mt-auto flex items-center justify-between text-sm text-ink-soft">
         <span>
-          {task.questionCount ? `🗨️ ${task.questionCount} questions` : `⏱ ${task.durationMinutes} min`}
-          {task.minWords ? ` · ${task.minWords}+ words` : ''}
+          {task.questionCount ? `🗨️ ${task.questionCount} ${translate('questions')}` : `⏱ ${task.durationMinutes} ${translate('min')}`}
+          {task.minWords ? ` · ${task.minWords}+ ${translate('words')}` : ''}
           {task.category ? ` · ${task.category}` : ''}
         </span>
-        <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok">Band feedback</span>
+        <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok">{translate('Band feedback')}</span>
       </div>
     </article>
     </Tilt3D>
@@ -238,6 +241,7 @@ export function TaskCard({ task }: { task: TaskSummary }) {
 }
 
 export function ExamCard({ exam, onTag }: { exam: ExamSummary; onTag?: (tag: string) => void }) {
+  useLang(); // re-render when the language changes
   const queryClient = useQueryClient();
   // Start loading the detail page as soon as the learner points at (or focuses) a card, so the click feels instant.
   const prefetch = () =>
@@ -263,11 +267,11 @@ export function ExamCard({ exam, onTag }: { exam: ExamSummary; onTag?: (tag: str
       <dl className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
         <div>
           <dt className="sr-only">Duration</dt>
-          <dd>⏱ {exam.durationMinutes} min</dd>
+          <dd>⏱ {exam.durationMinutes} {translate('min')}</dd>
         </div>
         <div>
           <dt className="sr-only">Questions</dt>
-          <dd>📝 {exam.questionCount} questions</dd>
+          <dd>📝 {exam.questionCount} {translate('questions')}</dd>
         </div>
         <div>
           <dt className="sr-only">Times taken</dt>

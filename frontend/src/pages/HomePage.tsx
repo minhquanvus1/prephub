@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { formatScore } from '../lib/format';
 import { askAssistant } from '../lib/lookup';
 import { usePageMeta } from '../lib/usePageMeta';
+import { useT } from '../lib/i18n';
 import AdSlot from '../components/AdSlot';
 import Carousel from '../components/Carousel';
 import ForYou from '../components/ForYou';
@@ -40,6 +41,7 @@ const FAQ: [string, string][] = [
 
 export default function HomePage() {
   const { user } = useAuth();
+  const { t } = useT();
   usePageMeta('Free IELTS & TOEIC practice — all four skills', 'Practise IELTS Listening, Reading, Writing and Speaking online with instant scoring, band feedback and an AI study assistant.');
   const latest = useQuery({ queryKey: ['exams', { page: 0 }], queryFn: () => examApi.list({ page: 0 }) });
   const tasks = useQuery({ queryKey: ['tasks', 'all'], queryFn: () => practiceApi.list() });
@@ -71,31 +73,31 @@ export default function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-ok" /> Free · No credit card · 4 skills
+              <span className="h-2 w-2 rounded-full bg-ok" /> {t('Free · No credit card · 4 skills')}
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               {user ? (
                 <>
-                  Welcome back, <span className="text-accent">{user.displayName.split(' ')[0]}</span>.
+                  {t('Welcome back,')} <span className="text-accent">{user.displayName.split(' ')[0]}</span>.
                 </>
               ) : (
                 <>
-                  Practise IELTS like it's <span className="text-accent">test day</span>.
+                  {t("Practise IELTS like it's")} <span className="text-accent">{t('test day')}</span>.
                 </>
               )}
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-soft">
-              Real-format tests with instant scoring, band feedback on your writing and speaking, and a study assistant that answers in English or Vietnamese.
+              {t('Real-format tests with instant scoring, band feedback on your writing and speaking, and a study assistant that answers in English or Vietnamese.')}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/tests" className="btn-primary px-6 py-3 text-base">
-                {user ? 'Continue practising' : 'Take a free test'} →
+                {user ? t('Continue practising') : t('Take a free test')} →
               </Link>
               <Link to="/tests?tag=mini-test" className="btn-ghost px-6 py-3 text-base">
-                🧭 Check my level
+                🧭 {t('Check my level')}
               </Link>
               <button className="btn-ghost px-6 py-3 text-base" onClick={() => askAssistant('Make me a 4-week IELTS study plan. My target band is 6.5.')}>
-                💬 Get a study plan
+                💬 {t('Get a study plan')}
               </button>
             </div>
           </div>
@@ -105,33 +107,33 @@ export default function HomePage() {
           <Tilt3D className="card animate-rise p-6 shadow-2xl [animation-delay:120ms]" max={16}>
             {/* Chips that float in front of the card and move with the tilt */}
             <span className="z-pop-3 animate-float absolute -left-6 -top-5 hidden rounded-2xl bg-card px-3 py-2 text-xs font-semibold shadow-xl ring-1 ring-ink/10 sm:block">
-              ⏱ Real exam timing
+              ⏱ {t('Real exam timing')}
             </span>
             <span className="z-pop-2 animate-float absolute -right-6 top-[62%] hidden rounded-2xl bg-ink px-3 py-2 text-xs font-semibold text-paper shadow-xl [animation-delay:1.2s] sm:block">
-              ⭐ Band for every criterion
+              ⭐ {t('Band for every criterion')}
             </span>
             <span className="z-pop-3 animate-float absolute -bottom-5 left-8 hidden rounded-2xl bg-accent px-3 py-2 text-xs font-semibold text-white shadow-xl [animation-delay:2.4s] sm:block">
-              📖 Dictionary built in
+              📖 {t('Dictionary built in')}
             </span>
             {user && last ? (
               <>
-                <div className="text-xs uppercase tracking-wider text-ink-soft">Your latest result</div>
+                <div className="text-xs uppercase tracking-wider text-ink-soft">{t('Your latest result')}</div>
                 <div className="mt-2 font-display text-xl font-semibold">{last.examTitle}</div>
                 <div className="mt-4 flex items-end gap-4">
                   <div className="font-display text-6xl font-bold text-accent">{formatScore(last.examType, last.scaledScore)}</div>
                   <div className="pb-2 text-sm text-ink-soft">
-                    {last.correctCount}/{last.totalCount} correct
+                    {last.correctCount}/{last.totalCount} {t('correct')}
                   </div>
                 </div>
                 <Sparkline values={stats.data!.trend.map((t) => (t.totalCount ? t.correctCount / t.totalCount : 0))} />
                 <Link to="/me" className="mt-4 inline-block text-sm font-semibold text-accent">
-                  See all results →
+                  {t('See all results')} →
                 </Link>
               </>
             ) : (
               <>
                 <div className="flex items-center justify-between">
-                  <div className="text-xs uppercase tracking-wider text-ink-soft">Sample feedback</div>
+                  <div className="text-xs uppercase tracking-wider text-ink-soft">{t('Sample feedback')}</div>
                   <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok">Writing Task 2</span>
                 </div>
                 <div className="mt-4 flex items-center gap-5">
@@ -145,7 +147,7 @@ export default function HomePage() {
                     ].map(([n, b]) => (
                       <li key={n}>
                         <div className="flex justify-between text-xs">
-                          <span>{n}</span>
+                          <span>{t(String(n))}</span>
                           <b>{Number(b).toFixed(1)}</b>
                         </div>
                         <div className="mt-1 h-1.5 rounded-full bg-ink/10">
@@ -156,7 +158,7 @@ export default function HomePage() {
                   </ul>
                 </div>
                 <p className="mt-4 rounded-xl bg-paper-deep p-3 text-sm">
-                  🎯 <b>Next time:</b> give each body paragraph one clear main idea and support it with an example.
+                  🎯 <b>{t('Next time:')}</b> {t('give each body paragraph one clear main idea and support it with an example.')}
                 </p>
               </>
             )}
@@ -185,9 +187,9 @@ export default function HomePage() {
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="text-4xl transition [transform:translateZ(40px)] group-hover:scale-110">{s.icon}</div>
-              <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-ink-soft">{s.text}</p>
-              <span className="mt-4 inline-block text-sm font-semibold text-accent">Practise {s.title.toLowerCase()} →</span>
+              <h3 className="mt-4 text-xl font-semibold">{t(s.title)}</h3>
+              <p className="mt-2 text-sm text-ink-soft">{t(s.text)}</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-accent">{t('Practise {skill}', { skill: t(s.title).toLowerCase() })} →</span>
             </Link>
             </Tilt3D>
           ))}
@@ -198,7 +200,7 @@ export default function HomePage() {
 
       {/* Latest tests */}
       <RevealSection>
-        <SectionTitle eyebrow="New" title="Latest tests" action={<Link to="/tests" className="text-sm font-semibold text-accent">View all →</Link>} />
+        <SectionTitle eyebrow="New" title="Latest tests" action={<Link to="/tests" className="text-sm font-semibold text-accent">{t('View all')} →</Link>} />
         {latest.isPending ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, i) => (
@@ -215,7 +217,7 @@ export default function HomePage() {
       {/* Writing & speaking */}
       {!!tasks.data?.length && (
         <RevealSection>
-          <SectionTitle eyebrow="Band feedback" title="Writing & Speaking practice" action={<Link to="/tests?skill=WRITING" className="text-sm font-semibold text-accent">All tasks →</Link>} />
+          <SectionTitle eyebrow="Band feedback" title="Writing & Speaking practice" action={<Link to="/tests?skill=WRITING" className="text-sm font-semibold text-accent">{t('All tasks')} →</Link>} />
           <Carousel label="Writing and Speaking tasks">
             {tasks.data.slice(0, 9).map((t) => (
               <TaskCard key={t.id} task={t} />
@@ -226,8 +228,8 @@ export default function HomePage() {
 
       {/* Study path */}
       <RevealSection className="rounded-3xl bg-ink px-6 py-10 text-paper sm:px-10">
-        <div className="text-xs font-semibold uppercase tracking-wider text-accent">How to use GoIELTS</div>
-        <h2 className="mt-2 text-3xl font-bold">A simple path to your target band</h2>
+        <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t('How to use GoIELTS')}</div>
+        <h2 className="mt-2 text-3xl font-bold">{t('A simple path to your target band')}</h2>
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PATH.map((p) => (
             <li key={p.n} className="[perspective:800px]">
@@ -235,8 +237,8 @@ export default function HomePage() {
                 <div className="z-pop-2 flex h-11 w-11 items-center justify-center rounded-xl bg-accent font-display text-lg font-bold shadow-lg shadow-accent/40">
                   {p.n}
                 </div>
-                <h3 className="z-pop-1 mt-4 text-lg font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm text-paper/70">{p.text}</p>
+                <h3 className="z-pop-1 mt-4 text-lg font-semibold">{t(p.title)}</h3>
+                <p className="mt-1 text-sm text-paper/70">{t(p.text)}</p>
               </Tilt3D>
             </li>
           ))}
@@ -258,8 +260,8 @@ export default function HomePage() {
               <li key={title} className="flex gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-card text-xl shadow-sm">{icon}</span>
                 <div>
-                  <div className="font-semibold">{title}</div>
-                  <div className="text-sm text-ink-soft">{text}</div>
+                  <div className="font-semibold">{t(title)}</div>
+                  <div className="text-sm text-ink-soft">{t(text)}</div>
                 </div>
               </li>
             ))}
@@ -302,17 +304,17 @@ export default function HomePage() {
           {FAQ.map(([q, a]) => (
             <details key={q} className="card group p-5 [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                {q}
+                {t(q)}
                 <span className="text-xl text-accent transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{a}</p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
             </details>
           ))}
         </div>
         <p className="mt-4 text-center text-sm text-ink-soft">
-          Still unsure?{' '}
+          {t('Still unsure?')}{' '}
           <button className="font-semibold text-accent" onClick={() => askAssistant('I have a question about using GoIELTS.')}>
-            Ask the assistant
+            {t('Ask the assistant')}
           </button>
         </p>
       </RevealSection>
@@ -320,10 +322,10 @@ export default function HomePage() {
       {/* Call to action */}
       {!user && (
         <RevealSection className="card flex flex-col items-center gap-4 bg-gradient-to-r from-accent/10 to-ok/10 p-10 text-center">
-          <h2 className="text-3xl font-bold">Start free in 30 seconds</h2>
-          <p className="max-w-xl text-ink-soft">Create an account to save your results, track your band over time and get feedback on writing and speaking.</p>
+          <h2 className="text-3xl font-bold">{t('Start free in 30 seconds')}</h2>
+          <p className="max-w-xl text-ink-soft">{t('Create an account to save your results, track your band over time and get feedback on writing and speaking.')}</p>
           <Link to="/register" className="btn-primary px-8 py-3 text-base">
-            Create my free account
+            {t('Create my free account')}
           </Link>
         </RevealSection>
       )}
@@ -339,14 +341,15 @@ const SLIDES: Slide[] = [
 ];
 
 function PromoSlide({ eyebrow, title, text, cta, to, visual }: Slide) {
+  const { t } = useT();
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
       <div>
-        <span className="inline-flex rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-sm">{eyebrow}</span>
-        <h2 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">{title}</h2>
-        <p className="mt-5 max-w-xl text-lg text-ink-soft">{text}</p>
+        <span className="inline-flex rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-sm">{t(eyebrow)}</span>
+        <h2 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">{t(title)}</h2>
+        <p className="mt-5 max-w-xl text-lg text-ink-soft">{t(text)}</p>
         <Link to={to} className="btn-primary mt-8 px-6 py-3 text-base">
-          {cta} →
+          {t(cta)} →
         </Link>
       </div>
       <div className="relative [perspective:1200px]">
@@ -411,11 +414,12 @@ function PromoSlide({ eyebrow, title, text, cta, to, visual }: Slide) {
 }
 
 function SectionTitle({ eyebrow, title, action }: { eyebrow: string; title: string; action?: React.ReactNode }) {
+  const { t } = useT();
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-accent">{eyebrow}</div>
-        <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{title}</h2>
+        <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t(eyebrow)}</div>
+        <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{t(title)}</h2>
       </div>
       {action}
     </div>

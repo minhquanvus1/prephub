@@ -6,6 +6,7 @@ import type { DictationDetail } from '../api/schemas';
 import { ErrorBox, Spinner } from '../components/Feedback';
 import { ACCENTS, type Accent, getAccent, setAccent, speak, stopSpeaking } from '../lib/examiner';
 import { usePageMeta } from '../lib/usePageMeta';
+import { translate, useLang } from '../lib/i18n';
 import { diffWords, type DiffToken } from '../lib/wordDiff';
 
 type Mode = 'dictation' | 'shadowing';
@@ -104,6 +105,7 @@ export function DictationPage() {
 type Result = { accuracy: number; tokens: DiffToken[]; answer: string };
 
 function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
+  useLang(); // re-render when the language changes
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState('');
   const [results, setResults] = useState<Record<number, Result>>({});
@@ -150,6 +152,30 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
   };
 
   const next = () => setIndex((i) => Math.min(i + 1, data.sentences.length - 1));
+
+  // Enter works anywhere on the page: once a sentence is checked, Enter goes to the next one
+  // (even after clicking "Check" or "Show answer", which moves focus away from the text box).
+  const keyState = useRef({ checked: false, last: false });
+  keyState.current = { checked: !!result, last: index + 1 >= data.sentences.length };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.defaultPrevented) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (t && t.tagName === 'BUTTON' && !(t as HTMLButtonElement).disabled) return; // let Enter press a focused button
+      if (keyState.current.checked && !keyState.current.last) {
+        e.preventDefault();
+        setIndex((i) => Math.min(i + 1, data.sentences.length - 1));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [data.sentences.length]);
+
+  // After checking with a button, put the cursor back in the box so the next Enter is never lost.
+  useEffect(() => {
+    if (mode === 'dictation' && result) input.current?.focus();
+  }, [result, mode]);
 
   const record = () => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
@@ -273,14 +299,15 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                result ? next() : check();
+                if (result) next();
+                else check();
               }
               if (e.key === ' ' && e.ctrlKey) {
                 e.preventDefault();
                 play();
               }
             }}
-            placeholder="Type what you hear, then press Enter…"
+            placeholder={translate('Type what you hear · Enter to check · Enter again for the next sentence')}
             spellCheck={false}
             autoComplete="off"
             aria-label="What you heard"
@@ -296,7 +323,7 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
               {recording && <span className="absolute inset-0 animate-ping rounded-full bg-accent/40" />}
               <span className="relative">🎙️</span>
             </button>
-            <span className="text-sm text-ink-soft">{recording ? 'Listening… say the sentence' : 'Listen, then press the mic and repeat'}</span>
+            <span className="text-sm text-ink-soft">{recording ? translate('Listening… say the sentence') : translate('Listen, then press the mic and repeat')}</span>
             {micMessage && <p className="text-sm text-accent">{micMessage}</p>}
           </div>
         )}
@@ -307,7 +334,7 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
               <span className={`font-display text-2xl font-bold ${result.accuracy >= 90 ? 'text-ok' : result.accuracy >= 60 ? 'text-warn' : 'text-accent'}`}>
                 {result.accuracy}%
               </span>
-              <span className="text-sm text-ink-soft">{result.accuracy === 100 ? 'Perfect! 🎉' : result.accuracy >= 80 ? 'Very close!' : 'Listen again and compare.'}</span>
+              <span className="text-sm text-ink-soft">{result.accuracy === 100 ? translate('Perfect! 🎉') : result.accuracy >= 80 ? translate('Very close!') : translate('Listen again and compare.')}</span>
             </div>
             <p className="leading-loose">
               {result.tokens.map((t, i) => (
@@ -323,27 +350,27 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
                 </span>
               ))}
             </p>
-            {mode === 'dictation' && <p className="text-sm text-ink-soft">Full sentence: “{sentence.text}”</p>}
+            {mode === 'dictation' && <p className="text-sm text-ink-soft">{translate('Full sentence:')} “{sentence.text}”</p>}
           </div>
         )}
 
         <div className="flex flex-wrap justify-between gap-2">
           <button className="btn-ghost" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>
-            ← Previous
+            ← {translate('Previous')}
           </button>
           <div className="flex gap-2">
             {mode === 'dictation' && !result && (
               <button className="btn-ghost" onClick={() => check('', true)}>
-                Show answer
+                {translate('Show answer')}
               </button>
             )}
             {mode === 'dictation' && !result ? (
               <button className="btn-primary" onClick={() => check()} disabled={!answer.trim()}>
-                Check ↵
+                {translate('Check')} ↵
               </button>
             ) : (
               <button className="btn-primary" onClick={next} disabled={index + 1 >= data.sentences.length}>
-                Next sentence →
+                {translate('Next sentence')} →
               </button>
             )}
           </div>
@@ -353,10 +380,10 @@ function Practice({ data, mode }: { data: DictationDetail; mode: Mode }) {
       {done === data.sentences.length && (
         <div className="card animate-rise p-6 text-center">
           <div className="text-4xl">🏁</div>
-          <h2 className="mt-2 text-xl font-semibold">Exercise complete — {avg}% accuracy</h2>
-          <p className="mt-1 text-sm text-ink-soft">Redo the red sentences tomorrow: spaced repetition makes the sounds stick.</p>
+          <h2 className="mt-2 text-xl font-semibold">{translate('Exercise complete')} — {avg}% {translate('accuracy')}</h2>
+          <p className="mt-1 text-sm text-ink-soft">{translate('Redo the red sentences tomorrow: spaced repetition makes the sounds stick.')}</p>
           <Link to={`/tests/${data.examSlug}`} className="btn-primary mt-4">
-            Now try the full test →
+            {translate('Now try the full test')} →
           </Link>
         </div>
       )}

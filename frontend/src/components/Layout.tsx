@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { ThemeToggle } from '../lib/theme';
+import { LangToggle, useT } from '../lib/i18n';
 import NotificationBell from './NotificationBell';
 
 export default function Layout() {
+  const { t } = useT();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -19,7 +21,7 @@ export default function Layout() {
             <div className="font-display text-xl font-bold">
               Go<span className="text-accent">IELTS</span>
             </div>
-            <p className="mt-2 text-sm text-ink-soft">Free IELTS and TOEIC practice for all four skills, with instant scoring and band feedback.</p>
+            <p className="mt-2 text-sm text-ink-soft">{t('Free IELTS and TOEIC practice for all four skills, with instant scoring and band feedback.')}</p>
           </div>
           <FooterCol
             title="Practise"
@@ -61,14 +63,12 @@ export default function Layout() {
             ]}
           />
           <div>
-            <div className="mb-3 text-sm font-semibold">Need help?</div>
-            <p className="text-sm text-ink-soft">Click “Ask GoIELTS AI” at the bottom right for tips, study plans and help using the site.</p>
+            <div className="mb-3 text-sm font-semibold">{t('Need help?')}</div>
+            <p className="text-sm text-ink-soft">{t('Click “Ask GoIELTS AI” at the bottom right for tips, study plans and help using the site.')}</p>
           </div>
         </div>
         <div className="border-t border-ink/10 px-4 py-5 text-center text-xs text-ink-faint">
-          © GoIELTS · Practice content is original sample material; scores are estimates. IELTS is a registered trademark of the University of
-          Cambridge, the British Council and IDP Education Australia. TOEIC is a registered trademark of ETS. This site is not affiliated with or
-          endorsed by them.
+          {t('© GoIELTS · Practice content is original sample material; scores are estimates. IELTS is a registered trademark of the University of Cambridge, the British Council and IDP Education Australia. TOEIC is a registered trademark of ETS. This site is not affiliated with or endorsed by them.')}
         </div>
       </footer>
     </div>
@@ -76,14 +76,15 @@ export default function Layout() {
 }
 
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+  const { t } = useT();
   return (
     <div>
-      <div className="mb-3 text-sm font-semibold">{title}</div>
+      <div className="mb-3 text-sm font-semibold">{t(title)}</div>
       <ul className="space-y-2 text-sm">
         {links.map(([label, to]) => (
           <li key={label}>
             <Link to={to} className="text-ink-soft hover:text-accent">
-              {label}
+              {t(label)}
             </Link>
           </li>
         ))}
@@ -114,6 +115,7 @@ const MORE: NavItem[] = [
  * Header that fits every screen: full menu on laptops/desktops, a compact bar + slide-down menu on phones and tablets.
  */
 function SiteHeader() {
+  const { t } = useT();
   const { user, ready, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
@@ -178,19 +180,19 @@ function SiteHeader() {
         <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
           {PRIMARY.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className={link}>
-              {n.label}
+              {t(n.label)}
             </NavLink>
           ))}
           <div className="relative" ref={moreRef}>
             <button className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5 hover:text-ink" onClick={() => setMore((v) => !v)} aria-expanded={more}>
-              More ▾
+              {t('More')} ▾
             </button>
             {more && (
               <div className="animate-rise absolute left-0 top-full mt-2 w-56 rounded-2xl border border-ink/10 bg-card p-2 shadow-xl">
                 {MORE.map((n) => (
                   <Link key={n.to} to={n.to} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-ink/5">
                     <span>{n.icon}</span>
-                    {n.label}
+                    {t(n.label)}
                   </Link>
                 ))}
               </div>
@@ -202,6 +204,7 @@ function SiteHeader() {
           <Link to="/premium" className="hidden whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-1.5 text-xs font-bold text-white shadow sm:inline-flex">
             ⭐ Premium
           </Link>
+          <LangToggle />
           <ThemeToggle />
           <NotificationBell />
           {!ready ? null : user ? (
@@ -210,7 +213,7 @@ function SiteHeader() {
                 className="flex items-center gap-2 rounded-full border border-ink/10 py-1 pl-1 pr-3 text-sm hover:border-ink/30"
                 onClick={() => setAccount((v) => !v)}
                 aria-expanded={account}
-                aria-label="Account menu"
+                aria-label={t('Account menu')}
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent font-semibold text-white">{user.displayName.charAt(0).toUpperCase()}</span>
                 <span className="max-w-[120px] truncate">{user.displayName}</span>
@@ -220,11 +223,11 @@ function SiteHeader() {
                   {accountLinks.map((n) => (
                     <Link key={n.to} to={n.to} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-ink/5">
                       <span>{n.icon}</span>
-                      {n.label}
+                      {t(n.label)}
                     </Link>
                   ))}
                   <button onClick={doLogout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-accent hover:bg-accent/5">
-                    <span>↩</span> Log out
+                    <span>↩</span> {t('Log out')}
                   </button>
                 </div>
               )}
@@ -232,17 +235,17 @@ function SiteHeader() {
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link to="/login" className="btn-ghost">
-                Log in
+                {t('Log in')}
               </Link>
               <Link to="/register" className="btn-primary">
-                Sign up free
+                {t('Sign up free')}
               </Link>
             </div>
           )}
           <button
             className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/15 text-xl lg:hidden"
             onClick={() => setMenu((v) => !v)}
-            aria-label={menu ? 'Close menu' : 'Open menu'}
+            aria-label={menu ? t('Close menu') : t('Open menu')}
             aria-expanded={menu}
           >
             {menu ? '✕' : '☰'}
@@ -256,10 +259,10 @@ function SiteHeader() {
           {!user && ready && (
             <div className="mb-4 grid grid-cols-2 gap-2">
               <Link to="/login" className="btn-ghost">
-                Log in
+                {t('Log in')}
               </Link>
               <Link to="/register" className="btn-primary">
-                Sign up free
+                {t('Sign up free')}
               </Link>
             </div>
           )}
@@ -268,7 +271,7 @@ function SiteHeader() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-semibold text-white">{user.displayName.charAt(0).toUpperCase()}</span>
               <span className="flex-1 font-semibold">{user.displayName}</span>
               <button onClick={doLogout} className="text-sm text-accent">
-                Log out
+                {t('Log out')}
               </button>
             </div>
           )}
@@ -283,9 +286,10 @@ function SiteHeader() {
 }
 
 function MenuGroup({ title, items, grid }: { title: string; items: NavItem[]; grid?: boolean }) {
+  const { t } = useT();
   return (
     <div className="mb-5">
-      <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-faint">{title}</div>
+      <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-faint">{t(title)}</div>
       <div className={grid ? 'grid grid-cols-2 gap-2 sm:grid-cols-4' : 'grid gap-1 sm:grid-cols-2'}>
         {items.map((n) => (
           <NavLink
@@ -297,7 +301,7 @@ function MenuGroup({ title, items, grid }: { title: string; items: NavItem[]; gr
             }
           >
             <span className="text-xl">{n.icon}</span>
-            {n.label}
+            {t(n.label)}
           </NavLink>
         ))}
       </div>
